@@ -12,9 +12,9 @@ SCAP-equivalent `ContaminationDefinition`; it can be embedded in
 | File | Contents |
 |---|---|
 | `PIXM_GRF_Proposal.xsd` | Draft schema: includes PIXM 0.5 and adds the GRF types. Uses `xs:redefine` only to show the new `PerformanceRunway` property; a real implementation would edit `PIXM_Features.xsd`. |
-| `examples/grfRunwayConditionNotification-LSZH-28.xml` | A GRF report sent on its own (RWYCC 5/5/3). |
-| `examples/performanceRunway-LSZH-28-SCAP-and-GRF.xml` | Both contamination models side by side on one performance runway. |
-| `examples/runwayContaminationClearanceRequest-LSZH-28.xml` | An aircraft operator asks the aerodrome for at least RWYCC 5 and 45 m cleared width by 07:30 UTC. |
+| `examples/grfRunwayConditionNotification-RWY-28.xml` | A GRF report sent on its own (RWYCC 5/5/3), with further clearance planned by 06:30 UTC and the next assessment at 07:00 UTC. |
+| `examples/performanceRunway-LXXX-28-SCAP-and-GRF.xml` | Both contamination models side by side on one performance runway. |
+| `examples/runwayContaminationClearanceRequest-RWY-28.xml` | An aircraft operator asks the aerodrome for at least RWYCC 5 and 45 m cleared width by 07:30 UTC. |
 
 `tools/validate.py` does not check this folder. To validate by hand (from `tools/`):
 
@@ -44,6 +44,7 @@ All three examples were valid on 2026-11-23.
 - **A4:** `clearedWidth` appears once, on the whole-runway part.
 - **A5:** runway sections are a closed list of thirds (FIRST, SECOND, THIRD) numbered from the threshold of the runway direction in use.
 - **A6:** `Ridge` adapted as a PIXM block with `side`, `distanceFromCenterline`, `height`.
+- **B6 (CCB, 2026-12-06):** `furtherClearanceTime`, `furtherTotalClearance` and `nextObservationTime` are kept from AIXM, optional, on the whole-runway `RunwayContamination` block only (not per third). `furtherClearanceTime` is a full UTC date and time, not the AIXM time of day. AIXM's `furtherClearanceLength` / `furtherClearanceWidth` are not added; `clearedLengthBegin` is dropped.
 
 ## Proposals for the CCB (shown in the prototype, not decided)
 | # | Question | What the prototype does |
@@ -53,7 +54,6 @@ All three examples were valid on 2026-11-23.
 | B3 | Contaminant list | New closed `CodeGRFContaminant` with combined descriptors (e.g. `DRY_SNOW_ON_TOP_OF_ICE`); no layers. |
 | B4 | RWYCC type | Closed codelist `CodeRunwayCondition` with literals 6 to 0, each defined. |
 | B5 | Friction and braking action | Neither included in the GRF report. |
-| B6 | SNOWTAM-era fields | `furtherClearanceTime`, `furtherTotalClearance`, `nextObservationTime`, `clearedLengthBegin` kept, for AIXM alignment. |
 | B7 | Clearance request | No response message; any number (0..*) of runway entries; minimum RWYCC applies to every third. |
 | B8 | GRF alongside SCAP | Both allowed on the same runway, both optional. |
 | B9 | `rcamVersionReference` | A designator (e.g. `DOC9981-2020`); content to be agreed. |

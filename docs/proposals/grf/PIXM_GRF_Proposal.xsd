@@ -204,15 +204,13 @@
 			<xs:element name="clearedSide" type="pixm:CodeRunwaySideType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>The side of the runway centerline on which the cleared width lies when it is not centered, seen in the runway direction assessed. [AIXM 5.1.1]</xs:documentation></xs:annotation>
 			</xs:element>
-			<xs:element name="clearedLengthBegin" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
-				<xs:annotation><xs:documentation>The distance from the threshold of the runway direction assessed to the beginning of the cleared length. [AIXM 5.1.1]</xs:documentation></xs:annotation>
-			</xs:element>
 			<xs:element name="criticalRidge" type="pixm:RidgeType" minOccurs="0" maxOccurs="unbounded">
 				<xs:annotation><xs:documentation>A snowbank or ridge of contaminant along the runway that may affect operations. Unordered. [AIXM 5.1.1]</xs:documentation></xs:annotation>
 			</xs:element>
-			<!-- PROPOSAL (B6): SNOWTAM-era fields kept for AIXM alignment. -->
+			<!-- Decided (B6, CCB 2026-12-06): kept from AIXM, optional, whole runway only.
+			     furtherClearanceTime is a full date and time (AIXM: time of day only). -->
 			<xs:element name="furtherClearanceTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
-				<xs:annotation><xs:documentation>UTC date and time by which further clearance is expected to be completed. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+				<xs:annotation><xs:documentation>UTC date and time by which further clearance is expected to be completed. A full date and time, unlike the AIXM time of day, so that a clearance ending after midnight is unambiguous. [AIXM 5.1.1]</xs:documentation></xs:annotation>
 			</xs:element>
 			<xs:element name="furtherTotalClearance" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>Whether the further clearance will cover the full runway length and width (YES) or not (NO). [AIXM 5.1.1]</xs:documentation></xs:annotation>

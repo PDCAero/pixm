@@ -41,6 +41,8 @@
                         <pixm:distanceFromCenterline uom="M">22</pixm:distanceFromCenterline>
                         <pixm:height uom="CM">40</pixm:height>
                     </pixm:criticalRidge>
+                    <pixm:furtherClearanceTime>2026-12-15T06:30:00Z</pixm:furtherClearanceTime>
+                    <pixm:furtherTotalClearance>YES</pixm:furtherTotalClearance>
                     <pixm:nextObservationTime>2026-12-15T07:00:00Z</pixm:nextObservationTime>
                 </pixm:runwayContamination>
 
