@@ -14,9 +14,9 @@ task (CLAUDE.md §4.3); remove each item when fixed and log it in `CHANGELOG.md`
 | S7 | No `uom` on `ValSlopeType`, `ValMagneticVariationType`, `ValMagneticVariationChangeType`, `ValRunwayEntryAngleType`; add (slope: new `UomSlopeType` with `PERCENT`; others: `UomAngleType`) | `PIXM_Measures`, `PIXM_UoM` | No (decided) |
 | S8 | Dimensionless measures lack definitions stating "dimensionless" and range: `ValMuType`, `ValFrictionType`, `ValPCNType`, `ValPercentType` | `PIXM_Measures` | No |
 | S9 | `ValFrictionType` and `ValMuType` may duplicate each other | `PIXM_Measures` | Yes, if merging |
-| S10 | XSD primitives used directly on properties (94 uses, e.g. `takeoffRequestId` as `xs:string`) | `PIXM_Features` | Per case if type meaning changes |
-| S11 | Property elements without explicit `minOccurs`/`maxOccurs` (89 lint warnings) | `PIXM_Features`, `PIXM_AbstractGML_ObjectTypes`, `PIXM_DataTypes` | No |
-| S12 | Documentation largely absent (1,627 `DOC` lint warnings) | all | No (fix on touch; bulk pass optional) |
+| S10 | XSD primitives used directly on properties (93 uses, e.g. `takeoffRequestId` as `xs:string`) | `PIXM_Features` | Per case if type meaning changes |
+| S11 | Property elements without explicit `minOccurs`/`maxOccurs` (79 lint warnings) | `PIXM_Features`, `PIXM_AbstractGML_ObjectTypes`, `PIXM_DataTypes` | No |
+| S12 | Documentation largely absent (1,613 `DOC` lint warnings) | all | No (fix on touch; bulk pass optional) |
 | S13 | Feature types named `…Extension` that are not extensions | `AircraftConfigurationExtension`, `LandingAircraftConfigurationExtension` | Yes (open.md #7) |
 | S14 | 69 properties mandatory (`minOccurs="1"`) against the optional-by-default principle | `PIXM_Features` | Yes (open.md #8) |
 
