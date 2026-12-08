@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Purpose:   Unsolicited message giving the operational status of all six runway ends at
+             an aerodrome (all open), sent without a prior request.
+  Scenario:  Example 4 - Runway Status Messages.
+  PIXM:      0.5
+  Exercises: SimpleRunwayStatusMessage (AbstractPIXMNotification), SimpleRunwayEndStatus.
+  Data:      Illustrative only, based on a real aerodrome (LSZH). Identifiers are fictional.
+             Not for operational use.
+-->
+<pixm:SimpleRunwayStatusMessage xmlns:pixm="http://www.pixm.aero/schema/0.5"
+                                xmlns:gml="http://www.opengis.net/gml/3.2"
+                                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+                                gml:id="rs_msg_1">
+    <pixm:timeSlice>
+        <pixm:SimpleRunwayStatusMessageTimeSlice gml:id="rs_msg_ts_1">
+            <gml:validTime>
+                <gml:TimePeriod gml:id="tp_msg_1">
+                    <gml:beginPosition>2026-05-01T00:00:00Z</gml:beginPosition>
+                    <gml:endPosition indeterminatePosition="unknown"/>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <pixm:interpretation>BASELINE</pixm:interpretation>
+
+            <!-- Message metadata -->
+            <pixm:messageId>7c9e6679-7425-40de-944b-e07fc1f90ae7</pixm:messageId>
+            <pixm:serviceStatusCode>200</pixm:serviceStatusCode>
+            <pixm:sourceId>3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b</pixm:sourceId>
+
+            <!-- Message content -->
+            <pixm:aerodromeDesignator>LSZH</pixm:aerodromeDesignator>
+
+            <pixm:runwayEndStatus>
+                <pixm:openLanding>YES</pixm:openLanding>
+                <pixm:openTakeoff>YES</pixm:openTakeoff>
+                <pixm:runwayDirectionDesignator>16</pixm:runwayDirectionDesignator>
+            </pixm:runwayEndStatus>
+            <pixm:runwayEndStatus>
+                <pixm:openLanding>YES</pixm:openLanding>
+                <pixm:openTakeoff>YES</pixm:openTakeoff>
+                <pixm:runwayDirectionDesignator>34</pixm:runwayDirectionDesignator>
+            </pixm:runwayEndStatus>
+            <pixm:runwayEndStatus>
+                <pixm:openLanding>YES</pixm:openLanding>
+                <pixm:openTakeoff>YES</pixm:openTakeoff>
+                <pixm:runwayDirectionDesignator>14</pixm:runwayDirectionDesignator>
+            </pixm:runwayEndStatus>
+            <pixm:runwayEndStatus>
+                <pixm:openLanding>YES</pixm:openLanding>
+                <pixm:openTakeoff>YES</pixm:openTakeoff>
+                <pixm:runwayDirectionDesignator>32</pixm:runwayDirectionDesignator>
+            </pixm:runwayEndStatus>
+            <pixm:runwayEndStatus>
+                <pixm:openLanding>YES</pixm:openLanding>
+                <pixm:openTakeoff>YES</pixm:openTakeoff>
+                <pixm:runwayDirectionDesignator>10</pixm:runwayDirectionDesignator>
+            </pixm:runwayEndStatus>
+            <pixm:runwayEndStatus>
+                <pixm:openLanding>YES</pixm:openLanding>
+                <pixm:openTakeoff>YES</pixm:openTakeoff>
+                <pixm:runwayDirectionDesignator>28</pixm:runwayDirectionDesignator>
+            </pixm:runwayEndStatus>
+        </pixm:SimpleRunwayStatusMessageTimeSlice>
+    </pixm:timeSlice>
+</pixm:SimpleRunwayStatusMessage>
