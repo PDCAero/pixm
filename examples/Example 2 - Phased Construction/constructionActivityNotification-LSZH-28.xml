@@ -8,7 +8,7 @@
   PIXM:      0.5
   Exercises: ConstructionActivityNotification, ConstructionPhase, Timesheet (work schedule),
              SimpleRunwayEndStatus, PerformanceRunway (runwayDirectionDesignator, runwayExtent),
-             PerformanceObstacleSet, PerformanceObstacle (sourceVerticalStructure by reference),
+             PerformanceObstacleSet and PerformanceObstacle (data blocks; source by reference),
              VerticalStructure, VerticalStructurePart.
   Data:      Illustrative only, based on a real aerodrome (LSZH) and on phasing information
              provided by the aerodrome. Not for operational use.
@@ -73,56 +73,24 @@
                             <pixm:toda uom="M">2560</pixm:toda>
                             <pixm:todaSlope>-0.32</pixm:todaSlope>
                             <pixm:tora uom="M">2500</pixm:tora>
-                            <pixm:obstacleSet gml:id="obsset_lszh_28_ph1">
-                                <pixm:timeSlice>
-                                    <pixm:PerformanceObstacleSetTimeSlice gml:id="obsset_lszh_28_ph1_ts1">
-                                        <gml:validTime>
-                                            <gml:TimePeriod gml:id="obsset_lszh_28_ph1_tp1">
-                                                <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                            </gml:TimePeriod>
-                                        </gml:validTime>
-                                        <pixm:interpretation>BASELINE</pixm:interpretation>
-                                        <pixm:numObs>2</pixm:numObs>
-                                        <pixm:referencePointName>DER</pixm:referencePointName>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph1_1">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph1_1_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph1_1_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">4.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">149</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">108</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs1_1"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph1_2">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph1_2_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph1_2_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">8.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">490</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">146</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs1_4"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                    </pixm:PerformanceObstacleSetTimeSlice>
-                                </pixm:timeSlice>
+                            <pixm:obstacleSet>
+                                <pixm:referencePointName>DER</pixm:referencePointName>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH1-OBS1</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">4.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">149</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">108</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs1_1"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH1-OBS2</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">8.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">490</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">146</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs1_4"/>
+                                </pixm:obstacleDefinition>
                             </pixm:obstacleSet>
                             <pixm:runwayExtent>
                                 <gml:Polygon gml:id="prwy_lszh_28_ph1_extent" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -210,128 +178,56 @@
                             <pixm:toda uom="M">2560</pixm:toda>
                             <pixm:todaSlope>-0.32</pixm:todaSlope>
                             <pixm:tora uom="M">2500</pixm:tora>
-                            <pixm:obstacleSet gml:id="obsset_lszh_28_ph2">
-                                <pixm:timeSlice>
-                                    <pixm:PerformanceObstacleSetTimeSlice gml:id="obsset_lszh_28_ph2_ts1">
-                                        <gml:validTime>
-                                            <gml:TimePeriod gml:id="obsset_lszh_28_ph2_tp1">
-                                                <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                            </gml:TimePeriod>
-                                        </gml:validTime>
-                                        <pixm:interpretation>BASELINE</pixm:interpretation>
-                                        <pixm:numObs>6</pixm:numObs>
-                                        <pixm:referencePointName>DER</pixm:referencePointName>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph2_1">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph2_1_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph2_1_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">0.624</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">2473</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">74.6</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>BEGIN_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph2_2">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph2_2_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph2_2_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">0.624</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">85</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">74.6</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph2_3">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph2_3_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph2_3_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">0.624</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">113</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">51</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph2_4">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph2_4_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph2_4_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">0.624</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">126</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">22</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph2_5">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph2_5_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph2_5_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">174</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">108</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_1"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph2_6">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph2_6_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph2_6_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">2.538</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">334</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">130</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_3"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                    </pixm:PerformanceObstacleSetTimeSlice>
-                                </pixm:timeSlice>
+                            <pixm:obstacleSet>
+                                <pixm:referencePointName>DER</pixm:referencePointName>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH2-OBS1</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">0.624</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">2473</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">74.6</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>BEGIN_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH2-OBS2</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">0.624</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">85</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">74.6</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH2-OBS3</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">0.624</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">113</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">51</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH2-OBS4</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">0.624</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">126</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">22</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH2-OBS5</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">174</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">108</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_1"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH2-OBS6</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">2.538</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">334</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">130</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_3"/>
+                                </pixm:obstacleDefinition>
                             </pixm:obstacleSet>
                             <pixm:runwayExtent>
                                 <gml:Polygon gml:id="prwy_lszh_28_ph2_extent" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -444,128 +340,56 @@
                             <pixm:toda uom="M">2560</pixm:toda>
                             <pixm:todaSlope>-0.32</pixm:todaSlope>
                             <pixm:tora uom="M">2500</pixm:tora>
-                            <pixm:obstacleSet gml:id="obsset_lszh_28_ph3">
-                                <pixm:timeSlice>
-                                    <pixm:PerformanceObstacleSetTimeSlice gml:id="obsset_lszh_28_ph3_ts1">
-                                        <gml:validTime>
-                                            <gml:TimePeriod gml:id="obsset_lszh_28_ph3_tp1">
-                                                <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                            </gml:TimePeriod>
-                                        </gml:validTime>
-                                        <pixm:interpretation>BASELINE</pixm:interpretation>
-                                        <pixm:numObs>6</pixm:numObs>
-                                        <pixm:referencePointName>DER</pixm:referencePointName>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph3_1">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph3_1_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph3_1_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">2.258</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">95.5</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">102</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_6"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph3_2">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph3_2_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph3_2_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">222</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">29</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_3"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph3_3">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph3_3_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph3_3_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">216</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">114</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_1"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph3_4">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph3_4_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph3_4_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">274</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">95</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_2"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph3_5">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph3_5_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph3_5_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">10.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">340</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_4"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph3_6">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph3_6_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph3_6_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.001</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">486</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_5"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                    </pixm:PerformanceObstacleSetTimeSlice>
-                                </pixm:timeSlice>
+                            <pixm:obstacleSet>
+                                <pixm:referencePointName>DER</pixm:referencePointName>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH3-OBS1</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">2.258</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">95.5</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">102</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_6"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH3-OBS2</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">222</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">29</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_3"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH3-OBS3</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">216</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">114</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_1"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH3-OBS4</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">274</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">95</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_2"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH3-OBS5</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">10.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">340</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_4"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH3-OBS6</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.001</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">486</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_5"/>
+                                </pixm:obstacleDefinition>
                             </pixm:obstacleSet>
                             <pixm:runwayExtent>
                                 <gml:Polygon gml:id="prwy_lszh_28_ph3_extent" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -753,128 +577,56 @@
                             <pixm:toda uom="M">2560</pixm:toda>
                             <pixm:todaSlope>-0.32</pixm:todaSlope>
                             <pixm:tora uom="M">2500</pixm:tora>
-                            <pixm:obstacleSet gml:id="obsset_lszh_28_ph4">
-                                <pixm:timeSlice>
-                                    <pixm:PerformanceObstacleSetTimeSlice gml:id="obsset_lszh_28_ph4_ts1">
-                                        <gml:validTime>
-                                            <gml:TimePeriod gml:id="obsset_lszh_28_ph4_tp1">
-                                                <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                            </gml:TimePeriod>
-                                        </gml:validTime>
-                                        <pixm:interpretation>BASELINE</pixm:interpretation>
-                                        <pixm:numObs>6</pixm:numObs>
-                                        <pixm:referencePointName>DER</pixm:referencePointName>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph4_1">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph4_1_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph4_1_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">2.162</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">75</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">99</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_6"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph4_2">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph4_2_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph4_2_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">222</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">29</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_3"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph4_3">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph4_3_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph4_3_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">216</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">114</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_1"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph4_4">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph4_4_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph4_4_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">274</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">95</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_2"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph4_5">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph4_5_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph4_5_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">10.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">340</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_4"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph4_6">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph4_6_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph4_6_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.001</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">486</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_5"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                    </pixm:PerformanceObstacleSetTimeSlice>
-                                </pixm:timeSlice>
+                            <pixm:obstacleSet>
+                                <pixm:referencePointName>DER</pixm:referencePointName>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH4-OBS1</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">2.162</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">75</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">99</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_6"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH4-OBS2</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">222</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">29</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_3"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH4-OBS3</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">216</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">114</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_1"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH4-OBS4</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">274</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">95</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_2"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH4-OBS5</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">10.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">340</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_4"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH4-OBS6</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.001</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">486</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_5"/>
+                                </pixm:obstacleDefinition>
                             </pixm:obstacleSet>
                             <pixm:runwayExtent>
                                 <gml:Polygon gml:id="prwy_lszh_28_ph4_extent" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -1062,56 +814,24 @@
                             <pixm:toda uom="M">2560</pixm:toda>
                             <pixm:todaSlope>-0.32</pixm:todaSlope>
                             <pixm:tora uom="M">2500</pixm:tora>
-                            <pixm:obstacleSet gml:id="obsset_lszh_28_ph5">
-                                <pixm:timeSlice>
-                                    <pixm:PerformanceObstacleSetTimeSlice gml:id="obsset_lszh_28_ph5_ts1">
-                                        <gml:validTime>
-                                            <gml:TimePeriod gml:id="obsset_lszh_28_ph5_tp1">
-                                                <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                            </gml:TimePeriod>
-                                        </gml:validTime>
-                                        <pixm:interpretation>BASELINE</pixm:interpretation>
-                                        <pixm:numObs>2</pixm:numObs>
-                                        <pixm:referencePointName>DER</pixm:referencePointName>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph5_1">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph5_1_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph5_1_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">111</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">30</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs5_2"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph5_2">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph5_2_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph5_2_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">129</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">104</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs5_1"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                    </pixm:PerformanceObstacleSetTimeSlice>
-                                </pixm:timeSlice>
+                            <pixm:obstacleSet>
+                                <pixm:referencePointName>DER</pixm:referencePointName>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH5-OBS1</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">111</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">30</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs5_2"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH5-OBS2</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">129</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">104</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs5_1"/>
+                                </pixm:obstacleDefinition>
                             </pixm:obstacleSet>
                             <pixm:runwayExtent>
                                 <gml:Polygon gml:id="prwy_lszh_28_ph5_extent" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -1199,110 +919,48 @@
                             <pixm:toda uom="M">2410</pixm:toda>
                             <pixm:todaSlope>-0.32</pixm:todaSlope>
                             <pixm:tora uom="M">2350</pixm:tora>
-                            <pixm:obstacleSet gml:id="obsset_lszh_28_ph6">
-                                <pixm:timeSlice>
-                                    <pixm:PerformanceObstacleSetTimeSlice gml:id="obsset_lszh_28_ph6_ts1">
-                                        <gml:validTime>
-                                            <gml:TimePeriod gml:id="obsset_lszh_28_ph6_tp1">
-                                                <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                            </gml:TimePeriod>
-                                        </gml:validTime>
-                                        <pixm:interpretation>BASELINE</pixm:interpretation>
-                                        <pixm:numObs>5</pixm:numObs>
-                                        <pixm:referencePointName>DER</pixm:referencePointName>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph6_1">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph6_1_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph6_1_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">22</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">90</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_4"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph6_2">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph6_2_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph6_2_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">97</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_5"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph6_3">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph6_3_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph6_3_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">4.086</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">73</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">90</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_3"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph6_4">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph6_4_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph6_4_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">4.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">97</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">30</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_2"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                        <pixm:obstacleDefinition gml:id="pobs_lszh_28_ph6_5">
-                                            <pixm:timeSlice>
-                                                <pixm:PerformanceObstacleTimeSlice gml:id="pobs_lszh_28_ph6_5_ts1">
-                                                    <gml:validTime>
-                                                        <gml:TimePeriod gml:id="pobs_lszh_28_ph6_5_tp1">
-                                                            <gml:beginPosition>2027-03-01T00:00:00Z</gml:beginPosition>
-                                                            <gml:endPosition>2027-09-20T00:00:00Z</gml:endPosition>
-                                                        </gml:TimePeriod>
-                                                    </gml:validTime>
-                                                    <pixm:interpretation>BASELINE</pixm:interpretation>
-                                                    <pixm:heightAboveReference uom="M">4.586</pixm:heightAboveReference>
-                                                    <pixm:longitudinalDistance uom="M">72</pixm:longitudinalDistance>
-                                                    <pixm:lateralDistance uom="M">92</pixm:lateralDistance>
-                                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
-                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_1"/>
-                                                </pixm:PerformanceObstacleTimeSlice>
-                                            </pixm:timeSlice>
-                                        </pixm:obstacleDefinition>
-                                    </pixm:PerformanceObstacleSetTimeSlice>
-                                </pixm:timeSlice>
+                            <pixm:obstacleSet>
+                                <pixm:referencePointName>DER</pixm:referencePointName>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH6-OBS1</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">22</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">90</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_4"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH6-OBS2</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">5.086</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">97</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_5"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH6-OBS3</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">4.086</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">73</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">90</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_3"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH6-OBS4</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">4.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">97</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">30</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_2"/>
+                                </pixm:obstacleDefinition>
+                                <pixm:obstacleDefinition>
+                                    <pixm:designator>PH6-OBS5</pixm:designator>
+                                    <pixm:heightAboveReference uom="M">4.586</pixm:heightAboveReference>
+                                    <pixm:longitudinalDistance uom="M">72</pixm:longitudinalDistance>
+                                    <pixm:lateralDistance uom="M">92</pixm:lateralDistance>
+                                    <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_1"/>
+                                </pixm:obstacleDefinition>
                             </pixm:obstacleSet>
                             <pixm:runwayExtent>
                                 <gml:Polygon gml:id="prwy_lszh_28_ph6_extent" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">

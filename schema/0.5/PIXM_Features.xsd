@@ -201,115 +201,85 @@
 		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
 	</xs:complexType>
 	
-	<xs:element name="PerformanceObstacleTimeSlice" type="pixm:PerformanceObstacleTimeSliceType" substitutionGroup="pixm:AbstractPIXMTimeSlice"/>
-	<xs:complexType name="PerformanceObstacleTimeSliceType">
+	<xs:element name="PerformanceObstacle" type="pixm:PerformanceObstacleType">
 		<xs:annotation>
-			<xs:documentation>A time slice of a performance obstacle: the position and height of an obstacle relative to the runway, as used in takeoff performance calculations, and the obstacle or vertical structure it is derived from, during one period of validity. [PIXM]</xs:documentation>
+			<xs:documentation>An obstacle given relative to a runway (distance along and from the extended centerline, and height), as used in takeoff performance calculations. A data block without time slices: it is valid as long as the performance runway definition that contains it (DEC-0009). [PIXM]</xs:documentation>
 		</xs:annotation>
-		<xs:complexContent>
-			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
-				<xs:sequence>
-					<!-- TODO(CCB): the reference elevation of heightAboveReference is not defined (open.md #17). -->
-					<xs:element name="heightAboveReference" type="pixm:ValDistanceVerticalType" minOccurs="1" maxOccurs="1">
-						<xs:annotation>
-							<xs:documentation>The height of the top of the obstacle above the reference elevation of the runway-relative obstacle data, positive upward. [PIXM]</xs:documentation>
-						</xs:annotation>
-					</xs:element>
-					<xs:element name="longitudinalDistance" type="pixm:ValDistanceType" minOccurs="1" maxOccurs="1">
-						<xs:annotation>
-							<xs:documentation>The distance from the obstacle datum point to the obstacle, measured along the extended runway centerline in the direction of takeoff. [PIXM]</xs:documentation>
-						</xs:annotation>
-					</xs:element>
-					<xs:element name="lateralDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
-						<xs:annotation>
-							<xs:documentation>The distance of the obstacle from the extended runway centerline, measured perpendicular to it. The side of the centerline is not given. [PIXM]</xs:documentation>
-						</xs:annotation>
-					</xs:element>
-					<xs:element name="obstacleDatum" type="pixm:CodeObstacleDatumType" minOccurs="0" maxOccurs="1">
-						<xs:annotation>
-							<xs:documentation>The point on the runway from which the longitudinal distance is measured. [PIXM]</xs:documentation>
-						</xs:annotation>
-					</xs:element>
-					<xs:choice minOccurs="0" maxOccurs="1">
-						<xs:element name="sourceObstacle" type="pixm:ObstacleType" minOccurs="1" maxOccurs="1">
-							<xs:annotation>
-								<xs:documentation>The obstacle from which this runway-relative obstacle is derived, given as an embedded Obstacle feature. [PIXM]</xs:documentation>
-							</xs:annotation>
-						</xs:element>
-						<xs:element name="sourceVerticalStructure" type="pixm:VerticalStructurePropertyType" minOccurs="1" maxOccurs="1">
-							<xs:annotation>
-								<xs:documentation>The vertical structure from which this runway-relative obstacle is derived, either embedded or referenced, for example an obstruction given elsewhere in the same message or in another message. [PIXM]</xs:documentation>
-							</xs:annotation>
-						</xs:element>
-					</xs:choice>
-				</xs:sequence>
-			</xs:extension>
-		</xs:complexContent>
-	</xs:complexType>
-	
-	<xs:element name="PerformanceObstacle" type="pixm:PerformanceObstacleType" substitutionGroup="pixm:AbstractPIXMFeature"/>
+	</xs:element>
 	<xs:complexType name="PerformanceObstacleType">
 		<xs:annotation>
-			<xs:documentation>An obstacle given relative to a runway (distance along and from the extended centerline, and height), as used in takeoff performance calculations. [PIXM]</xs:documentation>
-		</xs:annotation>
-		<xs:complexContent>
-			<xs:extension base="pixm:AbstractPIXMFeatureType">
-				<xs:sequence>
-					<xs:element name="timeSlice" type="pixm:PerformanceObstacleTimeSlicePropertyType" minOccurs="1" maxOccurs="unbounded">
-						<xs:annotation>
-							<xs:documentation>A time slice of the Performance Obstacle feature: its state during one period of validity. [AIXM 5.1.1]</xs:documentation>
-						</xs:annotation>
-					</xs:element>
-				</xs:sequence>
-			</xs:extension>
-		</xs:complexContent>
-	</xs:complexType>
-	<xs:complexType name="PerformanceObstacleTimeSlicePropertyType">
-		<xs:annotation>
-			<xs:documentation>A property that contains one Performance Obstacle time slice. [AIXM 5.1.1]</xs:documentation>
+			<xs:documentation>An obstacle given relative to a runway (distance along and from the extended centerline, and height), as used in takeoff performance calculations. A data block without time slices: it is valid as long as the performance runway definition that contains it (DEC-0009). [PIXM]</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
-			<xs:element ref="pixm:PerformanceObstacleTimeSlice" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="designator" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The designator of the obstacle, unique within its obstacle set, so that results such as obstacle clearances can refer to it (e.g. PH1-OBS1). [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<!-- TODO(CCB): the reference elevation of heightAboveReference is not defined (open.md #17). -->
+			<xs:element name="heightAboveReference" type="pixm:ValDistanceVerticalType" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The height of the top of the obstacle above the reference elevation of the runway-relative obstacle data, positive upward. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="longitudinalDistance" type="pixm:ValDistanceType" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The distance from the obstacle datum point to the obstacle, measured along the extended runway centerline in the direction of takeoff. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="lateralDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The distance of the obstacle from the extended runway centerline, measured perpendicular to it. The side of the centerline is not given. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="obstacleDatum" type="pixm:CodeObstacleDatumType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The point on the runway from which the longitudinal distance is measured. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:choice minOccurs="0" maxOccurs="1">
+				<xs:element name="sourceObstacle" type="pixm:ObstacleType" minOccurs="1" maxOccurs="1">
+					<xs:annotation>
+						<xs:documentation>The obstacle from which this runway-relative obstacle is derived, given as an embedded Obstacle feature. [PIXM]</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="sourceVerticalStructure" type="pixm:VerticalStructurePropertyType" minOccurs="1" maxOccurs="1">
+					<xs:annotation>
+						<xs:documentation>The vertical structure from which this runway-relative obstacle is derived, either embedded or referenced, for example an obstruction given elsewhere in the same message or in another message. [PIXM]</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+
 		</xs:sequence>
-		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
 	</xs:complexType>
-	
-	<xs:element name="PerformanceObstacleSetTimeSlice" type="pixm:PerformanceObstacleSetTimeSliceType" substitutionGroup="pixm:AbstractPIXMTimeSlice"/>
-	<xs:complexType name="PerformanceObstacleSetTimeSliceType">
-		<xs:complexContent>
-			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
-				<xs:sequence>
-					<xs:element name="numObs" type="xs:int"/>
-					<xs:element name="referencePointName" type="xs:string" minOccurs="0"/>
-					<xs:element name="referencePointGeometry" type="gml:PointType" minOccurs="0"/>
-					<xs:element name="obstacleDefinition" type="pixm:PerformanceObstacleType" minOccurs="0" maxOccurs="unbounded"/>
-				</xs:sequence>
-			</xs:extension>
-		</xs:complexContent>
-	</xs:complexType>
-	
-	<xs:element name="PerformanceObstacleSet" type="pixm:PerformanceObstacleSetType" substitutionGroup="pixm:AbstractPIXMFeature"/> 	
+
+	<xs:element name="PerformanceObstacleSet" type="pixm:PerformanceObstacleSetType">
+		<xs:annotation>
+			<xs:documentation>A set of obstacles given relative to a runway, for takeoffs with the performance runway definition that contains it. A data block without time slices: it is valid as long as that performance runway definition (DEC-0009). [PIXM]</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="PerformanceObstacleSetType">
-		<xs:complexContent>
-			<xs:extension base="pixm:AbstractPIXMFeatureType">
-				<xs:sequence>
-					<xs:element name="timeSlice" type="pixm:PerformanceObstacleSetTimeSlicePropertyType" minOccurs="1" maxOccurs="unbounded">
-						<xs:annotation>
-							<xs:documentation>A time slice of the Performance Obstacle Set feature: its state during one period of validity. [AIXM 5.1.1]</xs:documentation>
-						</xs:annotation>
-					</xs:element>
-				</xs:sequence>
-			</xs:extension>
-		</xs:complexContent>
-	</xs:complexType>
-	<xs:complexType name="PerformanceObstacleSetTimeSlicePropertyType">
 		<xs:annotation>
-			<xs:documentation>A property that contains one Performance Obstacle Set time slice. [AIXM 5.1.1]</xs:documentation>
+			<xs:documentation>A set of obstacles given relative to a runway, for takeoffs with the performance runway definition that contains it. A data block without time slices: it is valid as long as that performance runway definition (DEC-0009). [PIXM]</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
-			<xs:element ref="pixm:PerformanceObstacleSetTimeSlice" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="referencePointName" type="pixm:TextNameType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The name of the point on the runway to which the obstacle set refers (e.g. DER for the departure end of the runway), for human readers. Each obstacle states its own datum. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<!-- TODO(CCB): referencePointGeometry is typed gml:PointType (a geometry, not a geometry property); overlaps obstacleDatum on each obstacle. -->
+			<xs:element name="referencePointGeometry" type="gml:PointType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The position of the point on the runway to which the obstacle set refers. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="obstacleDefinition" type="pixm:PerformanceObstacleType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>An obstacle of the set. Unordered. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 		</xs:sequence>
-		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
 	</xs:complexType>
 	
 	<xs:element name="ObstacleAccountabilitySplayTimeSlice" type="pixm:ObstacleAccountabilitySplayTimeSliceType" substitutionGroup="pixm:AbstractPIXMTimeSlice"/>

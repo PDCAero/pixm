@@ -4,6 +4,15 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-08 — Performance obstacles as data blocks (DEC-0009)
+- CHANGE  PIXM_Features: `PerformanceObstacle` feature (with `PerformanceObstacleTimeSlice`, `…TimeSlicePropertyType`) → data block (global element and type, no time slices); its properties move from the time slice to the block. Compat: breaking. Ref: DEC-0009.
+- CHANGE  PIXM_Features: `PerformanceObstacleSet` feature (with `PerformanceObstacleSetTimeSlice`, `…TimeSlicePropertyType`) → data block. Compat: breaking. Ref: DEC-0009.
+- REMOVE  PIXM_Features: `PerformanceObstacleSet/numObs` (repeated the number of obstacles). Compat: breaking. Ref: DEC-0009.
+- ADD     PIXM_Features: `PerformanceObstacle/designator` (`TextDesignatorType`, 0..1). Compat: none. Ref: DEC-0009.
+- CHANGE  PIXM_Features: `PerformanceObstacleSet/referencePointName` `xs:string` → `pixm:TextNameType` (max 60 upper-case characters); definitions and explicit occurrences on the set (fix on touch). Compat: breaking. Ref: DEC-0009.
+- CHANGE  examples: Example 2 obstacle sets and obstacles written as data blocks, with designators (`PH1-OBS1` …), without `numObs`. Compat: none. Ref: DEC-0009.
+- DOC     tools/lint-baseline.json: 11 fixed entries removed; known-defects S10, S11, S12 counts updated. Compat: none.
+
 ### 2026-12-08 — Performance obstacle source reference (DEC-0008)
 - ADD     PIXM_Features: `VerticalStructurePropertyType` (embedded `VerticalStructure` or `xlink:href` reference, GML association pattern). Compat: none. Ref: DEC-0008.
 - CHANGE  PIXM_Features: `PerformanceObstacleTimeSlice/sourceAIXMObstacle` (`VerticalStructureType`) → `sourceVerticalStructure` (`VerticalStructurePropertyType`). Compat: breaking (no example used it). Ref: DEC-0008.
