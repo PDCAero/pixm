@@ -4,6 +4,27 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-11-21 — Departure intersection and landing exit status notifications (DEC-0005)
+- ADD     PIXM_Messages: abstract `AbstractRunwayAccessPointStatus` (with time slice: aerodrome, runway direction and point designators, `closed`, `active`, `restriction` as `UsageLimitation`), and notifications `DepartureIntersectionStatus` and `LandingExitStatus` with time slices and wrappers. Compat: none. Ref: DEC-0005.
+- ADD     examples: Example 3 status notifications `departureIntersectionStatus-10-B9.xml` and `landingExitStatus-10-J.xml` (BASELINE + TEMPDELTA). Compat: none.
+
+### 2026-11-21 — LandingExit displacement removed (DEC-0005)
+- REMOVE  PIXM_Features: `LandingExit/displacementFromFullLength` (unreleased; no agreed meaning for exits). Example 3 values (all 0) removed. Compat: none. Ref: DEC-0005.
+
+### 2026-11-21 — Example 3 converted to DepartureIntersection / LandingExit (DEC-0005)
+- CHANGE  examples: `Example 3 - Landing Exits and Departure Ints` (41 departure intersections, 84 landing exits) converted to the DEC-0005 structure, values kept; AIXM elements replaced by PIXM blocks; headers added. Compat: none.
+- FIX     examples: Example 3 vertical datum NAVD88 → EGM_96 (illustrative); elevations rounded to 4 decimal places (schema limit); designators upper-cased (e.g. `E(North)` → `E(NORTH)`); runway direction of landing exits taken from the reference point designator. Compat: none. Ref: DEC-0005.
+- DOC     known-defects: E3 and E5 removed (fixed); E9 updated. Compat: none.
+
+### 2026-11-21 — Departure intersection and landing exit features (DEC-0005)
+- ADD     PIXM_Features: feature `DepartureIntersection` (with `DepartureIntersectionTimeSlice`, `…TimeSlicePropertyType`): designators, description, entry side, runway reference point, distance reference point and line, usage limitation, entry angle, line-up-and-wait, rolling takeoff, slope, displacement, declared distances, performance runway. Compat: none. Ref: DEC-0005.
+- ADD     PIXM_Features: feature `LandingExit` (with `LandingExitTimeSlice`, `…TimeSlicePropertyType`): designators, description, exit side, runway reference point, distance reference point, reference point, usage limitation, exit angle, land-and-hold-short point, maximum/minimum/target exit speed, slope, displacement, declared distances, performance runway. Compat: none. Ref: DEC-0005.
+
+### 2026-11-21 — Shared blocks for departure intersections and landing exits (DEC-0005)
+- ADD     PIXM_Codelists, PIXM_DataTypes: `CodeRunwayPointRole` (AIXM 5.1.1 roles + `END_ROLLOUT`), `CodeTirePressureCategory`, `CodePavementEvaluationMethod`, `CodeRunwaySide` (closed) and `CodeVerticalDatum` (open, `OTHER` by CCB exception), each with base and wrapper types. Compat: none. Ref: DEC-0005.
+- ADD     PIXM_Features: data blocks `DeclaredDistances`, `ElevatedPoint`, `RunwayReferencePoint`, `BearingStrength`, `UsageLimitation` (global elements, no time slices). Compat: none. Ref: DEC-0005.
+- ADD     examples: `Example 5 - Standalone Data Blocks` (runway reference point, declared distances, usage limitation sent on their own). Compat: none.
+
 ### 2026-11-21 — Simple runway status messages (port from branch `simple-runway-status`, DEC-0004)
 - ADD     PIXM_Messages: new schema file with `PIXMRequest`, `PIXMResponse`, `PIXMMessage` bases and `SimpleRunwayStatusRequest`, `SimpleRunwayStatusResponse`, `SimpleRunwayStatusMessage`, `SimpleRunwayEndStatus`, ported from the unmerged 0.1 branch. Compat: none.
 - CHANGE  PIXM_Messages: namespace `…/schema/0.1` → `…/schema/0.5`; include `PIXM_Features.XSD` → `PIXM_Features.xsd`; AIXM import local path → `https://aixm.aero/schema/5.1.1/AIXM_Features.xsd`. Compat: none.
