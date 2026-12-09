@@ -969,11 +969,27 @@
   </xs:simpleType>
 
   <xs:simpleType name="CodeObstacleDatumBaseType">
+    <xs:annotation>
+      <xs:documentation>The point on the runway from which the longitudinal distance of a runway-relative obstacle is measured, along the extended runway centerline in the direction of takeoff. Closed list. [PIXM]</xs:documentation>
+    </xs:annotation>
     <xs:union>
       <xs:simpleType>
         <xs:restriction base="xs:string">
-          <xs:enumeration value="BEGIN_TORA"/>
-          <xs:enumeration value="END_TORA"/>
+          <xs:enumeration value="BEGIN_TORA">
+            <xs:annotation>
+              <xs:documentation>The start of the takeoff run available. [PIXM]</xs:documentation>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="END_TORA">
+            <xs:annotation>
+              <xs:documentation>The end of the takeoff run available. [PIXM]</xs:documentation>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="END_TODA">
+            <xs:annotation>
+              <xs:documentation>The end of the takeoff distance available: the end of the clearway where one is provided, otherwise the end of the takeoff run available. [PIXM]</xs:documentation>
+            </xs:annotation>
+          </xs:enumeration>
         </xs:restriction>
       </xs:simpleType>
     </xs:union>

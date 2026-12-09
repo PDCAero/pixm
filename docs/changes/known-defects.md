@@ -15,18 +15,18 @@ task (CLAUDE.md §4.3); remove each item when fixed and log it in `CHANGELOG.md`
 | S8 | Dimensionless measures lack definitions stating "dimensionless" and range: `ValMuType`, `ValFrictionType`, `ValPCNType`, `ValPercentType` | `PIXM_Measures` | No |
 | S9 | `ValFrictionType` and `ValMuType` may duplicate each other | `PIXM_Measures` | Yes, if merging |
 | S10 | XSD primitives used directly on properties (93 uses, e.g. `takeoffRequestId` as `xs:string`) | `PIXM_Features` | Per case if type meaning changes |
-| S11 | Property elements without explicit `minOccurs`/`maxOccurs` (79 lint warnings) | `PIXM_Features`, `PIXM_AbstractGML_ObjectTypes`, `PIXM_DataTypes` | No |
-| S12 | Documentation largely absent (1,613 `DOC` lint warnings) | all | No (fix on touch; bulk pass optional) |
+| S11 | Property elements without explicit `minOccurs`/`maxOccurs` (64 lint warnings) | `PIXM_Features`, `PIXM_AbstractGML_ObjectTypes`, `PIXM_DataTypes` | No |
+| S12 | Documentation largely absent (1,589 `DOC` lint warnings) | all | No (fix on touch; bulk pass optional) |
 | S13 | Feature types named `…Extension` that are not extensions | `AircraftConfigurationExtension`, `LandingAircraftConfigurationExtension` | Yes (open.md #7) |
 | S14 | 69 properties mandatory (`minOccurs="1"`) against the optional-by-default principle | `PIXM_Features` | Yes (open.md #8) |
 
 ## Examples (`known-defects` branch)
 | # | Defect | Where |
 |---|---|---|
-| E1 | 16 measure values without `uom` (`oeiASD`, `oeiTOD`, `oeiTOR`, `initialHalfWidth`, `maxHalfWidthAfterTurn`) | Example 1 response files; `zrh_phased_obstacles.xml` |
+| E1 | 16 measure values without `uom` (`oeiASD`, `oeiTOD`, `oeiTOR`, `initialHalfWidth`, `maxHalfWidthAfterTurn`) | Example 1 response files |
 | E2 | Not well-formed: closing tag mismatch at line 111 | `examples/temporal_example.xml` |
-| E4 | Headers lack the illustrative-data statement and PIXM version | Examples 1, 2 and `temporal_example.xml` |
+| E4 | Headers lack the illustrative-data statement and PIXM version | Example 1 and `temporal_example.xml` |
 | E6 | `gml:id` values contain colons (`urn:uuid:obs-…`); `gml:id` must be an NCName | Example 1 `takeoffRequest-28R_*.xml`, `takeoffRequest_01R_*.xml` |
-| E7 | Feature properties placed directly on the feature (no time slice), and time slices / `obstacleSet` placed directly in `gml:featureMember` | `zrh_phased_obstacles.xml`; `obstacleSet` in Example 1 requests |
-| E8 | Time slices have no `pixm:interpretation`, which the schema requires | Examples 1, 2 and `temporal_example.xml` |
-| E9 | Examples 1, 2 and `temporal_example.xml` fail validation (889 errors on 2026-11-21; was 1,014 before Example 3 was converted). Most are elements the schema does not define (e.g. `contextUsage`, `identifier`, `geometry`, `speedName`, `position`, `description`); others are nested blocks in an older style (e.g. `aircraftConfigurationTimeSlice`), properties out of sequence order, E6–E8 and invalid values | `python tools/validate.py`; open.md #11 |
+| E7 | Feature properties placed directly on the feature (no time slice), and time slices / `obstacleSet` placed directly in `gml:featureMember` | `obstacleSet` in Example 1 requests |
+| E8 | Time slices have no `pixm:interpretation`, which the schema requires | Example 1 and `temporal_example.xml` |
+| E9 | Example 1 and `temporal_example.xml` fail validation (785 errors on 2026-12-08; was 889 before Example 2 was converted and 1,014 before Example 3 was converted). Most are elements the schema does not define (e.g. `contextUsage`, `identifier`, `geometry`, `speedName`, `position`, `description`); others are nested blocks in an older style (e.g. `aircraftConfigurationTimeSlice`), properties out of sequence order, E6–E8 and invalid values | `python tools/validate.py`; open.md #11 |

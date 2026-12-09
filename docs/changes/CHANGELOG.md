@@ -4,6 +4,16 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-08 — Phased construction activities (DEC-0007)
+- ADD     PIXM_Messages: notification `ConstructionActivityNotification` (with time slice: aerodrome designator, name, description, `phase` 0..*) and wrapper; data block `ConstructionPhase` (designator, description, start and end time, work schedule, runway end status, performance runways, obstructions). Compat: none. Ref: DEC-0007.
+- ADD     PIXM_Features: `PerformanceRunwayTimeSlice` properties `runwayDirectionDesignator` (`TextDesignatorType`, 0..1) and `runwayExtent` (`gml:SurfacePropertyType`, 0..1). Compat: none. Ref: DEC-0007.
+- ADD     PIXM_Codelists: `CodeObstacleDatum` literal `END_TODA`. Compat: none. Ref: DEC-0007.
+- DOC     PIXM_Features: `PerformanceRunway` feature, time slice and its 18 existing properties brought into line: definitions, explicit `maxOccurs` (fix on touch); `TODO(CCB)` on slope sign convention, elevation reference point and `fixedCBRValue` primitive. Compat: none.
+- DOC     PIXM_Codelists, PIXM_DataTypes: definitions on `CodeObstacleDatumBaseType`, its literals and `CodeObstacleDatumType` (fix on touch). Compat: none.
+- CHANGE  examples: `Example 2 - Phased Construction/zrh_phased_obstacles.xml` converted to `constructionActivityNotification-LSZH-28.xml` (six phases; performance runways with obstacle sets and runway outlines; 24 obstacles as `VerticalStructure` obstructions); now validates. Fictional phase dates, name, work schedule and runway status added; DER distances given as `END_TORA` (one negative distance as `BEGIN_TORA`); heights rounded to 4 decimals; splays omitted. Compat: none. Ref: DEC-0007.
+- DOC     known-defects: Example 2 removed from E1, E4, E7, E8, E9; counts in S11, S12, E9 updated. Compat: none.
+- DOC     tools/lint-baseline.json: 39 fixed entries removed (`PerformanceRunway`, `CodeObstacleDatum`). Compat: none.
+
 ### 2026-12-06 — Temporary obstructions (DEC-0006)
 - ADD     PIXM_Codelists, PIXM_DataTypes: `CodeDayBaseType` / `CodeDayType` (MON–SUN, ANY; closed, reduced from AIXM 5.1.1). Compat: none. Ref: DEC-0006.
 - ADD     PIXM_DataTypes: `TextNameBaseType` / `TextNameType` (AIXM TextName facets, 1–60 characters) and `TextAeronauticalStudyIdentifierBaseType` / `TextAeronauticalStudyIdentifierType` (1–32 characters). Compat: none. Ref: DEC-0006.

@@ -524,4 +524,121 @@
 		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
 	</xs:complexType>
 
+	<!-- ========================================================== -->
+	<!-- Construction activities (DEC-0007)                         -->
+	<!-- ========================================================== -->
+
+	<xs:element name="ConstructionPhase" type="pixm:ConstructionPhaseType">
+		<xs:annotation>
+			<xs:documentation>One phase of a construction activity at an aerodrome: when it takes place, when work is done during it, and the performance-related information that applies while it lasts (runway availability, performance runway definitions and obstructions). [PIXM]</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="ConstructionPhaseType">
+		<xs:annotation>
+			<xs:documentation>One phase of a construction activity at an aerodrome: when it takes place, when work is done during it, and the performance-related information that applies while it lasts (runway availability, performance runway definitions and obstructions). [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="designator" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The designator of the phase, unique within its construction activity (e.g. PHASE1). [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="description" type="pixm:TextNoteType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>A description of the work done during the phase, as text for human readers (free text approved by the CCB, DEC-0007). [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="startTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The date and time, in UTC, at which the phase starts. This is the duration of the phase, distinct from the period of validity of the data that describes it. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="endTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The date and time, in UTC, at which the phase ends; absent when the end is not known. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="workSchedule" type="pixm:TimesheetType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>A recurring period, between the start and end of the phase, during which work is done, or not done when the period is marked as excluded. When no work schedule is given, work may be done at any time during the phase. Unordered. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="runwayEndStatus" type="pixm:SimpleRunwayEndStatusType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Whether a runway direction is open for takeoff and for landing during the phase. Unordered. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="performanceRunway" type="pixm:PerformanceRunwayType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>A performance runway definition that applies during the phase, for example with reduced declared distances and the obstacles of the works. Unordered. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="obstruction" type="pixm:VerticalStructureType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>An obstruction that is in place during the phase, such as a work area with equipment, a crane or a stockpile, given as a vertical structure. Unordered. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="ConstructionActivityNotificationTimeSlice" type="pixm:ConstructionActivityNotificationTimeSliceType" substitutionGroup="pixm:AbstractPIXMNotificationTimeSlice"/>
+	<xs:complexType name="ConstructionActivityNotificationTimeSliceType">
+		<xs:annotation>
+			<xs:documentation>A time slice of a notification by which an aerodrome informs aircraft operators of a construction activity and its phases. The period of validity of the time slice is the period during which this information is valid, not the duration of the activity or its phases. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMNotificationTimeSliceType">
+				<xs:sequence>
+					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Designator of the aerodrome at which the construction activity takes place (e.g. the ICAO location indicator LSZH). [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="name" type="pixm:TextNameType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The name of the construction activity, as text for human readers (free text approved by the CCB, DEC-0007). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="description" type="pixm:TextNoteType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>A description of the construction activity, as text for human readers (free text approved by the CCB, DEC-0007). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="phase" type="pixm:ConstructionPhaseType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>A phase of the construction activity. Phases may overlap; their order is given by their start times. Unordered. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+
+	<xs:element name="ConstructionActivityNotification" type="pixm:ConstructionActivityNotificationType" substitutionGroup="pixm:AbstractPIXMNotification"/>
+	<xs:complexType name="ConstructionActivityNotificationType">
+		<xs:annotation>
+			<xs:documentation>A notification by which an aerodrome informs aircraft operators of a construction activity: where and when work takes place, in phases, and the performance-related information that applies during each phase. Whether that information must be considered depends on the operator's procedures. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMNotificationType">
+				<xs:sequence>
+					<xs:element name="timeSlice" type="pixm:ConstructionActivityNotificationTimeSlicePropertyType" minOccurs="1" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>A time slice of the Construction Activity Notification feature: its state during one period of validity. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="ConstructionActivityNotificationTimeSlicePropertyType">
+		<xs:annotation>
+			<xs:documentation>A property that contains one Construction Activity Notification time slice. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="pixm:ConstructionActivityNotificationTimeSlice" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+
 </xs:schema>

@@ -423,6 +423,9 @@
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="CodeObstacleDatumType">
+    <xs:annotation>
+      <xs:documentation>The point on the runway from which the longitudinal distance of a runway-relative obstacle is measured, with an optional reason when the value is missing. [PIXM]</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:extension base="pixm:CodeObstacleDatumBaseType">
         <xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>

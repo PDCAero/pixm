@@ -75,6 +75,13 @@ TODO(VERIFY) against the digital NOTAM event specification.
 | `pixm:AeronauticalStudyReference`, `pixm:VerticalStructureTimeSlice/aeronauticalStudy` | — | none | | DEC-0006 |
 | `pixm:TemporaryObstructionNotification` | — | none | Nearest AIXM concept: a digital NOTAM event creating a `VerticalStructure`. | DEC-0006 |
 
+## Construction activities (DEC-0007)
+| PIXM element | Source element path | Relationship | Notes | Decision |
+|---|---|---|---|---|
+| `pixm:ConstructionActivityNotification`, `pixm:ConstructionPhase` | — | none | AIXM 5.1.1 has no project or phase. Nearest concept: `aixm:WorkArea` (type, extent, activation), not used for now by CCB decision. | DEC-0007 |
+| `pixm:PerformanceRunwayTimeSlice/runwayDirectionDesignator` | `aixm:RunwayDirectionTimeSlice/aixm:designator` | equivalent | As for the DEC-0004 designators. | DEC-0007 |
+| `pixm:PerformanceRunwayTimeSlice/runwayExtent` | — | none | | DEC-0007 |
+
 ## No AIXM equivalent
 | PIXM element | Source element path | Relationship | Notes | Decision |
 |---|---|---|---|---|
