@@ -1,7 +1,7 @@
 # DEC-0007: Phased construction activities (MVP)
 
 - Date: 2026-12-08
-- Status: Decided (minimum viable model; for review and elaboration by the full CCB)
+- Status: Decided (minimum viable model; for review and elaboration by the full CCB). Item 7 amended by DEC-0008.
 - Affected elements: new notification `ConstructionActivityNotification` and block
   `ConstructionPhase` in `PIXM_Messages`; `PerformanceRunway` (new properties
   `runwayDirectionDesignator`, `runwayExtent`); `CodeObstacleDatum` (new literal

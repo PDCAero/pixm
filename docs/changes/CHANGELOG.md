@@ -4,6 +4,13 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-08 — Performance obstacle source reference (DEC-0008)
+- ADD     PIXM_Features: `VerticalStructurePropertyType` (embedded `VerticalStructure` or `xlink:href` reference, GML association pattern). Compat: none. Ref: DEC-0008.
+- CHANGE  PIXM_Features: `PerformanceObstacleTimeSlice/sourceAIXMObstacle` (`VerticalStructureType`) → `sourceVerticalStructure` (`VerticalStructurePropertyType`). Compat: breaking (no example used it). Ref: DEC-0008.
+- DOC     PIXM_Features: `PerformanceObstacle` feature, time slice and its 5 other properties brought into line: definitions, explicit occurrences (fix on touch); `TODO(CCB)` on the reference elevation of `heightAboveReference`. Compat: none.
+- DOC     tools/lint-baseline.json: 14 fixed entries removed (`PerformanceObstacle`); known-defects S11, S12 counts updated. Compat: none.
+- CHANGE  examples: Example 2 runway-relative obstacles reference their obstructions (`sourceVerticalStructure xlink:href`). Compat: none. Ref: DEC-0008.
+
 ### 2026-12-08 — Phased construction activities (DEC-0007)
 - ADD     PIXM_Messages: notification `ConstructionActivityNotification` (with time slice: aerodrome designator, name, description, `phase` 0..*) and wrapper; data block `ConstructionPhase` (designator, description, start and end time, work schedule, runway end status, performance runways, obstructions). Compat: none. Ref: DEC-0007.
 - ADD     PIXM_Features: `PerformanceRunwayTimeSlice` properties `runwayDirectionDesignator` (`TextDesignatorType`, 0..1) and `runwayExtent` (`gml:SurfacePropertyType`, 0..1). Compat: none. Ref: DEC-0007.

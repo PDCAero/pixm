@@ -8,7 +8,8 @@
   PIXM:      0.5
   Exercises: ConstructionActivityNotification, ConstructionPhase, Timesheet (work schedule),
              SimpleRunwayEndStatus, PerformanceRunway (runwayDirectionDesignator, runwayExtent),
-             PerformanceObstacleSet, PerformanceObstacle, VerticalStructure, VerticalStructurePart.
+             PerformanceObstacleSet, PerformanceObstacle (sourceVerticalStructure by reference),
+             VerticalStructure, VerticalStructurePart.
   Data:      Illustrative only, based on a real aerodrome (LSZH) and on phasing information
              provided by the aerodrome. Not for operational use.
              - Phase dates, activity name, work schedule (phase 1) and runway status are fictional.
@@ -18,10 +19,13 @@
              - Obstruction heights are rounded to 4 decimal places; the vertical datum of the
                AMSL heights is not stated in the source and is omitted.
              - The obstacle accountability splays of the source are omitted (DEC-0007).
+             - Each runway-relative obstacle references the obstruction it is derived from
+               (sourceVerticalStructure, xlink:href to the gml:id in the same phase).
              - Coordinates are longitude, latitude (CRS84), as in the source.
 -->
 <pixm:ConstructionActivityNotification xmlns:pixm="http://www.pixm.aero/schema/0.5"
     xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
     gml:id="can_lszh_28">
@@ -95,6 +99,7 @@
                                                     <pixm:longitudinalDistance uom="M">149</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">108</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs1_1"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -112,6 +117,7 @@
                                                     <pixm:longitudinalDistance uom="M">490</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">146</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs1_4"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -230,6 +236,7 @@
                                                     <pixm:longitudinalDistance uom="M">2473</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">74.6</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>BEGIN_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -247,6 +254,7 @@
                                                     <pixm:longitudinalDistance uom="M">85</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">74.6</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -264,6 +272,7 @@
                                                     <pixm:longitudinalDistance uom="M">113</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">51</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -281,6 +290,7 @@
                                                     <pixm:longitudinalDistance uom="M">126</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">22</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_2"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -298,6 +308,7 @@
                                                     <pixm:longitudinalDistance uom="M">174</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">108</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_1"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -315,6 +326,7 @@
                                                     <pixm:longitudinalDistance uom="M">334</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">130</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs2_3"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -458,6 +470,7 @@
                                                     <pixm:longitudinalDistance uom="M">95.5</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">102</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_6"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -475,6 +488,7 @@
                                                     <pixm:longitudinalDistance uom="M">222</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">29</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_3"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -492,6 +506,7 @@
                                                     <pixm:longitudinalDistance uom="M">216</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">114</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_1"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -509,6 +524,7 @@
                                                     <pixm:longitudinalDistance uom="M">274</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">95</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_2"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -526,6 +542,7 @@
                                                     <pixm:longitudinalDistance uom="M">340</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_4"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -543,6 +560,7 @@
                                                     <pixm:longitudinalDistance uom="M">486</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs3_5"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -761,6 +779,7 @@
                                                     <pixm:longitudinalDistance uom="M">75</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">99</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_6"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -778,6 +797,7 @@
                                                     <pixm:longitudinalDistance uom="M">222</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">29</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_3"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -795,6 +815,7 @@
                                                     <pixm:longitudinalDistance uom="M">216</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">114</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_1"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -812,6 +833,7 @@
                                                     <pixm:longitudinalDistance uom="M">274</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">95</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_2"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -829,6 +851,7 @@
                                                     <pixm:longitudinalDistance uom="M">340</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_4"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -846,6 +869,7 @@
                                                     <pixm:longitudinalDistance uom="M">486</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs4_5"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -1064,6 +1088,7 @@
                                                     <pixm:longitudinalDistance uom="M">111</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">30</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs5_2"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -1081,6 +1106,7 @@
                                                     <pixm:longitudinalDistance uom="M">129</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">104</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs5_1"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -1199,6 +1225,7 @@
                                                     <pixm:longitudinalDistance uom="M">22</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">90</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_4"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -1216,6 +1243,7 @@
                                                     <pixm:longitudinalDistance uom="M">97</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">0</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_5"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -1233,6 +1261,7 @@
                                                     <pixm:longitudinalDistance uom="M">73</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">90</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_3"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -1250,6 +1279,7 @@
                                                     <pixm:longitudinalDistance uom="M">97</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">30</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_2"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>
@@ -1267,6 +1297,7 @@
                                                     <pixm:longitudinalDistance uom="M">72</pixm:longitudinalDistance>
                                                     <pixm:lateralDistance uom="M">92</pixm:lateralDistance>
                                                     <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                    <pixm:sourceVerticalStructure xlink:href="#vs_lszh_28_phs6_1"/>
                                                 </pixm:PerformanceObstacleTimeSlice>
                                             </pixm:timeSlice>
                                         </pixm:obstacleDefinition>

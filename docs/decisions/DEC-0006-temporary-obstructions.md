@@ -1,7 +1,7 @@
 # DEC-0006: Temporary obstructions
 
 - Date: 2026-12-06
-- Status: Decided (preliminary; for review by the full CCB)
+- Status: Decided (preliminary; for review by the full CCB). Item 13 amended by DEC-0008.
 - Affected elements: feature `VerticalStructure` (reworked); new blocks
   `VerticalStructurePart`, `Timesheet`, `AeronauticalStudyReference`; new codelist
   `CodeDay`; new text types `TextNameType`, `TextAeronauticalStudyIdentifierType`;
