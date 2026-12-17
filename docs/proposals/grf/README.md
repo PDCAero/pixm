@@ -26,7 +26,7 @@ All three examples were valid on 2026-11-23.
 | Concept mapping | Prototype | Notes |
 |---|---|---|
 | `BasicContaminationDefinition` (yellow) | existing `ContaminationDefinition`, unchanged | See question B8. |
-| `GRFContaminationDefinition` (base class) | `GRFRunwayConditionReport` (report header) | Report-level fields (`observationTime`, `rcamVersionReference`) appear once; the report also carries `aerodromeDesignator` and `runwayDirectionDesignator`. |
+| `GRFContaminationDefinition` (base class) | `GRFRunwayConditionReport` (report header) | Report-level fields (`observationTime`, `conditionReportFormat`, `rcamVersionReference`) appear once; the report also carries `aerodromeDesignator` and `runwayDirectionDesignator`. |
 | `RunwaySectionContamination` | `RunwaySectionContamination` (0..3 per report) | `section` (thirds), `runwayConditionCode`, `contaminant`, `depth`, `proportion`. |
 | `RunwayContamination` | `RunwayContamination` (0..1 per report) | Cleared dimensions, ridges, further clearance; `clearedWidth` appears once. |
 | `Ridge` (AIXM) | `Ridge` (PIXM block) | `side`, `distanceFromCenterline`, `height` (AIXM calls it `depth`). |
@@ -57,6 +57,7 @@ All three examples were valid on 2026-11-23.
 | B7 | Clearance request | No response message; any number (0..*) of runway entries; minimum RWYCC applies to every third. |
 | B8 | GRF alongside SCAP | Both allowed on the same runway, both optional. |
 | B9 | `rcamVersionReference` | A designator (e.g. `DOC9981-2020`); content to be agreed. |
+| B10 | `conditionReportFormat` | Added at CCB request (2026-12): optional, on the report header, a free designator (`TextDesignatorType`, e.g. `FAA`) naming the source report format so receivers can branch on it. Closed codelist and its literals to be agreed. |
 
 Other open points:
 - GRF situational awareness items (reduced runway length, drifting snow, loose sand, chemical treatment, taxiway and apron conditions) are not modeled. In scope?

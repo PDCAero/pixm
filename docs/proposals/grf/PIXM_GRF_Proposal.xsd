@@ -152,6 +152,12 @@
 			<xs:element name="observationTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>UTC date and time at which the assessment was completed. [AIXM 5.1.1]</xs:documentation></xs:annotation>
 			</xs:element>
+			<!-- Added at CCB request (meeting 2026-12): optional free designator for now so that
+			     receivers can branch on the source format. TODO(CCB) B10: replace with a closed
+			     codelist once the set of source formats is agreed. -->
+			<xs:element name="conditionReportFormat" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>Designator of the format or national variant in which the source runway condition report was issued (e.g. FAA, ICAO), so that a receiver can apply format-specific handling. An open designator, not yet a controlled list; content to be agreed. [PIXM]</xs:documentation></xs:annotation>
+			</xs:element>
 			<!-- TODO(CCB) B9: content and type of rcamVersionReference. -->
 			<xs:element name="rcamVersionReference" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>Reference to the edition of the runway condition assessment matrix (RCAM) used for the assessment (e.g. DOC9981-2020). Content to be agreed. [PIXM]</xs:documentation></xs:annotation>
