@@ -35,6 +35,8 @@
             <pixm:obstruction gml:id="vs_crane_1">
                 <pixm:timeSlice>
                     <pixm:VerticalStructureTimeSlice gml:id="vs_crane_1_ts1">
+
+
                         <gml:validTime>
                             <gml:TimePeriod gml:id="vs_crane_1_tp1">
                                 <gml:beginPosition>2026-12-07T00:00:00Z</gml:beginPosition>
@@ -42,10 +44,14 @@
                             </gml:TimePeriod>
                         </gml:validTime>
                         <pixm:interpretation>BASELINE</pixm:interpretation>
+
+
                         <pixm:group>NO</pixm:group>
                         <pixm:lighted>YES</pixm:lighted>
                         <pixm:name>TERMINAL EXPANSION TOWER CRANE 1</pixm:name>
                         <pixm:type>CRANE</pixm:type>
+
+
                         <pixm:part>
                             <pixm:designator>CRANE1</pixm:designator>
                             <pixm:type>CRANE</pixm:type>
@@ -62,6 +68,11 @@
                             <pixm:verticalDatum>NAVD88</pixm:verticalDatum>
                             <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
                             <pixm:verticalAccuracy uom="FT">10</pixm:verticalAccuracy>
+                            
+                            <!--TODO: Add radius to schema-->
+                            <pixm:radius uom="M">30<pixm:radius>
+
+
                             <pixm:schedule>
                                 <pixm:day>MON</pixm:day>
                                 <pixm:dayTil>FRI</pixm:dayTil>
@@ -69,11 +80,17 @@
                                 <pixm:endTime>23:00</pixm:endTime>
                                 <pixm:excluded>NO</pixm:excluded>
                             </pixm:schedule>
+
+
                         </pixm:part>
+
+
                         <pixm:aeronauticalStudy>
                             <pixm:issuingAuthority>FAA</pixm:issuingAuthority>
                             <pixm:studyIdentifier>2026-XXX-0001-OE</pixm:studyIdentifier>
                         </pixm:aeronauticalStudy>
+
+
                     </pixm:VerticalStructureTimeSlice>
                 </pixm:timeSlice>
             </pixm:obstruction>
@@ -92,6 +109,8 @@
                         <pixm:lighted>NO</pixm:lighted>
                         <pixm:name>TEMPORARY CONSTRUCTION POWER LINE</pixm:name>
                         <pixm:type>TRANSMISSION_LINE</pixm:type>
+
+
                         <pixm:part>
                             <pixm:designator>SPAN1</pixm:designator>
                             <pixm:mobile>NO</pixm:mobile>
@@ -110,6 +129,8 @@
                             <pixm:groundElevation uom="FT">5453</pixm:groundElevation>
                             <pixm:verticalDatum>NAVD88</pixm:verticalDatum>
                         </pixm:part>
+
+
                         <pixm:part>
                             <pixm:designator>SPAN2</pixm:designator>
                             <pixm:mobile>NO</pixm:mobile>
@@ -128,6 +149,8 @@
                             <pixm:groundElevation uom="FT">5476</pixm:groundElevation>
                             <pixm:verticalDatum>NAVD88</pixm:verticalDatum>
                         </pixm:part>
+
+
                     </pixm:VerticalStructureTimeSlice>
                 </pixm:timeSlice>
             </pixm:obstruction>

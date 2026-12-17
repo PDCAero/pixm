@@ -25,9 +25,13 @@
             </gml:validTime>
             <pixm:interpretation>BASELINE</pixm:interpretation>
             <pixm:aerodromeDesignator>KXXX</pixm:aerodromeDesignator>
+
+
             <pixm:obstruction gml:id="vs_crane_min">
                 <pixm:timeSlice>
                     <pixm:VerticalStructureTimeSlice gml:id="vs_crane_min_ts1">
+
+                        <!-- Time slice for the object itself-->
                         <gml:validTime>
                             <gml:TimePeriod gml:id="vs_crane_min_tp1">
                                 <gml:beginPosition>2026-12-07T00:00:00Z</gml:beginPosition>
@@ -35,7 +39,11 @@
                             </gml:TimePeriod>
                         </gml:validTime>
                         <pixm:interpretation>BASELINE</pixm:interpretation>
+
+                        <!-- Must have at least a type (utilizes AIXM list - 100+ allowable types)-->
                         <pixm:type>CRANE</pixm:type>
+
+                        <!-- Utilizes the 'part' to identify and describe the physical object always-->
                         <pixm:part>
                             <pixm:location>
                                 <gml:Point gml:id="vs_crane_min_pt" srsName="urn:ogc:def:crs:EPSG::4326">
@@ -45,6 +53,8 @@
                             <pixm:amslHeight uom="FT">5590</pixm:amslHeight>
                             <pixm:verticalDatum>NAVD88</pixm:verticalDatum>
                         </pixm:part>
+
+
                     </pixm:VerticalStructureTimeSlice>
                 </pixm:timeSlice>
             </pixm:obstruction>
