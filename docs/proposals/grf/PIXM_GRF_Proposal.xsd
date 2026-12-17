@@ -93,6 +93,30 @@
 		</xs:simpleContent>
 	</xs:complexType>
 
+	<!-- CCB request (2026-12): coverage reported as a band, not a percentage value.
+	     Band boundaries TODO(VERIFY) against Doc 9981. -->
+	<xs:simpleType name="CodeContaminantCoverageBaseType">
+		<xs:annotation>
+			<xs:documentation>The proportion of a runway third covered by a contaminant, as a band of percentages of the third's area. Each band includes its upper bound and excludes its lower bound. TODO(VERIFY) bands and boundaries against Doc 9981. [Doc 9981]</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="0_25"><xs:annotation><xs:documentation>More than 0 percent and up to 25 percent of the third covered. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+			<xs:enumeration value="25_50"><xs:annotation><xs:documentation>More than 25 percent and up to 50 percent of the third covered. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+			<xs:enumeration value="50_75"><xs:annotation><xs:documentation>More than 50 percent and up to 75 percent of the third covered. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+			<xs:enumeration value="75_100"><xs:annotation><xs:documentation>More than 75 percent and up to 100 percent of the third covered. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="CodeContaminantCoverageType">
+		<xs:annotation>
+			<xs:documentation>A contaminant coverage band, with an optional reason when the value is missing. [Doc 9981]</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="pixm:CodeContaminantCoverageBaseType">
+				<xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+
 	<!-- PROPOSAL (B3): a new closed GRF contaminant list with combined descriptors, instead
 	     of the existing CodeContaminationType or AIXM-style layers. Literals TODO(VERIFY). -->
 	<xs:simpleType name="CodeGRFContaminantBaseType">
@@ -189,8 +213,8 @@
 			<xs:element name="depth" type="pixm:ValDepthType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>The mean depth of the contaminant on the third. Reported only for contaminants for which depth is assessed; otherwise absent or nilReason. TODO(VERIFY) which contaminants. [Doc 9981]</xs:documentation></xs:annotation>
 			</xs:element>
-			<xs:element name="proportion" type="pixm:ValPercentType" minOccurs="0" maxOccurs="1">
-				<xs:annotation><xs:documentation>The percentage of the third covered by the contaminant. GRF reports coverage in steps (25, 50, 75, 100 percent); TODO(VERIFY). [Doc 9981]</xs:documentation></xs:annotation>
+			<xs:element name="proportion" type="pixm:CodeContaminantCoverageType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The band of percentage of the third covered by the contaminant (e.g. 50_75). [Doc 9981]</xs:documentation></xs:annotation>
 			</xs:element>
 		</xs:sequence>
 	</xs:complexType>

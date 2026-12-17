@@ -27,7 +27,7 @@ All three examples were valid on 2026-11-23.
 |---|---|---|
 | `BasicContaminationDefinition` (yellow) | existing `ContaminationDefinition`, unchanged | See question B8. |
 | `GRFContaminationDefinition` (base class) | `GRFRunwayConditionReport` (report header) | Report-level fields (`observationTime`, `conditionReportFormat`, `rcamVersionReference`) appear once; the report also carries `aerodromeDesignator` and `runwayDirectionDesignator`. |
-| `RunwaySectionContamination` | `RunwaySectionContamination` (0..3 per report) | `section` (thirds), `runwayConditionCode`, `contaminant`, `depth`, `proportion`. |
+| `RunwaySectionContamination` | `RunwaySectionContamination` (0..3 per report) | `section` (thirds), `runwayConditionCode`, `contaminant`, `depth`, `proportion` (coverage band). |
 | `RunwayContamination` | `RunwayContamination` (0..1 per report) | Cleared dimensions, ridges, further clearance; `clearedWidth` appears once. |
 | `Ridge` (AIXM) | `Ridge` (PIXM block) | `side`, `distanceFromCenterline`, `height` (AIXM calls it `depth`). |
 | `SurfaceContaminationLayer` (AIXM) | not used | GRF combined descriptors instead (question B3). |
@@ -40,7 +40,7 @@ All three examples were valid on 2026-11-23.
 ## Decided for the prototype (CCB, 2026-11-23)
 - **A1 Naming:** `contam` is written `contamination`; `GRF` and `RCAM` stay abbreviated as accepted performance terms (glossary).
 - **A2 Clearance request:** a request from an aircraft operator to an aerodrome to bring a runway to a minimum state; it inherits from the PIXM request base, with related fields renamed to match.
-- **A3 Types:** existing PIXM types reused (`ValDepthType`, `ValPercentType`, `ValDistanceType`, `CodeRunwaySideType`, `DateTimeType`, `CodeYesNoType`, designator types).
+- **A3 Types:** existing PIXM types reused (`ValDepthType`, `ValDistanceType`, `CodeRunwaySideType`, `DateTimeType`, `CodeYesNoType`, designator types).
 - **A4:** `clearedWidth` appears once, on the whole-runway part.
 - **A5:** runway sections are a closed list of thirds (FIRST, SECOND, THIRD) numbered from the threshold of the runway direction in use.
 - **A6:** `Ridge` adapted as a PIXM block with `side`, `distanceFromCenterline`, `height`.
@@ -58,6 +58,7 @@ All three examples were valid on 2026-11-23.
 | B8 | GRF alongside SCAP | Both allowed on the same runway, both optional. |
 | B9 | `rcamVersionReference` | A designator (e.g. `DOC9981-2020`); content to be agreed. |
 | B10 | `conditionReportFormat` | Added at CCB request (2026-12): optional, on the report header, a free designator (`TextDesignatorType`, e.g. `FAA`) naming the source report format so receivers can branch on it. Closed codelist and its literals to be agreed. |
+| B11 | Coverage | `proportion` is a closed codelist of bands, `CodeContaminantCoverage` (`0_25`, `25_50`, `50_75`, `75_100`), instead of a `ValPercentType` percentage (CCB request, 2026-12). |
 
 Other open points:
 - GRF situational awareness items (reduced runway length, drifting snow, loose sand, chemical treatment, taxiway and apron conditions) are not modeled. In scope?
@@ -69,5 +70,5 @@ Marked `TODO(VERIFY)` in the draft; written from memory, to be checked against
 ICAO PANS-AD (Doc 9981):
 - RWYCC meanings (associated braking action for 6 to 0).
 - The GRF contaminant list and which contaminants have a reported depth.
-- Coverage steps (25, 50, 75, 100 percent).
+- Coverage bands (`0_25`, `25_50`, `50_75`, `75_100`) and whether each band includes its upper or lower bound.
 - Whether AIXM 5.2 already models GRF (its schema was not found at `https://aixm.aero/schema/5.2/`).
