@@ -27,20 +27,20 @@
             <pixm:interpretation>BASELINE</pixm:interpretation>
             <pixm:messageId>0d6f1b2e-8c4a-4e3b-9f21-5a7c3e9d4b10</pixm:messageId>
             <pixm:sourceId>3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b</pixm:sourceId>
+
             <pixm:grfRunwayConditionReport>
                 <pixm:aerodromeDesignator>LXXX</pixm:aerodromeDesignator>
                 <pixm:runwayDirectionDesignator>28</pixm:runwayDirectionDesignator>
                 <pixm:observationTime>2026-12-15T05:40:00Z</pixm:observationTime>
+                
                 <pixm:rcamVersionReference>DOC9981-2020</pixm:rcamVersionReference>
 
                 <!-- Whole runway contamination example-->
                 <pixm:runwayContamination>
+                    <pixm:runwayConditionCode>3</pixm:runwayConditionCode>
+                    <pixm:contaminant>WET_SNOW</pixm:contaminant>
+                    <pixm:depth uom="MM">3</pixm:depth>
                     <pixm:clearedWidth uom="M">40</pixm:clearedWidth>
-                    <pixm:criticalRidge>
-                        <pixm:side>LEFT</pixm:side>
-                        <pixm:distanceFromCenterline uom="M">22</pixm:distanceFromCenterline>
-                        <pixm:height uom="CM">40</pixm:height>
-                    </pixm:criticalRidge>
                     <pixm:furtherClearanceTime>2026-12-15T06:30:00Z</pixm:furtherClearanceTime>
                     <pixm:furtherTotalClearance>YES</pixm:furtherTotalClearance>
                     <pixm:nextObservationTime>2026-12-15T07:00:00Z</pixm:nextObservationTime>
@@ -50,22 +50,22 @@
                 <pixm:sectionContamination>
                     <pixm:section>FIRST</pixm:section>
                     <pixm:runwayConditionCode>5</pixm:runwayConditionCode>
-                    <pixm:contaminant>WET_SNOW</pixm:contaminant>
-                    <pixm:depth uom="MM">3</pixm:depth>
-                    <pixm:proportion>50</pixm:proportion>
+                    <pixm:contaminant>WET</pixm:contaminant>
                 </pixm:sectionContamination>
+
                 <pixm:sectionContamination>
                     <pixm:section>SECOND</pixm:section>
-                    <pixm:runwayConditionCode>5</pixm:runwayConditionCode>
+                    <pixm:runwayConditionCode>3</pixm:runwayConditionCode>
                     <pixm:contaminant>WET_SNOW</pixm:contaminant>
                     <pixm:depth uom="MM">3</pixm:depth>
-                    <pixm:proportion>50</pixm:proportion>
+                    <pixm:proportion>50_75</pixm:proportion>
                 </pixm:sectionContamination>
+
                 <pixm:sectionContamination>
                     <pixm:section>THIRD</pixm:section>
                     <pixm:runwayConditionCode>3</pixm:runwayConditionCode>
                     <pixm:contaminant>COMPACTED_SNOW</pixm:contaminant>
-                    <pixm:proportion>100</pixm:proportion>
+                    <pixm:proportion>75_100</pixm:proportion>
                 </pixm:sectionContamination>
                 
             </pixm:grfRunwayConditionReport>
