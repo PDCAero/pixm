@@ -102,6 +102,12 @@
 							<xs:documentation>The horizontal position of the obstacle. An elevation given in the location is the elevation of the ground at the base of the obstacle; the elevation of its highest point is amslHeight. [AIXM 5.1.1]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
+					<!-- DEC-0009: area obstacles. -->
+					<xs:element name="surfaceExtent" type="gml:SurfacePropertyType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The horizontal extent of an obstacle that covers an area (e.g. an anchorage area or an airspace where unmanned aircraft are flown), as a GML surface whose coordinate reference system is given by srsName. Its heights are aglHeight and amslHeight. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -186,9 +192,18 @@
 					<xs:element name="longitudinalDistance" type="pixm:ValDistanceType" minOccurs="1"/>
 					<xs:element name="lateralDistance" type="pixm:ValDistanceType" minOccurs="0"/>
 					<xs:element name="obstacleDatum" type="pixm:CodeObstacleDatumType" minOccurs="0"/>
-					<xs:choice minOccurs="0">
-						<xs:element name="sourceObstacle" type="pixm:ObstacleType"/>
-						<xs:element name="sourceAIXMObstacle" type="pixm:VerticalStructureType"/>
+					<!-- DEC-0009: exactly one source per obstacle entry. -->
+					<xs:choice minOccurs="1" maxOccurs="1">
+						<xs:element name="sourceObstacle" type="pixm:ObstacleType" minOccurs="1" maxOccurs="1">
+							<xs:annotation>
+								<xs:documentation>The obstacle, described as a PIXM obstacle, that this entry places relative to the runway. [PIXM]</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="sourceAIXMObstacle" type="pixm:VerticalStructureType" minOccurs="1" maxOccurs="1">
+							<xs:annotation>
+								<xs:documentation>The obstacle, described as a vertical structure following AIXM, that this entry places relative to the runway. [AIXM 5.1.1]</xs:documentation>
+							</xs:annotation>
+						</xs:element>
 					</xs:choice>
 				</xs:sequence>
 			</xs:extension>
@@ -264,11 +279,21 @@
 				<xs:sequence>
 					<xs:element name="expandedSplayForTurns" type="pixm:CodeYesNoType"/>
 					<xs:element name="initialHalfWidth" type="pixm:ValDistanceType"/>
-					<xs:element name="maxHalfWidthAfterTurn" type="pixm:ValDistanceType"/>
+					<!-- DEC-0009: optional (was mandatory). -->
+					<xs:element name="maxHalfWidthAfterTurn" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The largest half-width, measured laterally from the intended track, of the obstacle accountability area after a turn. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="maxTypicalHalfWidth" type="pixm:ValDistanceType"/>
 					<xs:element name="oeiSplaySelection" type="pixm:CodeOeiSplaySelectionType"/>
 					<xs:element name="oeiSplayStart" type="pixm:CodeOeiSplayStartType"/>
-					<xs:element name="splayTurningGrowthRate" type="pixm:ValPercentType"/>
+					<!-- DEC-0009: optional (was mandatory). -->
+					<xs:element name="splayTurningGrowthRate" type="pixm:ValPercentType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The rate at which the half-width of the obstacle accountability area grows during a turn, as a percentage of the distance flown along the track. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="splayTypicalGrowthRate" type="pixm:ValPercentType"/>
 					<xs:choice>
 						<xs:element name="surfaceExtent_3D" type="gml:SurfaceType"/>
@@ -945,7 +970,12 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<xs:element name="airplaneCG" type="xs:decimal" minOccurs="1" maxOccurs="1"/>
+					<!-- DEC-0009: optional (was mandatory). -->
+					<xs:element name="airplaneCG" type="xs:decimal" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The position of the airplane center of gravity used for the takeoff calculation. TODO(CCB): the type (xs:decimal) states no unit or reference (e.g. percent of the mean aerodynamic chord). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="forwardCGLimitPosition" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="forwardCGLimitPositionSetting" type="pixm:CodeForwardCGLimitPositionType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="lateralCGDeviation" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
@@ -1030,7 +1060,12 @@
 					<xs:element name="deratedThrustLevel" type="pixm:ValThrustSettingType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="maxAssumedTemp" type="pixm:ValTemperatureType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="maxAssumedTempSetting" type="pixm:CodeMaxAssumedTempSettingType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="maxThrustReduction" type="pixm:ValThrustSettingType" minOccurs="1" maxOccurs="1"/>
+					<!-- DEC-0009: optional (was mandatory). -->
+					<xs:element name="maxThrustReduction" type="pixm:ValThrustSettingType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The largest reduction from maximum takeoff thrust allowed for a reduced-thrust takeoff. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="performThrustCutbackCalc" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="reducedThrustMethod" type="pixm:CodeReducedThrustMethodType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="returnMaxUsableAssumedTemp" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1"/>
@@ -1098,7 +1133,12 @@
 					<xs:element name="approachClimbSpeedFixed" type="pixm:ValSpeedType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="approachClimbSpeedSetting" type="pixm:CodeApproachClimbSpeedSettingType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="climbSpeedConstraint" type="pixm:AirspeedType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="finalClimbSpeed" type="pixm:AirspeedType" minOccurs="1" maxOccurs="1"/>
+					<!-- DEC-0009: optional (was mandatory). -->
+					<xs:element name="finalClimbSpeed" type="pixm:AirspeedType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The airspeed for the climb in the final takeoff segment. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="fixedV1Value" type="pixm:AirspeedType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="fixedV1VRAsPercent" type="xs:string" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="fixedV1VRValue" type="xs:string" minOccurs="0" maxOccurs="1"/>
@@ -1547,7 +1587,12 @@
 	<!-- Property group for TerminalEnvironmentalSettings -->
 	<xs:group name="TerminalEnvironmentalSettingsPropertyGroup">
 		<xs:sequence>
-			<xs:element name="actualOutsideAirTemp" type="pixm:ValTemperatureType" minOccurs="1" maxOccurs="1"/>
+			<!-- DEC-0009: optional (was mandatory). -->
+			<xs:element name="actualOutsideAirTemp" type="pixm:ValTemperatureType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The actual outside air temperature at the aerodrome. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 			<xs:element name="airportAltitudeAsAltitude" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
 			<xs:element name="airportAltitudeAsQFE" type="pixm:ValPressureType" minOccurs="0" maxOccurs="1"/>
 			<xs:element name="airportAltitudeAsQNH" type="pixm:ValPressureType" minOccurs="0" maxOccurs="1"/>
@@ -1561,7 +1606,12 @@
 			<xs:element name="tempInversionPresent" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1"/>
 			<xs:element name="useISADev" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1"/>
 			<xs:element name="visibilitySetting" type="pixm:CodeVisibilitySettingType" minOccurs="0" maxOccurs="1"/>
-			<xs:element name="windGustComponent" type="pixm:ValSpeedType" minOccurs="1" maxOccurs="1"/>
+			<!-- DEC-0009: optional (was mandatory). -->
+			<xs:element name="windGustComponent" type="pixm:ValSpeedType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The gust component of the wind along the runway. TODO(CCB): sign convention (headwind or tailwind positive) to be stated. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 		</xs:sequence>
 	</xs:group>
 
@@ -1628,11 +1678,26 @@
 				<xs:sequence>
 					<xs:element name="aeoErrorCode" type="xs:string" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="balV1VRRatio" type="xs:float" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="calculationTimestamp" type="xs:dateTime" minOccurs="1" maxOccurs="1"/>
-					<xs:element name="calculatorId" type="pixm:UniversallyUniqueIdentifierType" minOccurs="1" maxOccurs="1"/>
+					<!-- DEC-0009: optional (was mandatory); TEMPDELTA slices carry only changes. -->
+					<xs:element name="calculationTimestamp" type="xs:dateTime" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>UTC date and time at which the calculation was performed. TODO(CCB): uses xs:dateTime directly (known defect S10). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- DEC-0009: optional (was mandatory); TEMPDELTA slices carry only changes. -->
+					<xs:element name="calculatorId" type="pixm:UniversallyUniqueIdentifierType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The identifier of the performance calculator that produced the response. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="firstLimitCode" type="pixm:CodeTOLimitType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="flapPosition" type="xs:string" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="inputId" type="pixm:UniversallyUniqueIdentifierType" minOccurs="1" maxOccurs="1"/>
+					<!-- DEC-0009: optional (was mandatory); TEMPDELTA slices carry only changes. -->
+					<xs:element name="inputId" type="pixm:UniversallyUniqueIdentifierType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The identifier of the takeoff request to which this response answers (its takeoffRequestId). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="landingFlapForTurnBack" type="xs:string" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="maxTakeoffWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="maxV1VRRatio" type="xs:float" minOccurs="0" maxOccurs="1"/>
@@ -1697,14 +1762,24 @@
 					<xs:element name="finalSegNetGrossClimbGradientMargin" type="pixm:ValPercentType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="finalSegObsClearanceMargin" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="finalSegObsClearanceMarginMethodChoice" type="pixm:CodeFinalSegObsClearanceMethodChoiceType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="finalSegObstacleClearanceChoice" type="pixm:CodeYesNoType" minOccurs="1" maxOccurs="1"/>
+					<!-- DEC-0009: optional (was mandatory). -->
+					<xs:element name="finalSegObstacleClearanceChoice" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Whether the calculation checks obstacle clearance in the final takeoff segment (YES) or not (NO). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="fixedLevelOffHeightValue" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="flightPathChoice" type="pixm:CodeFlightPathChoiceType" minOccurs="1" maxOccurs="1"/>
 					<xs:element name="gradientLossInTurnHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="levelOffHeightChoice" type="pixm:CodeLevelOffHeightChoiceType" minOccurs="1" maxOccurs="1"/>
 					<xs:element name="lowestLevelOffHeightValue" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="netObstacleClearance" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="screenHeight" type="pixm:ValDistanceVerticalType" minOccurs="1" maxOccurs="1"/>
+					<!-- DEC-0009: optional (was mandatory). -->
+					<xs:element name="screenHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The screen height: the height above the takeoff surface that the airplane reaches at the end of the takeoff distance, positive upward. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="secSegGradientChoice" type="pixm:CodeNormalSelectedType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="secSegGradientValue" type="pixm:ValPercentType" minOccurs="0" maxOccurs="1"/>
 					<xs:element name="turnDefinition" type="pixm:FlightPathTurnDefinitionType" minOccurs="0" maxOccurs="unbounded"/>

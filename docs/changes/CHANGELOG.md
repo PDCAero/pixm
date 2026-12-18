@@ -4,6 +4,19 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-18 — Example 1 runway 01R replaced; example-driven schema fixes (DEC-0007, DEC-0009)
+- ADD     PIXM_Features: `ObstacleTimeSliceType/surfaceExtent` (`gml:SurfacePropertyType`, 0..1): horizontal outline of an area obstacle. Compat: none. Ref: DEC-0009.
+- CHANGE  PIXM_Features: `PerformanceObstacleTimeSliceType` source choice (`sourceObstacle` | `sourceAIXMObstacle`) 0..1 → 1..1; each source documented. Compat: breaking (a performance obstacle without a source is now invalid). Ref: DEC-0009.
+- CHANGE  PIXM_Features: 12 properties mandatory → optional (0..1): `finalSegObstacleClearanceChoice`, `screenHeight`, `maxHalfWidthAfterTurn`, `splayTurningGrowthRate`, `airplaneCG`, `actualOutsideAirTemp`, `windGustComponent` (group shared by takeoff and landing), `finalClimbSpeed`, `maxThrustReduction`, and `TakeoffResponseTimeSliceType/calculationTimestamp`, `calculatorId`, `inputId`. Definitions added (fix on touch); TODO(CCB) notes on `airplaneCG` unit, `windGustComponent` sign and `calculationTimestamp` type. Compat: none. Ref: DEC-0009.
+- DOC     lint baseline: 18 entries removed (DOC/OCCURS warnings fixed on the properties above). Compat: none.
+- REMOVE  examples: `temporal_example.xml` (no current counterpart). Compat: none. Ref: DEC-0007.
+- CHANGE  examples: Example 1 runway 01R rewritten against 0.5 (same content): requests `takeoffRequest_01R_{base,UAS,UEV,verbose}.xml` → `takeoffRequest-01R-{base,UAS,UEV,verbose}.xml`; responses `takeoffResponse-01R-{base,UAS,UEV}.xml` replaced in place; `takeoffResponse-01R-UAS_combined.xml` → `takeoffResponse-01R-UAS-combined.xml`. All 8 validate. Compat: none. Ref: DEC-0007.
+- FIX     examples (01R): legacy names mapped to schema names (`V1VrChoice`→`V1VRChoice`, `secondSegGradientChoice`→`secSegGradientChoice`, `outputTracefile`→`outputTraceFile`, `geomHeight`/`heightAbvoeReference`→`heightAboveReference`, `speedSettings`→`speedConfiguration`, `flightPathSettings`→`flightPathConfiguration`, `airspeedOutput`→`outputAirspeed`, `isTempinAssumedRange`→`isTempInAssumedRange`). Compat: none.
+- FIX     examples (01R): values `TRUE`/`FALSE`→`YES`/`NO`; `FAA_AC120-91`→`FAA_AC120_91`; `DER`→`END_TORA`; `splayTypicalGrowthRate` ratio → percent; invalid UUID `0abcd1234-…`→`abcd1234-…`; timestamp completed to `…T00:00:00Z`; `numObs` recounted (UAS 5→6, UEV 5→8); obstacle positions → `location` (EPSG::4326) or `surfaceExtent` (EPSG::2227, TODO(VERIFY)); `gml:id`s made NCNames and unique. Compat: none. Ref: DEC-0009.
+- REMOVE  examples (01R): content with no schema element or no valid form: request `calculatorId`, `contextUsage`, `lifecycleStageStatus`, `runwayIdent`/`runwayName`, `V1SpeedType`, profile-point `gearPosition`, empty `nilReason` values; UAS obstacle entry without a source (2164 ft at 98555 ft); reference to a baseline obstacle set absent from the file. Each listed in the file header. Compat: none. Ref: DEC-0009.
+- DOC     decisions: DEC-0009 added; DEC-0007 decision 4 amended (optional instead of `nilReason`). Mapping `aixm-5.1.1.md`: `surfaceExtent` row. Compat: none.
+- DOC     known-defects: S16 added (`nilReason` unusable); E2 removed (fixed); E1, E4, E6, E8, E9 narrowed to the 28R files and Example 2; S14 count note. Compat: none.
+
 ### 2026-12-18 — Obstacle location (DEC-0008)
 - ADD     PIXM_Features: `ObstacleTimeSliceType/location` (`pixm:ElevatedPointType`, 0..1): horizontal position of the obstacle; its elevation, if given, is the ground at the base. Compat: none. Ref: DEC-0008.
 - DOC     PIXM_Features: `ObstacleTimeSliceType` and its 7 properties: definitions and explicit `maxOccurs` (fix on touch); 15 lint baseline entries removed. Compat: none.

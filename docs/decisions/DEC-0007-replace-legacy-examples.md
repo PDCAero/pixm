@@ -24,8 +24,9 @@ whether to fix them line by line or replace them.
 3. `temporal_example.xml` is deleted, not replaced.
 4. Content whose old element has a renamed or moved equivalent is mapped to it.
    Content with no equivalent in the schema is listed for the CCB before it is
-   dropped. Values the schema requires but the old example did not give are
-   written empty with `nilReason="missing"`, not invented.
+   dropped. Values the schema requires but the old example did not give are not
+   invented. (First recorded as "written empty with `nilReason="missing"`"; that
+   does not validate in 0.5, so such properties are made optional instead: DEC-0009.)
 
 ## Rationale
 A reviewer compares the new examples with the old data, not a diff of mostly
