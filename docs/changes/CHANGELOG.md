@@ -4,6 +4,19 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-06 — Temporary obstructions (DEC-0006)
+- ADD     PIXM_Codelists, PIXM_DataTypes: `CodeDayBaseType` / `CodeDayType` (MON–SUN, ANY; closed, reduced from AIXM 5.1.1). Compat: none. Ref: DEC-0006.
+- ADD     PIXM_DataTypes: `TextNameBaseType` / `TextNameType` (AIXM TextName facets, 1–60 characters) and `TextAeronauticalStudyIdentifierBaseType` / `TextAeronauticalStudyIdentifierType` (1–32 characters). Compat: none. Ref: DEC-0006.
+- ADD     PIXM_Features: data blocks `VerticalStructurePart` (designator, type, mobile, frangible, point / line / polygon geometry, highest point, `amslHeight`, `aglHeight`, `groundElevation`, vertical datum, horizontal and vertical accuracy, schedule), `Timesheet` (reduced AIXM Timesheet: day, day until, start and end time in UTC, excluded) and `AeronauticalStudyReference` (issuing authority, study identifier). Compat: none. Ref: DEC-0006.
+- ADD     PIXM_Features: `VerticalStructureTimeSlice` properties `part` (`VerticalStructurePart`, 0..*) and `aeronauticalStudy` (`AeronauticalStudyReference`, 0..*). Compat: none. Ref: DEC-0006.
+- CHANGE  PIXM_Features: `VerticalStructureTimeSlice/name` `xs:string` → `pixm:TextNameType` (free text approved, max 60 upper-case characters). Compat: breaking (values in lower case or over 60 characters no longer valid). Ref: DEC-0006.
+- ADD     PIXM_Messages: notification `TemporaryObstructionNotification` (with time slice: aerodrome designator, `obstruction` 0..* as `VerticalStructure`) and wrapper. Compat: none. Ref: DEC-0006.
+- DOC     PIXM_Features: `VerticalStructure` feature, time slice and its 10 existing properties brought into line: definitions, explicit `maxOccurs`, declarations regrouped (fix on touch). Compat: none.
+- DOC     PIXM_DataTypes: definitions on existing `TimeBaseType` / `TimeType`, now used by `Timesheet` (fix on touch). Compat: none.
+- ADD     examples: `Example 6 - Temporary Obstructions` (crane with weekday schedule and FAA study, two-span power line, stockpile polygon). Compat: none.
+- ADD     examples: Example 6 `temporaryObstructionNotification-KXXX-minimal-crane.xml` (one crane, location and height only, in place indefinitely with no schedule). Compat: none.
+- DOC     tools/lint-baseline.json: 25 fixed entries removed (`VerticalStructure`, `TimeType`). Compat: none.
+
 ### 2026-11-21 — Departure intersection and landing exit status notifications (DEC-0005)
 - ADD     PIXM_Messages: abstract `AbstractRunwayAccessPointStatus` (with time slice: aerodrome, runway direction and point designators, `closed`, `active`, `restriction` as `UsageLimitation`), and notifications `DepartureIntersectionStatus` and `LandingExitStatus` with time slices and wrappers. Compat: none. Ref: DEC-0005.
 - ADD     examples: Example 3 status notifications `departureIntersectionStatus-10-B9.xml` and `landingExitStatus-10-J.xml` (BASELINE + TEMPDELTA). Compat: none.

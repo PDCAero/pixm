@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Purpose:   The simplest temporary obstruction notification: the aerodrome gives only the
+             location and height of one crane.
+  Scenario:  Example 6 - Temporary Obstructions. A crane in place indefinitely, 24 hours a
+             day, 7 days a week: the period of validity has no known end and the part has no
+             schedule, so the crane is present throughout.
+  PIXM:      0.5
+  Exercises: TemporaryObstructionNotification, VerticalStructure, VerticalStructurePart
+             (location, amslHeight, verticalDatum only).
+  Data:      Fictional aerodrome (KXXX), position and height. Not for operational use.
+-->
+<pixm:TemporaryObstructionNotification xmlns:pixm="http://www.pixm.aero/schema/0.5"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+    gml:id="ton_KXXX_min">
+    <pixm:timeSlice>
+        <pixm:TemporaryObstructionNotificationTimeSlice gml:id="ton_KXXX_min_ts1">
+            <gml:validTime>
+                <gml:TimePeriod gml:id="ton_KXXX_min_tp1">
+                    <gml:beginPosition>2026-12-07T00:00:00Z</gml:beginPosition>
+                    <gml:endPosition indeterminatePosition="unknown"/>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <pixm:interpretation>BASELINE</pixm:interpretation>
+            <pixm:aerodromeDesignator>KXXX</pixm:aerodromeDesignator>
+            <pixm:obstruction gml:id="vs_crane_min">
+                <pixm:timeSlice>
+                    <pixm:VerticalStructureTimeSlice gml:id="vs_crane_min_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="vs_crane_min_tp1">
+                                <gml:beginPosition>2026-12-07T00:00:00Z</gml:beginPosition>
+                                <gml:endPosition indeterminatePosition="unknown"/>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:type>CRANE</pixm:type>
+                        <pixm:part>
+                            <pixm:location>
+                                <gml:Point gml:id="vs_crane_min_pt" srsName="urn:ogc:def:crs:EPSG::4326">
+                                    <gml:pos>39.508800 -104.699100</gml:pos>
+                                </gml:Point>
+                            </pixm:location>
+                            <pixm:amslHeight uom="FT">5590</pixm:amslHeight>
+                            <pixm:verticalDatum>NAVD88</pixm:verticalDatum>
+                        </pixm:part>
+                    </pixm:VerticalStructureTimeSlice>
+                </pixm:timeSlice>
+            </pixm:obstruction>
+        </pixm:TemporaryObstructionNotificationTimeSlice>
+    </pixm:timeSlice>
+</pixm:TemporaryObstructionNotification>

@@ -67,51 +67,105 @@
 		</xs:complexContent>
 	</xs:complexType>
 	
-<xs:complexType name="VerticalStructureType">
-        <xs:complexContent>
-            <xs:extension base="pixm:AbstractPIXMFeatureType">
-                <xs:sequence>
-                    <xs:element name="timeSlice" type="pixm:VerticalStructureTimeSlicePropertyType" minOccurs="1" maxOccurs="unbounded">
-                    	<xs:annotation>
-                    		<xs:documentation>A time slice of the Vertical Structure feature: its state during one period of validity. [AIXM 5.1.1]</xs:documentation>
-                    	</xs:annotation>
-                    </xs:element>
-                </xs:sequence>
-            </xs:extension>
-        </xs:complexContent>
-    </xs:complexType>
-<xs:complexType name="VerticalStructureTimeSlicePropertyType">
-	<xs:annotation>
-		<xs:documentation>A property that contains one Vertical Structure time slice. [AIXM 5.1.1]</xs:documentation>
-	</xs:annotation>
-	<xs:sequence>
-		<xs:element ref="pixm:VerticalStructureTimeSlice" minOccurs="1" maxOccurs="1"/>
-	</xs:sequence>
-	<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
-</xs:complexType>
-
+	<!-- VerticalStructure (DEC-0006) -->
 	<xs:element name="VerticalStructure" type="pixm:VerticalStructureType" substitutionGroup="pixm:AbstractPIXMFeature"/>
-
-    <xs:element name="VerticalStructureTimeSlice" type="pixm:VerticalStructureTimeSliceType" substitutionGroup="pixm:AbstractPIXMTimeSlice"/>
-
-    <xs:complexType name="VerticalStructureTimeSliceType">
-        <xs:complexContent>
-            <xs:extension base="pixm:AbstractPIXMTimeSliceType">
-                <xs:sequence>
-                    <xs:element name="group" type="pixm:CodeYesNoType" minOccurs="0"/>
-                    <xs:element name="length" type="pixm:ValDistanceType" minOccurs="0"/>
-                    <xs:element name="lighted" type="pixm:CodeYesNoType" minOccurs="0"/>
-                    <xs:element name="lightingICAOStandard" type="pixm:CodeYesNoType" minOccurs="0"/>
-                    <xs:element name="markingICAOStandard" type="pixm:CodeYesNoType" minOccurs="0"/>
-                    <xs:element name="name" type="xs:string" minOccurs="0"/>
-                    <xs:element name="radius" type="pixm:ValDistanceType" minOccurs="0"/>
-                    <xs:element name="synchronisedLighting" type="pixm:CodeYesNoType" minOccurs="0"/>
-                    <xs:element name="type" type="pixm:CodeVerticalStructureType" minOccurs="0"/>
-                    <xs:element name="width" type="pixm:ValDistanceType" minOccurs="0"/>
-                </xs:sequence>
-            </xs:extension>
-        </xs:complexContent>
-    </xs:complexType>
+	<xs:complexType name="VerticalStructureType">
+		<xs:annotation>
+			<xs:documentation>A man-made or natural structure, permanent or temporary, that extends upward from the ground and may be an obstacle to aircraft, such as a crane, building, power line or stockpile, described by one or more parts. A temporary obstruction is a vertical structure whose time slices have a limited period of validity. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMFeatureType">
+				<xs:sequence>
+					<xs:element name="timeSlice" type="pixm:VerticalStructureTimeSlicePropertyType" minOccurs="1" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>A time slice of the Vertical Structure feature: its state during one period of validity. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="VerticalStructureTimeSlicePropertyType">
+		<xs:annotation>
+			<xs:documentation>A property that contains one Vertical Structure time slice. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="pixm:VerticalStructureTimeSlice" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+	<xs:element name="VerticalStructureTimeSlice" type="pixm:VerticalStructureTimeSliceType" substitutionGroup="pixm:AbstractPIXMTimeSlice"/>
+	<xs:complexType name="VerticalStructureTimeSliceType">
+		<xs:annotation>
+			<xs:documentation>A time slice of a vertical structure: its identification, overall dimensions, lighting and marking, its parts and any aeronautical study of it, during one period of validity. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
+				<xs:sequence>
+					<xs:element name="group" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Whether the vertical structure is a group of objects reported together (YES), such as several cranes, rather than a single object (NO). [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="length" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The horizontal length of the vertical structure, measured along its longest horizontal dimension. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="lighted" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Whether the vertical structure is lighted (YES) or not (NO). [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="lightingICAOStandard" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Whether the lighting of the vertical structure meets the ICAO standard for obstacle lighting (YES) or not (NO). [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="markingICAOStandard" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Whether the marking of the vertical structure meets the ICAO standard for obstacle marking (YES) or not (NO). [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="name" type="pixm:TextNameType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The name of the vertical structure, as text for human readers (free text approved by the CCB, DEC-0006). [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="radius" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The radius of the vertical structure when its horizontal shape is approximately circular, measured from its center. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="synchronisedLighting" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Whether the lights of the vertical structure flash in synchronization (YES) or not (NO). [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="type" type="pixm:CodeVerticalStructureType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The kind of vertical structure, for example a crane, building or power line. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="width" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The horizontal width of the vertical structure, measured perpendicular to its length. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="part" type="pixm:VerticalStructurePartType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>A part of the vertical structure, with its own geometry, heights and schedule. A structure with several geometries, such as several crane positions or the spans of a power line, has one part per geometry. Unordered. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="aeronauticalStudy" type="pixm:AeronauticalStudyReferenceType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>A reference to an aeronautical study in which an aviation authority evaluated the vertical structure, such as an FAA obstruction evaluation case. Unordered. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
 
 	<xs:element name="Obstacle" type="pixm:ObstacleType" substitutionGroup="pixm:AbstractPIXMFeature"/>
 	<xs:complexType name="ObstacleType">
@@ -3142,6 +3196,164 @@
 			<xs:element name="bearingStrength" type="pixm:BearingStrengthType" minOccurs="0" maxOccurs="1">
 				<xs:annotation>
 					<xs:documentation>The bearing strength of the pavement. [ICAO Annex 14]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ========================================================== -->
+	<!-- Vertical structure blocks (embedded; no time slices)       -->
+	<!-- DEC-0006                                                   -->
+	<!-- ========================================================== -->
+
+	<xs:element name="VerticalStructurePart" type="pixm:VerticalStructurePartType">
+		<xs:annotation>
+			<xs:documentation>One part of a vertical structure, with its own geometry, heights, accuracy and schedule, such as one crane, one span of a power line or one stockpile. Adapted from the AIXM VerticalStructurePart as a data block. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="VerticalStructurePartType">
+		<xs:annotation>
+			<xs:documentation>One part of a vertical structure, with its own geometry, heights, accuracy and schedule, such as one crane, one span of a power line or one stockpile. Adapted from the AIXM VerticalStructurePart as a data block. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="designator" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The designator of the part, unique within its vertical structure (e.g. CRANE2). [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="type" type="pixm:CodeVerticalStructureType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The kind of structure of this part, for example a crane or a power line. [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="mobile" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>Whether the part can move or change height (YES), such as a crane, or is fixed (NO). The heights of a mobile part are its maximum heights. [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="frangible" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>Whether the part is designed to break, distort or yield on impact so as to present the minimum hazard to aircraft (YES) or not (NO). [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<!-- TODO(CCB): a line whose height varies along its length (e.g. a power line on a hillside) cannot be described with one height per part (open.md #15). -->
+			<xs:choice minOccurs="0" maxOccurs="1">
+				<xs:element name="location" type="gml:PointPropertyType" minOccurs="1" maxOccurs="1">
+					<xs:annotation>
+						<xs:documentation>The horizontal position of a part that is a point, such as a crane or a mast, with its coordinate reference system given by srsName on the GML point. [AIXM 5.1.1]</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="linearExtent" type="gml:CurvePropertyType" minOccurs="1" maxOccurs="1">
+					<xs:annotation>
+						<xs:documentation>The horizontal projection of a part that is a line, such as a span of a power line or a fence, with its coordinate reference system given by srsName on the GML curve. [AIXM 5.1.1]</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="surfaceExtent" type="gml:SurfacePropertyType" minOccurs="1" maxOccurs="1">
+					<xs:annotation>
+						<xs:documentation>The horizontal projection of a part that covers an area, given as a polygon, such as a stockpile or a group of buildings, with its coordinate reference system given by srsName on the GML surface. [AIXM 5.1.1]</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="highestPoint" type="gml:PointPropertyType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The horizontal position of the highest point of the part. For a part that is a point it is the same as its location; it is mainly useful for lines and areas. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="amslHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The elevation of the top of the part above mean sea level, as defined by the vertical datum of the part, positive upward. For a line or an area it is the elevation of the highest point; for a mobile part it is the maximum. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="aglHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The height of the top of the part above the ground at its base, positive upward. For a line or an area it is the height of the highest point above the ground beneath it; for a mobile part it is the maximum. [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="groundElevation" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The elevation of the ground at the base of the part above mean sea level, as defined by the vertical datum of the part, positive upward. For a line or an area it is the ground elevation beneath the highest point. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="verticalDatum" type="pixm:CodeVerticalDatumType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The vertical datum to which the elevations of the part (top and ground) are referenced. It should be given with any elevation; no datum is assumed when it is absent (DEC-0006). [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="horizontalAccuracy" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The horizontal accuracy of the position of the part: the largest expected distance between the reported and the true position. No confidence level is implied. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="verticalAccuracy" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The vertical accuracy of the heights and elevations of the part: the largest expected difference between the reported and the true value. No confidence level is implied. [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="schedule" type="pixm:TimesheetType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>A recurring period during which the part is present, or absent when the period is marked as excluded, within the period of validity of the time slice that contains it. When no schedule is given, the part is present throughout that period of validity. Unordered. [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="Timesheet" type="pixm:TimesheetType">
+		<xs:annotation>
+			<xs:documentation>A recurring weekly period, in UTC: one day or a range of days, and a start and end time on each of those days. Reduced from the AIXM Timesheet: no dates (the containing period of validity bounds it), no local time or daylight saving adjustment, and no sunrise or sunset events (DEC-0006). [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="TimesheetType">
+		<xs:annotation>
+			<xs:documentation>A recurring weekly period, in UTC: one day or a range of days, and a start and end time on each of those days. Reduced from the AIXM Timesheet: no dates (the containing period of validity bounds it), no local time or daylight saving adjustment, and no sunrise or sunset events (DEC-0006). [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="day" type="pixm:CodeDayType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The day on which the period applies, or the first day of a range of days. [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="dayTil" type="pixm:CodeDayType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The last day of a range of days on which the period applies, inclusive; absent when the period applies on a single day. [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="startTime" type="pixm:TimeType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The time, in UTC, at which the period starts on each day. [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="endTime" type="pixm:TimeType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The time, in UTC, at which the period ends on each day; 24:00 is the end of the day. An end time earlier than the start time means that the period ends on the following day. [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="excluded" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>Whether the period is an exception (YES), during which the schedule does not apply even if another period includes it, or a period during which it applies (NO). [AIXM 5.1.1]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="AeronauticalStudyReference" type="pixm:AeronauticalStudyReferenceType">
+		<xs:annotation>
+			<xs:documentation>A reference to an aeronautical study in which an aviation authority evaluated a structure for its effect on aircraft operations, such as an FAA obstruction evaluation (OE/AAA) case: the authority and the identifier it gave the study. [PIXM]</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="AeronauticalStudyReferenceType">
+		<xs:annotation>
+			<xs:documentation>A reference to an aeronautical study in which an aviation authority evaluated a structure for its effect on aircraft operations, such as an FAA obstruction evaluation (OE/AAA) case: the authority and the identifier it gave the study. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<!-- TODO(CCB): issuing authority as a designator or as a closed codelist (open.md #16). -->
+			<xs:element name="issuingAuthority" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The designator of the aviation authority that conducted the study, in upper case (e.g. FAA). [PIXM]</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="studyIdentifier" type="pixm:TextAeronauticalStudyIdentifierType" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>The identifier that the issuing authority gave the study, as the authority writes it (e.g. an FAA aeronautical study number). [PIXM]</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 		</xs:sequence>
