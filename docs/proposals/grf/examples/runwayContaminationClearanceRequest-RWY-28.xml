@@ -33,11 +33,14 @@
             <!-- Request content -->
             <pixm:aerodromeDesignator>LXXX</pixm:aerodromeDesignator>
             <pixm:requiredClearedTime>2026-12-15T07:30:00Z</pixm:requiredClearedTime>
+            
             <pixm:runwayClearanceRequest>
                 <pixm:runwayDirectionDesignator>28</pixm:runwayDirectionDesignator>
                 <pixm:minimumRunwayConditionCode>5</pixm:minimumRunwayConditionCode>
                 <pixm:minimumClearedWidth uom="M">45</pixm:minimumClearedWidth>
             </pixm:runwayClearanceRequest>
+
+
         </pixm:RunwayContaminationClearanceRequestTimeSlice>
     </pixm:timeSlice>
 </pixm:RunwayContaminationClearanceRequest>
