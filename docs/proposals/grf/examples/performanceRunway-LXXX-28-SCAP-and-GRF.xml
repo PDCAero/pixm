@@ -7,7 +7,7 @@
   Scenario:  GRF proposal prototype (docs/proposals/grf/README.md).
   PIXM:      0.5 + GRF draft
   Exercises: PerformanceRunway (redefined in the draft), ContaminationDefinition (existing),
-             GRFRunwayConditionReport.
+             GRFRunwayConditionReport, SurfaceContaminationLayer.
   Data:      Illustrative only, based on a fictional aerodrome (LXXX). Conditions and identifiers
              are fictional. Declared distances are illustrative. Not for operational use.
 -->
@@ -54,7 +54,7 @@
                 <pixm:conditionReportFormat>FAA</pixm:conditionReportFormat>
 
                 
-                <pixm:rcamVersionReference>DOC9981-2020</pixm:rcamVersionReference>
+                <pixm:rcamVersionReference>DOC9981</pixm:rcamVersionReference>
 
                 <pixm:runwayContamination>
                     <pixm:clearedWidth uom="M">40</pixm:clearedWidth>
@@ -65,20 +65,29 @@
                 <pixm:sectionContamination>
                     <pixm:section>FIRST</pixm:section>
                     <pixm:runwayConditionCode>5</pixm:runwayConditionCode>
-                    <pixm:contaminant>WET</pixm:contaminant>
+                    <pixm:layer>
+                        <pixm:layerOrder>1</pixm:layerOrder>
+                        <pixm:contaminant>WET</pixm:contaminant>
+                    </pixm:layer>
                     <pixm:proportion>75_100</pixm:proportion>
                 </pixm:sectionContamination>
                 <pixm:sectionContamination>
                     <pixm:section>SECOND</pixm:section>
                     <pixm:runwayConditionCode>3</pixm:runwayConditionCode>
-                    <pixm:contaminant>WET_SNOW</pixm:contaminant>
-                    <pixm:depth uom="MM">3</pixm:depth>
+                    <pixm:layer>
+                        <pixm:layerOrder>1</pixm:layerOrder>
+                        <pixm:contaminant>WET_SNOW</pixm:contaminant>
+                        <pixm:depth uom="MM">3</pixm:depth>
+                    </pixm:layer>
                     <pixm:proportion>50_75</pixm:proportion>
                 </pixm:sectionContamination>
                 <pixm:sectionContamination>
                     <pixm:section>THIRD</pixm:section>
                     <pixm:runwayConditionCode>3</pixm:runwayConditionCode>
-                    <pixm:contaminant>COMPACTED_SNOW</pixm:contaminant>
+                    <pixm:layer>
+                        <pixm:layerOrder>1</pixm:layerOrder>
+                        <pixm:contaminant>COMPACTED_SNOW</pixm:contaminant>
+                    </pixm:layer>
                     <pixm:proportion>75_100</pixm:proportion>
                 </pixm:sectionContamination>
             </pixm:grfRunwayConditionReport>

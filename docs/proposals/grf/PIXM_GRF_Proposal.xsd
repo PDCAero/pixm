@@ -3,9 +3,9 @@
   PIXM GRF proposal - DRAFT FOR CCB DISCUSSION, NOT NORMATIVE.
   Prototype of runway condition reporting in the ICAO Global Reporting Format (GRF),
   based on the concept mapping "PIXM Concept Mapping - GRF" (candidate PIXM v1.0).
-  See README.md in this folder for decisions taken, proposals and open questions.
-  Items marked "PROPOSAL" are not decided; items marked TODO(VERIFY) are from memory
-  and must be checked against ICAO PANS-AD (Doc 9981).
+  See README.md in this folder. B1-B11 decided by the CCB on 2026-12-18 (DEC-0006).
+  Items marked TODO(VERIFY) are from memory and must be checked against ICAO PANS-AD
+  (Doc 9981).
   This file redefines PerformanceRunwayTimeSliceType (xs:redefine) only to show how
   GRF could be embedded; the final implementation would edit PIXM_Features.xsd.
 -->
@@ -18,7 +18,7 @@
 
 	<xs:import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
 
-	<!-- PROPOSAL (B1, B8): GRF report embedded in PerformanceRunway alongside the existing
+	<!-- DEC-0006 (B1, B8): GRF report embedded in PerformanceRunway alongside the existing
 	     SCAP-equivalent contamDefinition; both optional. -->
 	<xs:redefine schemaLocation="../../../schema/0.5/PIXM_Messages.xsd">
 		<xs:complexType name="PerformanceRunwayTimeSliceType">
@@ -67,7 +67,7 @@
 		</xs:simpleContent>
 	</xs:complexType>
 
-	<!-- PROPOSAL (B4): runway condition code as a closed codelist, not an integer. -->
+	<!-- DEC-0006 (B4): runway condition code as a closed codelist, not an integer. -->
 	<xs:simpleType name="CodeRunwayConditionBaseType">
 		<xs:annotation>
 			<xs:documentation>The runway condition code (RWYCC) assigned to a runway third with the runway condition assessment matrix (RCAM), from 6 (dry) to 0 (braking action less than poor). The literals are ordered: a higher code means better braking. Meanings below give the associated pilot-reported braking action; TODO(VERIFY) against the RCAM. [Doc 9981]</xs:documentation>
@@ -93,7 +93,7 @@
 		</xs:simpleContent>
 	</xs:complexType>
 
-	<!-- CCB request (2026-12): coverage reported as a band, not a percentage value.
+	<!-- DEC-0006 (B11): coverage reported as a band, not a percentage value.
 	     Band boundaries TODO(VERIFY) against Doc 9981. -->
 	<xs:simpleType name="CodeContaminantCoverageBaseType">
 		<xs:annotation>
@@ -117,11 +117,12 @@
 		</xs:simpleContent>
 	</xs:complexType>
 
-	<!-- PROPOSAL (B3): a new closed GRF contaminant list with combined descriptors, instead
-	     of the existing CodeContaminationType or AIXM-style layers. Literals TODO(VERIFY). -->
+	<!-- DEC-0006 (B3): a closed GRF contaminant list of single contaminants. Combined
+	     conditions (e.g. dry snow on top of ice) are reported as SurfaceContaminationLayer
+	     entries, as in AIXM, not as combined literals. Literals TODO(VERIFY). -->
 	<xs:simpleType name="CodeGRFContaminantBaseType">
 		<xs:annotation>
-			<xs:documentation>The type of runway surface contaminant as reported in the Global Reporting Format; combined contaminants are single descriptors (e.g. DRY_SNOW_ON_TOP_OF_ICE). TODO(VERIFY) list against Doc 9981. [Doc 9981]</xs:documentation>
+			<xs:documentation>A single type of runway surface contaminant as reported in the Global Reporting Format. A contaminant lying on top of another is reported as a separate layer, not as a combined value. TODO(VERIFY) list against Doc 9981. [Doc 9981]</xs:documentation>
 		</xs:annotation>
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="DRY"><xs:annotation><xs:documentation>Dry: no contaminant and no visible moisture. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
@@ -133,13 +134,8 @@
 			<xs:enumeration value="DRY_SNOW"><xs:annotation><xs:documentation>Dry snow. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
 			<xs:enumeration value="WET_SNOW"><xs:annotation><xs:documentation>Wet snow. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
 			<xs:enumeration value="COMPACTED_SNOW"><xs:annotation><xs:documentation>Compacted snow. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
-			<xs:enumeration value="DRY_SNOW_ON_TOP_OF_COMPACTED_SNOW"><xs:annotation><xs:documentation>Dry snow on top of compacted snow. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
-			<xs:enumeration value="WET_SNOW_ON_TOP_OF_COMPACTED_SNOW"><xs:annotation><xs:documentation>Wet snow on top of compacted snow. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
-			<xs:enumeration value="WATER_ON_TOP_OF_COMPACTED_SNOW"><xs:annotation><xs:documentation>Water on top of compacted snow. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
 			<xs:enumeration value="ICE"><xs:annotation><xs:documentation>Ice. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
 			<xs:enumeration value="WET_ICE"><xs:annotation><xs:documentation>Wet ice. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
-			<xs:enumeration value="DRY_SNOW_ON_TOP_OF_ICE"><xs:annotation><xs:documentation>Dry snow on top of ice. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
-			<xs:enumeration value="WET_SNOW_ON_TOP_OF_ICE"><xs:annotation><xs:documentation>Wet snow on top of ice. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
 			<xs:enumeration value="SPECIALLY_PREPARED_WINTER_RUNWAY"><xs:annotation><xs:documentation>A specially prepared winter runway. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
 		</xs:restriction>
 	</xs:simpleType>
@@ -156,7 +152,7 @@
 
 	<!-- ========================================================== -->
 	<!-- GRF runway condition report (draft blocks)                 -->
-	<!-- PROPOSAL (B2): composition - report header + whole-runway  -->
+	<!-- DEC-0006 (B2): composition - report header + whole-runway  -->
 	<!-- part + up to three third sections - instead of inheritance -->
 	<!-- from GRFContaminationDefinition.                           -->
 	<!-- ========================================================== -->
@@ -176,15 +172,14 @@
 			<xs:element name="observationTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>UTC date and time at which the assessment was completed. [AIXM 5.1.1]</xs:documentation></xs:annotation>
 			</xs:element>
-			<!-- Added at CCB request (meeting 2026-12): optional free designator for now so that
-			     receivers can branch on the source format. TODO(CCB) B10: replace with a closed
-			     codelist once the set of source formats is agreed. -->
+			<!-- DEC-0006 (B10): optional open designator so that receivers can branch on the
+			     source format; no codelist for now. -->
 			<xs:element name="conditionReportFormat" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
-				<xs:annotation><xs:documentation>Designator of the format or national variant in which the source runway condition report was issued (e.g. FAA, ICAO), so that a receiver can apply format-specific handling. An open designator, not yet a controlled list; content to be agreed. [PIXM]</xs:documentation></xs:annotation>
+				<xs:annotation><xs:documentation>Designator of the format or national variant in which the source runway condition report was issued (e.g. FAA, ICAO), so that a receiver can apply format-specific handling. An open designator, not a controlled list. [PIXM]</xs:documentation></xs:annotation>
 			</xs:element>
-			<!-- TODO(CCB) B9: content and type of rcamVersionReference. -->
+			<!-- DEC-0006 (B9): open designator; DOC9981 is the default used in examples. -->
 			<xs:element name="rcamVersionReference" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
-				<xs:annotation><xs:documentation>Reference to the edition of the runway condition assessment matrix (RCAM) used for the assessment (e.g. DOC9981-2020). Content to be agreed. [PIXM]</xs:documentation></xs:annotation>
+				<xs:annotation><xs:documentation>Reference to the edition of the runway condition assessment matrix (RCAM) used for the assessment (e.g. DOC9981). An open designator, not a controlled list. [PIXM]</xs:documentation></xs:annotation>
 			</xs:element>
 			<xs:element name="runwayContamination" type="pixm:RunwayContaminationType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>The condition of the runway as a whole: cleared dimensions, snowbanks and clearance information. [AIXM 5.1.1]</xs:documentation></xs:annotation>
@@ -198,7 +193,7 @@
 	<xs:element name="RunwaySectionContamination" type="pixm:RunwaySectionContaminationType"/>
 	<xs:complexType name="RunwaySectionContaminationType">
 		<xs:annotation>
-			<xs:documentation>The assessment of one third of a runway in the Global Reporting Format: runway condition code, contaminant, depth and coverage. [Doc 9981]</xs:documentation>
+			<xs:documentation>The assessment of one third of a runway in the Global Reporting Format: runway condition code, contaminant layers and coverage. [Doc 9981]</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
 			<xs:element name="section" type="pixm:CodeRunwayThirdType" minOccurs="0" maxOccurs="1">
@@ -207,14 +202,35 @@
 			<xs:element name="runwayConditionCode" type="pixm:CodeRunwayConditionType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>The runway condition code (RWYCC) assigned to the third. [Doc 9981]</xs:documentation></xs:annotation>
 			</xs:element>
-			<xs:element name="contaminant" type="pixm:CodeGRFContaminantType" minOccurs="0" maxOccurs="1">
-				<xs:annotation><xs:documentation>The type of contaminant on the third. [Doc 9981]</xs:documentation></xs:annotation>
-			</xs:element>
-			<xs:element name="depth" type="pixm:ValDepthType" minOccurs="0" maxOccurs="1">
-				<xs:annotation><xs:documentation>The mean depth of the contaminant on the third. Reported only for contaminants for which depth is assessed; otherwise absent or nilReason. TODO(VERIFY) which contaminants. [Doc 9981]</xs:documentation></xs:annotation>
+			<!-- DEC-0006 (B3): contaminants reported as layers, as in AIXM. -->
+			<xs:element name="layer" type="pixm:SurfaceContaminationLayerType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation><xs:documentation>One layer of contaminant on the third. Several layers describe one contaminant lying on top of another (e.g. dry snow on top of ice); each layer states its position in the stack, so the entries are unordered. [AIXM 5.1.1]</xs:documentation></xs:annotation>
 			</xs:element>
 			<xs:element name="proportion" type="pixm:CodeContaminantCoverageType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>The band of percentage of the third covered by the contaminant (e.g. 50_75). [Doc 9981]</xs:documentation></xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- DEC-0006 (B3, B3a): adapted from AIXM 5.1.1 SurfaceContaminationLayer.
+	     Kept: layerOrder; AIXM "type" renamed contaminant and typed with the GRF list.
+	     Not kept: extent (geometry; the third already locates the layer) and annotation (free text).
+	     Depth is per layer (B3a), a deliberate deviation: AIXM has one depth on the parent contamination.
+	     TODO(VERIFY): layerOrder numbering direction against AIXM 5.1.1 guidance. -->
+	<xs:element name="SurfaceContaminationLayer" type="pixm:SurfaceContaminationLayerType"/>
+	<xs:complexType name="SurfaceContaminationLayerType">
+		<xs:annotation>
+			<xs:documentation>One layer of a single contaminant on a runway surface area, with its position in the stack of layers and its depth. Adapted from the AIXM SurfaceContaminationLayer. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="layerOrder" type="pixm:NoSequenceType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The position of the layer in the stack, counted upward from the runway surface: 1 is the layer in contact with the surface, 2 the layer on top of it, and so on. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="contaminant" type="pixm:CodeGRFContaminantType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The type of contaminant forming the layer (AIXM: type). [Doc 9981]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="depth" type="pixm:ValDepthType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The mean depth of the layer. Reported only for contaminants for which depth is assessed; otherwise absent or nilReason. TODO(VERIFY) which contaminants. [Doc 9981]</xs:documentation></xs:annotation>
 			</xs:element>
 		</xs:sequence>
 	</xs:complexType>
@@ -270,7 +286,7 @@
 	</xs:complexType>
 
 	<!-- ========================================================== -->
-	<!-- PROPOSAL (B1): GRF report sent on its own as a notification -->
+	<!-- DEC-0006 (B1): GRF report sent on its own as a notification -->
 	<!-- ========================================================== -->
 
 	<xs:element name="GRFRunwayConditionNotificationTimeSlice" type="pixm:GRFRunwayConditionNotificationTimeSliceType" substitutionGroup="pixm:AbstractPIXMNotificationTimeSlice"/>
@@ -330,7 +346,7 @@
 			<xs:element name="runwayDirectionDesignator" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>Designator of the runway direction to which the request applies (e.g. 28). [AIXM 5.1.1]</xs:documentation></xs:annotation>
 			</xs:element>
-			<!-- TODO(CCB) B7: whole runway (as here) or per third. -->
+			<!-- DEC-0006 (B7): one minimum code applying to every third. -->
 			<xs:element name="minimumRunwayConditionCode" type="pixm:CodeRunwayConditionType" minOccurs="0" maxOccurs="1">
 				<xs:annotation><xs:documentation>The lowest runway condition code acceptable on every third of the runway. [PIXM]</xs:documentation></xs:annotation>
 			</xs:element>
@@ -354,7 +370,7 @@
 					<xs:element name="requiredClearedTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
 						<xs:annotation><xs:documentation>UTC date and time by which the requested minimum condition is needed (e.g. the estimated time of arrival or departure). [PIXM]</xs:documentation></xs:annotation>
 					</xs:element>
-					<!-- TODO(CCB) B7: at least one required? -->
+					<!-- DEC-0006 (B7): any number (0..*) of runway entries. -->
 					<xs:element name="runwayClearanceRequest" type="pixm:MinimumRunwayClearanceType" minOccurs="0" maxOccurs="unbounded">
 						<xs:annotation><xs:documentation>The minimum condition requested for one runway direction. Unordered. [PIXM]</xs:documentation></xs:annotation>
 					</xs:element>
