@@ -52,16 +52,56 @@
 	</xs:complexType>
 	<xs:element name="ObstacleTimeSlice" type="pixm:ObstacleTimeSliceType" substitutionGroup="pixm:AbstractPIXMTimeSlice"/>
 	<xs:complexType name="ObstacleTimeSliceType">
+		<xs:annotation>
+			<xs:documentation>A time slice of an obstacle: its position, heights, accuracies and identification during one period of validity. [PIXM]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<xs:element name="aglHeight" type="pixm:ValDistanceVerticalType" minOccurs="1"/>
-					<xs:element name="amslHeight" type="pixm:ValDistanceVerticalType" minOccurs="1"/>
-					<xs:element name="horizontalAccuracy" type="pixm:ValDistanceType" minOccurs="0"/>
-					<xs:element name="name" type="xs:string" minOccurs="0"/>
-					<xs:element name="studyNumber" type="xs:string" minOccurs="1"/>
-					<xs:element name="type" type="xs:string" minOccurs="0"/>
-					<xs:element name="verticalAccuracy" type="pixm:ValDistanceVerticalType" minOccurs="0"/>
+					<!-- TODO(CCB): aglHeight, amslHeight and studyNumber are mandatory (open.md #8). -->
+					<xs:element name="aglHeight" type="pixm:ValDistanceVerticalType" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The height of the highest point of the obstacle above the ground at its base, positive upward. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="amslHeight" type="pixm:ValDistanceVerticalType" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The elevation of the highest point of the obstacle above mean sea level, positive upward. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="horizontalAccuracy" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The accuracy of the horizontal position of the obstacle given in location. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): name, studyNumber and type use xs:string directly (known defect S10);
+					     type could use pixm:CodeVerticalStructureType. -->
+					<xs:element name="name" type="xs:string" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The name or designator of the obstacle given by its data source. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="studyNumber" type="xs:string" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The identifier of the aeronautical study under which the obstacle was assessed by the authority. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="type" type="xs:string" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The kind of obstacle (e.g. FENCE, POLE, TOWER). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="verticalAccuracy" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The accuracy of the heights of the obstacle (aglHeight and amslHeight). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- DEC-0008: obstacle location, reusing the ElevatedPoint block. -->
+					<xs:element name="location" type="pixm:ElevatedPointType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The horizontal position of the obstacle. An elevation given in the location is the elevation of the ground at the base of the obstacle; the elevation of its highest point is amslHeight. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>

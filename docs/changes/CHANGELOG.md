@@ -4,6 +4,12 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-18 — Obstacle location (DEC-0008)
+- ADD     PIXM_Features: `ObstacleTimeSliceType/location` (`pixm:ElevatedPointType`, 0..1): horizontal position of the obstacle; its elevation, if given, is the ground at the base. Compat: none. Ref: DEC-0008.
+- DOC     PIXM_Features: `ObstacleTimeSliceType` and its 7 properties: definitions and explicit `maxOccurs` (fix on touch); 15 lint baseline entries removed. Compat: none.
+- ADD     examples: `Example 5 - Standalone Data Blocks/obstacle-SFO-06-034038.xml` (obstacle sent on its own, with location). Compat: none.
+- DOC     decisions: DEC-0007 (replace the legacy examples; open question 11 closed) and DEC-0008. Compat: none.
+
 ### 2026-11-21 — Departure intersection and landing exit status notifications (DEC-0005)
 - ADD     PIXM_Messages: abstract `AbstractRunwayAccessPointStatus` (with time slice: aerodrome, runway direction and point designators, `closed`, `active`, `restriction` as `UsageLimitation`), and notifications `DepartureIntersectionStatus` and `LandingExitStatus` with time slices and wrappers. Compat: none. Ref: DEC-0005.
 - ADD     examples: Example 3 status notifications `departureIntersectionStatus-10-B9.xml` and `landingExitStatus-10-J.xml` (BASELINE + TEMPDELTA). Compat: none.
