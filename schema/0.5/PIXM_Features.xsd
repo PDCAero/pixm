@@ -58,8 +58,9 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<!-- TODO(CCB): aglHeight, amslHeight and studyNumber are mandatory (open.md #8). -->
-					<xs:element name="aglHeight" type="pixm:ValDistanceVerticalType" minOccurs="1" maxOccurs="1">
+					<!-- TODO(CCB): amslHeight is mandatory (open.md #8). -->
+					<!-- DEC-0010: optional (was mandatory; DEC-0009 rule). -->
+					<xs:element name="aglHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>The height of the highest point of the obstacle above the ground at its base, positive upward. [PIXM]</xs:documentation>
 						</xs:annotation>
@@ -81,7 +82,8 @@
 							<xs:documentation>The name or designator of the obstacle given by its data source. [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="studyNumber" type="xs:string" minOccurs="1" maxOccurs="1">
+					<!-- DEC-0010: optional (was mandatory; DEC-0009 rule). -->
+					<xs:element name="studyNumber" type="xs:string" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>The identifier of the aeronautical study under which the obstacle was assessed by the authority. [PIXM]</xs:documentation>
 						</xs:annotation>
@@ -106,6 +108,12 @@
 					<xs:element name="surfaceExtent" type="gml:SurfacePropertyType" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>The horizontal extent of an obstacle that covers an area (e.g. an anchorage area or an airspace where unmanned aircraft are flown), as a GML surface whose coordinate reference system is given by srsName. Its heights are aglHeight and amslHeight. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- DEC-0010: line obstacles. -->
+					<xs:element name="linearExtent" type="gml:CurvePropertyType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The horizontal extent of an obstacle that runs along a line (e.g. a power line or a fence), as a GML curve whose coordinate reference system is given by srsName. Its heights are aglHeight and amslHeight; heights that vary along the line are not carried. [AIXM 5.1.1]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>
@@ -456,22 +464,102 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<xs:element name="fixedBankAngle" type="pixm:ValAngleType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="fixedGradientLossValue" type="pixm:ValSlopeType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="fixedTurnRadius" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="gradientLossApplication" type="pixm:CodeGradientLossApplicationType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="maxBankAngle" type="pixm:ValAngleType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="minTurnStartDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnEndDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnEndPoint" type="gml:PointType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnId" type="pixm:NoSequenceType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnStartDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnStartGrossHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnStartNetHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnStartPoint" type="gml:PointType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnStartPressureAltitude" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnStartQFEAltitude" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1"/>
-					<xs:element name="turnStartType" type="pixm:CodeTurnStartType" minOccurs="0" maxOccurs="1"/>
+					<!-- TODO(CCB): the turn direction (left/right) has no property. -->
+					<xs:element name="fixedBankAngle" type="pixm:ValAngleType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The bank angle held throughout the turn when the turn is flown at a constant bank angle, as an absolute value (the value does not give the turn direction). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): confirm the scale (percent or ratio); the 28R TR0 example has 0.4. -->
+					<xs:element name="fixedGradientLossValue" type="pixm:ValSlopeType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The loss of climb gradient applied throughout the turn when a specified value is used instead of the AFM or manufacturer value; dimensionless, as a percentage of gradient. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="fixedTurnRadius" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The radius of the turn, measured horizontally from the turn center to the flight path, when the turn is flown at a constant radius. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="gradientLossApplication" type="pixm:CodeGradientLossApplicationType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>How the loss of climb gradient caused by banking in the turn is determined: from the AFM, from manufacturer data, or as a specified value. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="maxBankAngle" type="pixm:ValAngleType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The largest bank angle allowed during the turn, as an absolute value. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): confirm the reference point of flight path distances. -->
+					<xs:element name="minTurnStartDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The shortest distance at which the turn may begin. Distances are measured along the flight path from the start of the takeoff flight path. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): confirm the reference point of flight path distances. -->
+					<xs:element name="turnEndDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The distance at which the turn ends. Distances are measured along the flight path from the start of the takeoff flight path. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- DEC-0010: turn end by heading change. -->
+					<!-- TODO(CCB): DEC-0010: sign convention or a separate turn direction for this value. -->
+					<xs:element name="turnEndHeadingChange" type="pixm:ValAngleType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The change of heading flown in the turn, from the start of the turn to its end, as an absolute value. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): gml:PointType used directly, not a property type (irregular). -->
+					<xs:element name="turnEndPoint" type="gml:PointType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The geographic position at which the turn ends, in the coordinate reference system given by srsName. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="turnId" type="pixm:NoSequenceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The sequence number of the turn within the flight path: 1 for the first turn flown, increasing by one for each later turn. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): confirm the reference point of flight path distances. -->
+					<xs:element name="turnStartDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The distance at which the turn begins. Distances are measured along the flight path from the start of the takeoff flight path. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): confirm the height reference (e.g. takeoff surface at the end of the takeoff distance). -->
+					<xs:element name="turnStartGrossHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The height of the gross flight path at which the turn begins. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): confirm the height reference (e.g. takeoff surface at the end of the takeoff distance). -->
+					<xs:element name="turnStartNetHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The height of the net flight path at which the turn begins. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): gml:PointType used directly, not a property type (irregular). -->
+					<xs:element name="turnStartPoint" type="gml:PointType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The geographic position at which the turn begins, in the coordinate reference system given by srsName. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="turnStartPressureAltitude" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The pressure altitude at which the turn begins. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="turnStartQFEAltitude" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The height above the aerodrome reference pressure level (QFE) at which the turn begins. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="turnStartType" type="pixm:CodeTurnStartType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The condition that starts the turn: a distance, a gross or net height, a minimum net height, a pressure altitude or a QFE altitude. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>

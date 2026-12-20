@@ -1,0 +1,972 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Purpose:   Takeoff performance request for runway 28R, baseline: straight-out departure,
+             177,000 lb maximum input weight, and an obstacle set of 17 obstacles measured from
+             the end of the takeoff run available (survey obstacles and a power line).
+  Scenario:  Example 1 - Airspace Coordination - Takeoff.
+  PIXM:      0.5
+  Exercises: TakeoffRequest, FlightPathConfigurationSettings, TakeoffAircraftConfigurationSettings,
+             TakeoffCGConfigurationSettings, TakeoffEnvironmentalSettings, TakeoffRunwaySettings,
+             PerformanceRunway, ObstacleAccountabilitySplay, PerformanceObstacleSet,
+             PerformanceObstacle, Obstacle (location, linearExtent), TakeoffSpeedConfigurationSettings,
+             TakeoffThrustConfigurationSettings.
+  Data:      Illustrative only, based on a real aerodrome (KSFO, runway 28R) and real obstacle
+             data (SFO ADIP pull, June 2025; PG&E 115 kV power line). Projected coordinates keep
+             the srsName of the old file, urn:ogc:def:crs:ESRI::103893 (TODO(VERIFY)).
+             Not for operational use.
+  Replaces:  takeoffRequest-28R_base.xml (legacy example, DEC-0007).
+  Changed:
+             - 3D line -> 2D linearExtent (DEC-0010); the dropped vertex heights (169 to
+               1221) exceed amslHeight in places, so their meaning is unclear
+               (TODO(VERIFY))
+             - numObs 18 -> 17 (entries written)
+             - obstacle entry type moved to the obstacle (Obstacle/type)
+             - obstacleDatum DER -> END_TORA
+             - splayTypicalGrowthRate 0.06125 (ratio) -> 6.125 percent
+             - srsName urn:ogc:def:crs:ESRI::103893 kept as given (TODO(VERIFY))
+  Dropped (listed in docs/changes/CHANGELOG.md):
+             - contextUsage = Demonstration - 28R
+             - runwayIdent = 28R
+             - runwayName = 28R-BASE
+             - obstacleDefinition = entry without source obstacle (height 806, distance
+               31768) - DEC-0009
+-->
+<pixm:TakeoffRequest xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="request" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd">
+    <pixm:timeSlice>
+        <pixm:TakeoffRequestTimeSlice gml:id="request_ts1">
+            <gml:validTime>
+                <gml:TimePeriod gml:id="request_tp1">
+                    <gml:beginPosition>2025-06-11T04:40:00Z</gml:beginPosition>
+                    <gml:endPosition>2025-06-11T05:10:00Z</gml:endPosition>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <pixm:interpretation>BASELINE</pixm:interpretation>
+            <pixm:sequenceNumber>1</pixm:sequenceNumber>
+            <pixm:inputMaxWeight uom="LB">177000</pixm:inputMaxWeight>
+            <pixm:maxWeightLimitSetting>MAX</pixm:maxWeightLimitSetting>
+            <pixm:outputIncludesAlignDist>YES</pixm:outputIncludesAlignDist>
+            <pixm:outputTraceFile>YES</pixm:outputTraceFile>
+            <pixm:outputTypeSelection>FULL</pixm:outputTypeSelection>
+            <pixm:performAllEngineCalc>NO</pixm:performAllEngineCalc>
+            <pixm:performDryCheck>NO</pixm:performDryCheck>
+            <pixm:takeoffRequestId>e9e2e3b2-6e7a-4e7c-8b2a-2e7c9b2e3e7a</pixm:takeoffRequestId>
+            <pixm:userId>ad1ce2f3-4567-89ab-cdef-1234567890ab</pixm:userId>
+            <pixm:flightPathConfiguration gml:id="flight_path">
+                <pixm:timeSlice>
+                    <pixm:FlightPathConfigurationSettingsTimeSlice gml:id="flight_path_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="flight_path_tp1">
+                                <gml:beginPosition>2025-06-11T04:40:00Z</gml:beginPosition>
+                                <gml:endPosition>2025-06-11T05:10:00Z</gml:endPosition>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:flightPathChoice>SECSEG_ONLY</pixm:flightPathChoice>
+                        <pixm:levelOffHeightChoice>MAX_AND_MIN</pixm:levelOffHeightChoice>
+                        <pixm:lowestLevelOffHeightValue uom="FT">1000</pixm:lowestLevelOffHeightValue>
+                        <pixm:screenHeight uom="FT">35</pixm:screenHeight>
+                        <pixm:secSegGradientChoice>NORMAL</pixm:secSegGradientChoice>
+                    </pixm:FlightPathConfigurationSettingsTimeSlice>
+                </pixm:timeSlice>
+            </pixm:flightPathConfiguration>
+            <pixm:aircraftConfiguration gml:id="aircraft_config">
+                <pixm:timeSlice>
+                    <pixm:TakeoffAircraftConfigurationSettingsTimeSlice gml:id="aircraft_config_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="aircraft_config_tp1">
+                                <gml:beginPosition>2025-06-11T04:40:00Z</gml:beginPosition>
+                                <gml:endPosition>2025-06-11T05:10:00Z</gml:endPosition>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:airConditioningECSBleed>OFF</pixm:airConditioningECSBleed>
+                        <pixm:antiIceDeIce>OFF</pixm:antiIceDeIce>
+                        <pixm:antiSkid>ON</pixm:antiSkid>
+                        <pixm:apu>OFF</pixm:apu>
+                        <pixm:groundSpoilers>ARMED</pixm:groundSpoilers>
+                        <pixm:mainGearPositionAfterFirstSeg>RETRACTED</pixm:mainGearPositionAfterFirstSeg>
+                        <pixm:mainNoseBrakesConfig>ALL_OPERATING</pixm:mainNoseBrakesConfig>
+                        <pixm:noseGearPositionAfterFirstSeg>RETRACTED</pixm:noseGearPositionAfterFirstSeg>
+                        <pixm:powerManagementSystem>NORMAL</pixm:powerManagementSystem>
+                        <pixm:slatFlapOptimizationChoice>OPTIMUM</pixm:slatFlapOptimizationChoice>
+                        <pixm:thrustReverseCredit>ALL_OPERATING</pixm:thrustReverseCredit>
+                        <pixm:tireSpeed uom="MPH">225</pixm:tireSpeed>
+                        <pixm:tireType>NORMAL</pixm:tireType>
+                    </pixm:TakeoffAircraftConfigurationSettingsTimeSlice>
+                </pixm:timeSlice>
+            </pixm:aircraftConfiguration>
+            <pixm:cgConfiguration gml:id="cg_config">
+                <pixm:timeSlice>
+                    <pixm:TakeoffCGConfigurationSettingsTimeSlice gml:id="cg_config_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="cg_config_tp1">
+                                <gml:beginPosition>2025-06-11T04:40:00Z</gml:beginPosition>
+                                <gml:endPosition>2025-06-11T05:10:00Z</gml:endPosition>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:forwardCGLimitPositionSetting>STANDARD</pixm:forwardCGLimitPositionSetting>
+                    </pixm:TakeoffCGConfigurationSettingsTimeSlice>
+                </pixm:timeSlice>
+            </pixm:cgConfiguration>
+            <pixm:environmentalSettings gml:id="environment">
+                <pixm:timeSlice>
+                    <pixm:TakeoffEnvironmentalSettingsTimeSlice gml:id="environment_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="environment_tp1">
+                                <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                <gml:endPosition>2025-06-11T23:00:00Z</gml:endPosition>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:airportAltitudeAsAltitude uom="FT">13</pixm:airportAltitudeAsAltitude>
+                        <pixm:crosswindComponent uom="KT">0</pixm:crosswindComponent>
+                        <pixm:inputTemperature uom="C">15</pixm:inputTemperature>
+                        <pixm:runwayWindComponent uom="KT">0</pixm:runwayWindComponent>
+                        <pixm:useISADev>NO</pixm:useISADev>
+                        <pixm:visibilitySetting>NORMAL</pixm:visibilitySetting>
+                    </pixm:TakeoffEnvironmentalSettingsTimeSlice>
+                </pixm:timeSlice>
+            </pixm:environmentalSettings>
+            <pixm:runwaySettings gml:id="runway_settings">
+                <pixm:timeSlice>
+                    <pixm:TakeoffRunwaySettingsTimeSlice gml:id="runway_settings_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="runway_settings_tp1">
+                                <gml:beginPosition>2025-01-01T00:00:00Z</gml:beginPosition>
+                                <gml:endPosition indeterminatePosition="unknown"/>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:alignDistAsda uom="FT">90</pixm:alignDistAsda>
+                        <pixm:alignDistToraToda uom="FT">90</pixm:alignDistToraToda>
+                        <pixm:performanceRunway gml:id="perf_runway">
+                            <pixm:timeSlice>
+                                <pixm:PerformanceRunwayTimeSlice gml:id="perf_runway_ts1">
+                                    <gml:validTime>
+                                        <gml:TimePeriod gml:id="perf_runway_tp1">
+                                            <gml:beginPosition>2025-01-01T00:00:00Z</gml:beginPosition>
+                                            <gml:endPosition indeterminatePosition="unknown"/>
+                                        </gml:TimePeriod>
+                                    </gml:validTime>
+                                    <pixm:interpretation>BASELINE</pixm:interpretation>
+                                    <pixm:asda uom="FT">11870</pixm:asda>
+                                    <pixm:asdaSlope>-0.23</pixm:asdaSlope>
+                                    <pixm:elevation uom="FT">13</pixm:elevation>
+                                    <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
+                                    <pixm:runwayWidth uom="FT">150</pixm:runwayWidth>
+                                    <pixm:toda uom="FT">11870</pixm:toda>
+                                    <pixm:todaSlope>-0.23</pixm:todaSlope>
+                                    <pixm:tora uom="FT">11870</pixm:tora>
+                                    <pixm:splayDefinition gml:id="splay">
+                                        <pixm:timeSlice>
+                                            <pixm:ObstacleAccountabilitySplayTimeSlice gml:id="splay_ts1">
+                                                <gml:validTime>
+                                                    <gml:TimePeriod gml:id="splay_tp1">
+                                                        <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                        <gml:endPosition indeterminatePosition="unknown"/>
+                                                    </gml:TimePeriod>
+                                                </gml:validTime>
+                                                <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                <pixm:expandedSplayForTurns>NO</pixm:expandedSplayForTurns>
+                                                <pixm:initialHalfWidth uom="FT">300</pixm:initialHalfWidth>
+                                                <pixm:maxTypicalHalfWidth uom="FT">2000</pixm:maxTypicalHalfWidth>
+                                                <pixm:oeiSplaySelection>FAA_AC120_91</pixm:oeiSplaySelection>
+                                                <pixm:oeiSplayStart>END_TODA</pixm:oeiSplayStart>
+                                                <pixm:splayTypicalGrowthRate>6.125</pixm:splayTypicalGrowthRate>
+                                                <pixm:surfaceExtent_2D gml:id="splay_surface" srsName="urn:ogc:def:crs:ESRI::103893">
+                                                    <gml:patches>
+                                                        <gml:PolygonPatch>
+                                                            <gml:exterior>
+                                                                <gml:LinearRing>
+                                                                    <gml:posList>6013250.57789282 2056684.66022232 6009050.46373301 2059008.22405504 5991427.07282764 2066814.92691277 5924925.24513215 2103604.65114635 5926861.54640761 2107104.74734085 5993363.37410309 2070315.02310727 6009340.90921219 2059533.23832516 6013541.02337192 2057209.67449229 6013250.57789282 2056684.66022232</gml:posList>
+                                                                </gml:LinearRing>
+                                                            </gml:exterior>
+                                                        </gml:PolygonPatch>
+                                                    </gml:patches>
+                                                </pixm:surfaceExtent_2D>
+                                            </pixm:ObstacleAccountabilitySplayTimeSlice>
+                                        </pixm:timeSlice>
+                                    </pixm:splayDefinition>
+                                    <pixm:obstacleSet gml:id="obstacle_set">
+                                        <pixm:timeSlice>
+                                            <pixm:PerformanceObstacleSetTimeSlice gml:id="obstacle_set_ts1">
+                                                <gml:validTime>
+                                                    <gml:TimePeriod gml:id="obstacle_set_tp1">
+                                                        <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                        <gml:endPosition indeterminatePosition="unknown"/>
+                                                    </gml:TimePeriod>
+                                                </gml:validTime>
+                                                <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                <pixm:numObs>17</pixm:numObs>
+                                                <pixm:referencePointName>DER</pixm:referencePointName>
+                                                <pixm:obstacleDefinition gml:id="obs_entry">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">7</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">627</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_034143">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-034143</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_034143_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_034143_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">13</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Localizer</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_034143_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.62953886 -122.3953111</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_2">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_2_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_2_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">35</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">1166</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_034259">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-034259</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_034259_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_034259_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">41</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Building</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_034259_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.63091108 -122.3965833</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_3">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_3_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_3_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">41</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">2034</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_034951">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-034951</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_034951_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_034951_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">47</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Pole</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_034951_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.63091108 -122.3965833</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_4">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_4_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_4_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">48</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">2400</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_034963">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-034963</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_034963_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_034963_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">54</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Pole</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_034963_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.63206940 -122.40063050</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_5">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_5_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_5_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">54</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">2441</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_034965">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-034965</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_034965_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_034965_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">60</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Pole</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_034965_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.63191110 -122.40089720</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_6">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_6_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_6_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">66</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">2719</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_035347">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-035347</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_035347_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_035347_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">72</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Pole</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_035347_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.63160280 -122.40218610</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_7">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_7_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_7_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">76</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">3479</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_156120">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-156120</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_156120_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_156120_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">82</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Pole</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_156120_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.631350 -122.406000</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_8">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_8_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_8_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">95</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">3661</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_041715">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-041715</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_041715_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_041715_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">101</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Transmission Tower</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_041715_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.631000 -122.407800</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_9">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_9_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_9_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">100</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">6390</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_038789">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-038789</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_038789_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_038789_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">106</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Pole</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_038789_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.630000 -122.410500</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_10">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_10_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_10_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">132</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">7408</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_314990">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-314990</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_314990_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_314990_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">138</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Building</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_314990_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.6287 -122.4132</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_11">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_11_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_11_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">133</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">12218</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_021690">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-021690</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_021690_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_021690_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">139</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Tower</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_021690_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.6271 -122.4158</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_12">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_12_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_12_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">162</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">15997</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_308280">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-308280</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_308280_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_308280_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">168</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Pole</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_308280_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.6243 -122.4199</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_13">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_13_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_13_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">273</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">17455</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_104565">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-104565</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_104565_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_104565_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">279</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Tree</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_104565_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.6226 -122.4233</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_14">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_14_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_14_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">355</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">18855</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_020717">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-020717</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_020717_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_020717_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">361</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Building</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_020717_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.6217 -122.4262</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_15">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_15_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_15_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">448</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">19100</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_xmsn_01">
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_xmsn_01_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_xmsn_01_tp1">
+                                                                                <gml:beginPosition>2016-04-25</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>PGE 115 kV Powerlines</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">454</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Transmission Line</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:linearExtent>
+                                                                            <gml:LineString gml:id="obs_xmsn_01_line" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                <gml:posList>37.6509676761707 -122.454075251876 37.6509564706144 -122.453679282583 37.6524891602195 -122.453279566418 37.6544051409627 -122.452271304529 37.6558037816553 -122.450752368368 37.6573755926155 -122.44902963052 37.6587540720545 -122.447517674269 37.6602865772434 -122.445836178076 37.6618973131982 -122.444059566464 37.6624094867437 -122.442755810949 37.6632826605902 -122.442132714315 37.6636716600369 -122.441668373348 37.6642729726184 -122.440964676274 37.664825817096 -122.440226429994 37.6655736379775 -122.439345201564 37.6666285758592 -122.438095811193 37.6677103156237 -122.436812353112 37.6691585320501 -122.435112196215 37.6708653655957 -122.433084881875 37.6749018650152 -122.432325531474 37.6779958006398 -122.430994504904 37.6793788504412 -122.430406465923 37.6809730939119 -122.429606657197 37.6828512785755 -122.42867053901 37.6846374069299 -122.427803161704 37.6862024281529 -122.42704399905 37.6896678355187 -122.425312385848</gml:posList>
+                                                                            </gml:LineString>
+                                                                        </pixm:linearExtent>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_16">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_16_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_16_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">592</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">23791</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_021527">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-021527</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_021527_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_021527_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">598</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Pole</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_021527_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.6185 -122.4324</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_17">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_17_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_17_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">684</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">27190</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
+                                                            <pixm:sourceObstacle gml:id="obs_06_148024">
+                                                                <gml:identifier codeSpace="urn:x-example:obstacle">06-148024</gml:identifier>
+                                                                <pixm:timeSlice>
+                                                                    <pixm:ObstacleTimeSlice gml:id="obs_06_148024_ts1">
+                                                                        <gml:validTime>
+                                                                            <gml:TimePeriod gml:id="obs_06_148024_tp1">
+                                                                                <gml:beginPosition>2025-06-11</gml:beginPosition>
+                                                                                <gml:endPosition indeterminatePosition="unknown"/>
+                                                                            </gml:TimePeriod>
+                                                                        </gml:validTime>
+                                                                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                                        <pixm:sequenceNumber>1</pixm:sequenceNumber>
+                                                                        <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+                                                                        <pixm:amslHeight uom="FT">690</pixm:amslHeight>
+                                                                        <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                                                                        <pixm:type>Tower</pixm:type>
+                                                                        <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+                                                                        <pixm:location>
+                                                                            <pixm:point>
+                                                                                <gml:Point gml:id="obs_06_148024_point" srsName="urn:ogc:def:crs:EPSG::4326">
+                                                                                    <gml:pos>37.6150 -122.4376</gml:pos>
+                                                                                </gml:Point>
+                                                                            </pixm:point>
+                                                                        </pixm:location>
+                                                                    </pixm:ObstacleTimeSlice>
+                                                                </pixm:timeSlice>
+                                                            </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                            </pixm:PerformanceObstacleSetTimeSlice>
+                                        </pixm:timeSlice>
+                                    </pixm:obstacleSet>
+                                </pixm:PerformanceRunwayTimeSlice>
+                            </pixm:timeSlice>
+                        </pixm:performanceRunway>
+                    </pixm:TakeoffRunwaySettingsTimeSlice>
+                </pixm:timeSlice>
+            </pixm:runwaySettings>
+            <pixm:speedConfiguration gml:id="speed_config">
+                <pixm:timeSlice>
+                    <pixm:TakeoffSpeedConfigurationSettingsTimeSlice gml:id="speed_config_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="speed_config_tp1">
+                                <gml:beginPosition>2025-06-11T04:40:00Z</gml:beginPosition>
+                                <gml:endPosition>2025-06-11T05:10:00Z</gml:endPosition>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:V1VRChoice>BALANCED_PLUS</pixm:V1VRChoice>
+                        <pixm:V2VSChoice>OPTIMUM</pixm:V2VSChoice>
+                    </pixm:TakeoffSpeedConfigurationSettingsTimeSlice>
+                </pixm:timeSlice>
+            </pixm:speedConfiguration>
+            <pixm:thrustSettings gml:id="thrust">
+                <pixm:timeSlice>
+                    <pixm:TakeoffThrustConfigurationSettingsTimeSlice gml:id="thrust_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="thrust_tp1">
+                                <gml:beginPosition>2025-06-11T04:40:00Z</gml:beginPosition>
+                                <gml:endPosition>2025-06-11T05:10:00Z</gml:endPosition>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:thrustTimeLimit uom="MIN">10</pixm:thrustTimeLimit>
+                    </pixm:TakeoffThrustConfigurationSettingsTimeSlice>
+                </pixm:timeSlice>
+            </pixm:thrustSettings>
+        </pixm:TakeoffRequestTimeSlice>
+    </pixm:timeSlice>
+</pixm:TakeoffRequest>

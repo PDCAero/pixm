@@ -11,10 +11,11 @@ PIXM does not import these AIXM types; it adapts them (DEC-0001, DEC-0004, DEC-0
 | `pixm:…/aerodromeDesignator` | `aixm:AirportHeliportTimeSlice/aixm:designator` | equivalent | Carried as a designator, not a reference to the AIXM feature. | DEC-0004 |
 | `pixm:…/runwayDirectionDesignator` | `aixm:RunwayDirectionTimeSlice/aixm:designator` | equivalent | `pixm:TextDesignatorType` has the same facets as `aixm:TextDesignatorType`. | DEC-0004 |
 
-## Obstacle location (DEC-0008, DEC-0009)
+## Obstacle location (DEC-0008, DEC-0009, DEC-0010)
 | PIXM element | Source element path | Relationship | Notes | Decision |
 |---|---|---|---|---|
 | `pixm:ObstacleTimeSlice/surfaceExtent` | `aixm:VerticalStructurePart/aixm:horizontalProjection_surfaceExtent` | partial | GML surface, not an AIXM `ElevatedSurface`; heights in `aglHeight` / `amslHeight`. | DEC-0009 |
+| `pixm:ObstacleTimeSlice/linearExtent` | `aixm:VerticalStructurePart/aixm:horizontalProjection_linearExtent` | partial | GML curve (2D), not an AIXM `ElevatedCurve`; heights in `aglHeight` / `amslHeight`. | DEC-0010 |
 | `pixm:ObstacleTimeSlice/location` | `aixm:VerticalStructurePart/aixm:horizontalProjection_location` | partial | PIXM obstacles have no parts; location is on the time slice. PIXM `location/elevation` is the ground at the base (top is `amslHeight`); AIXM meaning TODO(VERIFY). | DEC-0008 |
 
 ## Runway reference points (DEC-0005)

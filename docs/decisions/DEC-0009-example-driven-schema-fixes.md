@@ -48,6 +48,6 @@ The splay surfaces (`surfaceExtent_3D` / `surfaceExtent_2D`) were first reported
 as both required; the schema requires one of the two, so no change was made there.
 
 ## Still open
-- Line obstacles (legacy 28R examples use `MultiCurve`): not yet modeled.
+- Line obstacles (legacy 28R examples use `MultiCurve`): decided in DEC-0010.
 - A PIXM collection for sending several features in one message: the examples use
   the deprecated `gml:FeatureCollection` where needed (TODO(CCB)).
