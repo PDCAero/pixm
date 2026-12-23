@@ -4,6 +4,17 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-23 — Example 2 replaced; runway outline, END_TODA datum (DEC-0007, DEC-0011)
+- ADD     PIXM_Features: `PerformanceRunwayTimeSliceType/surfaceExtent` (`gml:SurfacePropertyType`, 0..1): horizontal outline of the runway. Compat: none. Ref: DEC-0011.
+- ADD     PIXM_Codelists: `CodeObstacleDatum` literal `END_TODA` (end of the takeoff distance available). Compat: none. Ref: DEC-0011.
+- CHANGE  PIXM_Features: `ObstacleAccountabilitySplayTimeSliceType/maxTypicalHalfWidth` and `splayTypicalGrowthRate` mandatory → optional (0..1) (DEC-0009 rule); both documented. Compat: none. Ref: DEC-0011.
+- DOC     PIXM_Features: `PerformanceRunwayType`, `PerformanceRunwayTimeSliceType` and its 18 existing properties: definitions and explicit `maxOccurs` (fix on touch); TODO(CCB) notes on slope sign, runway `elevation` reference point, `fixedCBRValue` (`xs:positiveInteger`) and `aixmRunway` (imported AIXM type). Compat: none.
+- DOC     PIXM_Codelists, PIXM_DataTypes: `CodeObstacleDatumBaseType`, its literals and `CodeObstacleDatumType`: definitions (fix on touch). 43 lint baseline entries removed in this step. Compat: none.
+- CHANGE  examples: `Example 2 - Phased Construction/zrh_phased_obstacles.xml` rewritten against 0.5 (same content, same name): six `PerformanceRunway` features (one per phase) with time slices, embedded obstacle sets, obstacles and splays, in a `gml:FeatureCollection`. Validates. `existing_icao_splay.geojson` unchanged. Compat: none. Ref: DEC-0007, DEC-0011.
+- FIX     examples (Example 2): runway `position` → `surfaceExtent`; obstacle and splay polygons without srsName → OGC CRS84 (longitude first); obstacle `position` → `surfaceExtent`; `ObstacleSet` → `PerformanceObstacleSet`, `SplayDefinition` → `ObstacleAccountabilitySplay` (moved from the obstacle set to the runway); `ICAO_ANNEX6` → `ICAO_ANNEX_6`; DER → `END_TODA`; the phase 2 entry at -27 m from DER → 2,533 m from `BEGIN_TORA`; splay half-widths given `uom="M"`; `amslHeight` rounded to 4 decimal places; `studyNumber` `N/A` omitted; runways valid from 2026-01-01, end unknown (the period of their obstacle sets). Compat: none. Ref: DEC-0011.
+- REMOVE  examples (Example 2): `runwayIdent` / `runwayName`, obstacle `contextUsage` / `lifecycleStageStatus`, empty `nilReason` accuracies. Listed in the file header. Compat: none.
+- DOC     decisions: DEC-0011 added. Mapping `aixm-5.1.1.md`: runway `surfaceExtent` row. Known defects E1 removed (fixed); E4, E7, E8, E9 narrowed to `takeoffRequest-28R_PNV.xml`; S14 count note. Compat: none.
+
 ### 2026-12-18 — Example 1 runway 28R replaced; line obstacles, turn heading change (DEC-0007, DEC-0010)
 - ADD     PIXM_Features: `ObstacleTimeSliceType/linearExtent` (`gml:CurvePropertyType`, 0..1): horizontal extent of an obstacle that runs along a line; heights stay in `aglHeight` / `amslHeight`. Compat: none. Ref: DEC-0010.
 - ADD     PIXM_Features: `FlightPathTurnDefinitionTimeSliceType/turnEndHeadingChange` (`pixm:ValAngleType`, 0..1): heading change flown in the turn, absolute value; turn direction TODO(CCB). Compat: none. Ref: DEC-0010.

@@ -18,6 +18,11 @@ PIXM does not import these AIXM types; it adapts them (DEC-0001, DEC-0004, DEC-0
 | `pixm:ObstacleTimeSlice/linearExtent` | `aixm:VerticalStructurePart/aixm:horizontalProjection_linearExtent` | partial | GML curve (2D), not an AIXM `ElevatedCurve`; heights in `aglHeight` / `amslHeight`. | DEC-0010 |
 | `pixm:ObstacleTimeSlice/location` | `aixm:VerticalStructurePart/aixm:horizontalProjection_location` | partial | PIXM obstacles have no parts; location is on the time slice. PIXM `location/elevation` is the ground at the base (top is `amslHeight`); AIXM meaning TODO(VERIFY). | DEC-0008 |
 
+## Performance runway outline (DEC-0011)
+| PIXM element | Source element path | Relationship | Notes | Decision |
+|---|---|---|---|---|
+| `pixm:PerformanceRunwayTimeSlice/surfaceExtent` | `aixm:RunwayElement/aixm:extent` | partial | GML surface, not an AIXM `ElevatedSurface`; one outline for the runway direction, not per runway element. | DEC-0011 |
+
 ## Runway reference points (DEC-0005)
 | PIXM element | Source element path | Relationship | Notes | Decision |
 |---|---|---|---|---|

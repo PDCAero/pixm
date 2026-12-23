@@ -293,7 +293,12 @@
 							<xs:documentation>The largest half-width, measured laterally from the intended track, of the obstacle accountability area after a turn. [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="maxTypicalHalfWidth" type="pixm:ValDistanceType"/>
+					<!-- DEC-0011: optional (was mandatory; DEC-0009 rule). -->
+					<xs:element name="maxTypicalHalfWidth" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The largest half-width of the splay for a departure without turns, measured horizontally at right angles from the intended flight path. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="oeiSplaySelection" type="pixm:CodeOeiSplaySelectionType"/>
 					<xs:element name="oeiSplayStart" type="pixm:CodeOeiSplayStartType"/>
 					<!-- DEC-0009: optional (was mandatory). -->
@@ -302,7 +307,12 @@
 							<xs:documentation>The rate at which the half-width of the obstacle accountability area grows during a turn, as a percentage of the distance flown along the track. [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="splayTypicalGrowthRate" type="pixm:ValPercentType"/>
+					<!-- DEC-0011: optional (was mandatory; DEC-0009 rule). -->
+					<xs:element name="splayTypicalGrowthRate" type="pixm:ValPercentType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The rate at which the splay half-width grows with distance along the intended flight path for a departure without turns, as a percentage of that distance; dimensionless. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:choice>
 						<xs:element name="surfaceExtent_3D" type="gml:SurfaceType"/>
 						<xs:element name="surfaceExtent_2D" type="gml:SurfaceType"/>
@@ -339,27 +349,114 @@
 	
 	<xs:element name="PerformanceRunwayTimeSlice" type="pixm:PerformanceRunwayTimeSliceType" substitutionGroup="pixm:AbstractPIXMTimeSlice"/>
 	<xs:complexType name="PerformanceRunwayTimeSliceType">
+		<xs:annotation>
+			<xs:documentation>A time slice of a performance runway: its declared distances, slopes, surface and outline, and the contamination, splays and obstacles used in performance calculations, during one period of validity. [PIXM]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<xs:element name="asda" type="pixm:ValDistanceType" minOccurs="0"/>
-					<xs:element name="asdaSlope" type="pixm:ValSlopeType" minOccurs="0"/>
-					<xs:element name="clearwayDistance" type="pixm:ValDistanceType" minOccurs="0"/>
-					<xs:element name="elevation" type="pixm:ValDistanceVerticalType" minOccurs="0"/>
-					<xs:element name="fixedCBRValue" type="xs:positiveInteger" minOccurs="0"/>
-					<xs:element name="lda" type="pixm:ValDistanceType" minOccurs="0"/>
-					<xs:element name="ldaSlope" type="pixm:ValSlopeType" minOccurs="0"/>
-					<xs:element name="perfRunwaySurface" type="pixm:CodePerfRunwaySurfaceType" minOccurs="0"/>
-					<xs:element name="perfStopwaySurface" type="pixm:CodePerfRunwaySurfaceType" minOccurs="0"/>
-					<xs:element name="runwayWidth" type="pixm:ValDistanceType" minOccurs="0"/>
-					<xs:element name="stopwayDistance" type="pixm:ValDistanceType" minOccurs="0"/>
-					<xs:element name="toda" type="pixm:ValDistanceType" minOccurs="0"/>
-					<xs:element name="todaSlope" type="pixm:ValSlopeType" minOccurs="0"/>
-					<xs:element name="tora" type="pixm:ValDistanceType" minOccurs="0"/>
-					<xs:element name="contamDefinition" type="pixm:ContaminationDefinitionType" minOccurs="0" maxOccurs="unbounded"/>
-					<xs:element name="splayDefinition" type="pixm:ObstacleAccountabilitySplayType" minOccurs="0" maxOccurs="unbounded"/>
-					<xs:element name="obstacleSet" type="pixm:PerformanceObstacleSetType" minOccurs="0" maxOccurs="unbounded"/>
-					<xs:element name="aixmRunway" type="aixm:RunwayDirectionPropertyType" minOccurs="0"/>
+					<xs:element name="asda" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The accelerate-stop distance available: the length of the takeoff run available plus the length of the stopway, if provided. [ICAO Annex 14]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): sign convention of runway slopes (uphill positive in the takeoff direction?). -->
+					<xs:element name="asdaSlope" type="pixm:ValSlopeType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Dimensionless: the average slope in percent of the runway over the accelerate-stop distance available. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="clearwayDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The length of the clearway beyond the end of the takeoff run available. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): the point of the runway the elevation refers to (threshold, start of takeoff run, highest point). -->
+					<xs:element name="elevation" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The elevation of the runway above mean sea level. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): xs:positiveInteger used directly (known defect S10). -->
+					<xs:element name="fixedCBRValue" type="xs:positiveInteger" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>A fixed California Bearing Ratio of the runway pavement subgrade, for performance on soft or unpaved surfaces. Dimensionless: a whole number, 1 or more. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="lda" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The landing distance available: the length of runway declared available and suitable for the ground run of an aeroplane landing. [ICAO Annex 14]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): sign convention of runway slopes (uphill positive in the takeoff direction?). -->
+					<xs:element name="ldaSlope" type="pixm:ValSlopeType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Dimensionless: the average slope in percent of the runway over the landing distance available. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="perfRunwaySurface" type="pixm:CodePerfRunwaySurfaceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The kind of runway surface, as performance calculations distinguish it (e.g. grooved or porous friction course). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="perfStopwaySurface" type="pixm:CodePerfRunwaySurfaceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The kind of stopway surface, as performance calculations distinguish it. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="runwayWidth" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The width of the runway. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="stopwayDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The length of the stopway beyond the end of the takeoff run available. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="toda" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The takeoff distance available: the length of the takeoff run available plus the length of the clearway, if provided. [ICAO Annex 14]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): sign convention of runway slopes (uphill positive in the takeoff direction?). -->
+					<xs:element name="todaSlope" type="pixm:ValSlopeType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Dimensionless: the average slope in percent of the runway over the takeoff distance available. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="tora" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The takeoff run available: the length of runway declared available and suitable for the ground run of an aeroplane taking off. [ICAO Annex 14]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- DEC-0011: runway outline. -->
+					<xs:element name="surfaceExtent" type="gml:SurfacePropertyType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The horizontal outline of the runway, as a GML surface whose coordinate reference system is given by srsName. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="contamDefinition" type="pixm:ContaminationDefinitionType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>A description of contamination on the runway, used in performance calculations. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="splayDefinition" type="pixm:ObstacleAccountabilitySplayType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>An obstacle accountability area (splay) for departures from the runway: obstacles inside it are accounted for. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="obstacleSet" type="pixm:PerformanceObstacleSetType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>A set of obstacles, each placed relative to the runway, to be accounted for in takeoff calculations. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): imported AIXM type, to be replaced by a PIXM reference type (known defect). -->
+					<xs:element name="aixmRunway" type="aixm:RunwayDirectionPropertyType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The AIXM runway direction that this performance runway describes. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -367,6 +464,9 @@
 	
 	<xs:element name="PerformanceRunway" type="pixm:PerformanceRunwayType" substitutionGroup="pixm:AbstractPIXMFeature"/> 	
 	<xs:complexType name="PerformanceRunwayType">
+		<xs:annotation>
+			<xs:documentation>A runway direction described for aircraft performance calculations. [PIXM]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMFeatureType">
 				<xs:sequence>
