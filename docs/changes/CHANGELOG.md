@@ -4,6 +4,19 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-29 — 0.9 migration step 1: known defects S4, S6, S7, S8, S11 (DEC-0014)
+- FIX     PIXM_Features: `PerformanceProfile` element given `substitutionGroup="pixm:AbstractPIXMFeature"` (was missing; known defect S4). Compat: none. Ref: DEC-0014.
+- CHANGE  PIXM_Measures: `uom` optional → required on the 14 measure types that had one (`ValAngleType`, `ValBearingType`, `ValBrakeEnergyType`, `ValDepthType`, `ValDistanceType`, `ValDistanceSignedType`, `ValDistanceVerticalType`, `ValDurationType`, `ValFLType`, `ValPressureType`, `ValSpeedType`, `ValTemperatureType`, `ValThrustSettingType`, `ValWeightType`) (known defect S6). Compat: breaking (a value without `uom` is now invalid). Ref: DEC-0001, DEC-0014.
+- ADD     PIXM_UoM: `UomSlopeType`, closed unit list with one literal, `PERCENT` (known defect S7). Compat: none. Ref: DEC-0014.
+- CHANGE  PIXM_Measures: `ValSlopeType` gets a required `uom` (`pixm:UomSlopeType`) and `ValRunwayEntryAngleType` a required `uom` (`pixm:UomAngleType`); neither had one (known defect S7). Compat: breaking. Ref: DEC-0014.
+- REMOVE  PIXM_Measures: `ValMagneticVariationBaseType`, `ValMagneticVariationType`, `ValMagneticVariationChangeBaseType`, `ValMagneticVariationChangeType` (unused; known defect S7). Compat: breaking (for any user of the types; no PIXM property used them). Ref: DEC-0014.
+- DOC     PIXM_Measures: every base and measure type defined; `ValFrictionType`, `ValMuType`, `ValPCNType`, `ValPercentType` say "dimensionless" and state their range (known defect S8). TODO(CCB) on the degree ranges of the angle types with `uom` RAD; TODO(VERIFY) on `FLOOR` / `CEILING`, the FL and SM scales, and the runway entry angle reference. Compat: none. Ref: DEC-0014.
+- DOC     PIXM_Features: `fixedGradientLossValue` scale is percent (`uom` PERCENT); TODO(CCB) closed and DEC-0010 open item closed. Compat: none. Ref: DEC-0014.
+- CHANGE  examples: `uom="PERCENT"` added to the 65 slope and gradient values (`asdaSlope`, `todaSlope`, `ldaSlope`, climb gradients, `fixedGradientLossValue` 0.4 and others) in the 16 Example 1 requests and responses and `zrh_phased_obstacles.xml`. All validate. Compat: none. Ref: DEC-0014.
+- FIX     PIXM_AbstractGML_ObjectTypes, PIXM_DataTypes, PIXM_Features: `minOccurs` / `maxOccurs` made explicit on the 47 element declarations that relied on the defaults (known defect S11); multiplicities unchanged. Compat: none.
+- DOC     PIXM_AbstractGML_ObjectTypes, PIXM_Features: definitions added to `featureMetadata`, `timeSliceMetadata`, `messageMetadata` and the properties of `ContaminationTimeSliceType` (6), `LandingWeightLimitResultTimeSliceType` (12), `ObstacleAccountabilitySplayTimeSliceType` (4 + the 2 surface extents) and `PerformanceObstacleSetTimeSliceType` (3); source tags added to `AirspeedType` (fix on touch). TODO(CCB) notes on unclear meanings, abbreviated names and directly used XSD or GML types (S10). Compat: none.
+- DOC     tools/lint-baseline.json: 144 entries removed (fixed). decisions: DEC-0014 added. Known defects S4, S6, S7, S8, S11 removed (fixed). Compat: none.
+
 ### 2026-12-29 — Repair of the update-examples-to-v09 merge; temporary obstructions renumbered DEC-0013
 - FIX     PIXM_Features: duplicate declarations of `VerticalStructureType` and `VerticalStructureTimeSlicePropertyType` removed. Merge d8c7137 kept the old, undocumented pair beside the documented pair from the temporary-obstruction change, and the schema did not compile. The documented pair is kept. Compat: none.
 - DOC     decisions: `DEC-0006-temporary-obstructions.md` → `DEC-0013-temporary-obstructions.md` (DEC-0006 was also the GRF decision, which keeps it). References updated in PIXM_Features, PIXM_Codelists, PIXM_Messages, `accepted-terms.md` and the restored entries below. Compat: none.

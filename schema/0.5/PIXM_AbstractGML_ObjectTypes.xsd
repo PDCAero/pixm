@@ -20,13 +20,13 @@
 				<sequence>
 					<sequence>
 						<sequence>
-							<element ref="gml:description" minOccurs="0"/>
-							<element ref="gml:identifier" minOccurs="0"/>
+							<element ref="gml:description" minOccurs="0" maxOccurs="1"/>
+							<element ref="gml:identifier" minOccurs="0" maxOccurs="1"/>
 							<element ref="gml:name" minOccurs="0" maxOccurs="unbounded"/>
 						</sequence>
 					</sequence>
 					<sequence>
-						<element ref="gml:boundedBy" minOccurs="0"/>
+						<element ref="gml:boundedBy" minOccurs="0" maxOccurs="1"/>
 					</sequence>
 				</sequence>
 				<attribute ref="gml:id" use="required"/>
@@ -40,7 +40,11 @@
 		<complexContent>
 			<extension base="pixm:AbstractPIXMFeatureBaseType">
 				<sequence>
-					<element name="featureMetadata" type="pixm:FeatureMetadataPropertyType" minOccurs="0"/>
+					<element name="featureMetadata" type="pixm:FeatureMetadataPropertyType" minOccurs="0" maxOccurs="1">
+						<annotation>
+							<documentation>Metadata about the feature as a whole (ISO 19115), applying to all its time slices. [PIXM]</documentation>
+						</annotation>
+					</element>
 				</sequence>
 			</extension>
 		</complexContent>
@@ -90,7 +94,7 @@
 						<annotation>
 							<documentation>The effectivity of the TimeSlice.</documentation>
 						</annotation>
-						<element ref="gml:validTime"/>
+						<element ref="gml:validTime" minOccurs="1" maxOccurs="1"/>
 					</sequence>
 				</sequence>
 				<attribute ref="gml:id" use="required"/>
@@ -105,13 +109,17 @@
 		<complexContent>
 			<extension base="pixm:AbstractPIXMTimeSliceBaseType">
 				<sequence>
-					<element ref="pixm:interpretation"/>
-					<element ref="pixm:sequenceNumber" minOccurs="0"/>
-					<element ref="pixm:correctionNumber" minOccurs="0"/>
-					<element name="timeSliceMetadata" type="pixm:FeatureTimeSliceMetadataPropertyType" minOccurs="0"/>
-					<element ref="pixm:featureLifetime" minOccurs="0"/>
-					<element ref="pixm:source" minOccurs="0"/>
-					<element ref="pixm:lastRevision" minOccurs="0"/>
+					<element ref="pixm:interpretation" minOccurs="1" maxOccurs="1"/>
+					<element ref="pixm:sequenceNumber" minOccurs="0" maxOccurs="1"/>
+					<element ref="pixm:correctionNumber" minOccurs="0" maxOccurs="1"/>
+					<element name="timeSliceMetadata" type="pixm:FeatureTimeSliceMetadataPropertyType" minOccurs="0" maxOccurs="1">
+						<annotation>
+							<documentation>Metadata about this time slice (ISO 19115), such as its data quality and lineage. [PIXM]</documentation>
+						</annotation>
+					</element>
+					<element ref="pixm:featureLifetime" minOccurs="0" maxOccurs="1"/>
+					<element ref="pixm:source" minOccurs="0" maxOccurs="1"/>
+					<element ref="pixm:lastRevision" minOccurs="0" maxOccurs="1"/>
 				</sequence>
 			</extension>
 		</complexContent>
@@ -129,8 +137,12 @@
 		<complexContent>
 			<extension base="pixm:AbstractPIXMFeatureBaseType">
 				<sequence>
-					<element ref="pixm:sequenceNumber" minOccurs="0"/>
-					<element name="messageMetadata" type="pixm:MessageMetadataPropertyType" minOccurs="0"/>
+					<element ref="pixm:sequenceNumber" minOccurs="0" maxOccurs="1"/>
+					<element name="messageMetadata" type="pixm:MessageMetadataPropertyType" minOccurs="0" maxOccurs="1">
+						<annotation>
+							<documentation>Metadata about the message as a whole (ISO 19115), such as its originator and data quality. [PIXM]</documentation>
+						</annotation>
+					</element>
 				</sequence>
 			</extension>
 		</complexContent>
@@ -205,7 +217,7 @@
 		<complexContent>
 			<extension base="gml:AbstractMetadataPropertyType">
 				<sequence minOccurs="0">
-					<element ref="gmd:MD_Metadata"/>
+					<element ref="gmd:MD_Metadata" minOccurs="1" maxOccurs="1"/>
 				</sequence>
 			</extension>
 		</complexContent>
@@ -214,7 +226,7 @@
 		<complexContent>
 			<extension base="gml:AbstractMetadataPropertyType">
 				<sequence minOccurs="0">
-					<element ref="gmd:MD_Metadata"/>
+					<element ref="gmd:MD_Metadata" minOccurs="1" maxOccurs="1"/>
 				</sequence>
 			</extension>
 		</complexContent>
@@ -223,7 +235,7 @@
 		<complexContent>
 			<extension base="gml:AbstractMetadataPropertyType">
 				<sequence minOccurs="0">
-					<element ref="gmd:MD_Metadata"/>
+					<element ref="gmd:MD_Metadata" minOccurs="1" maxOccurs="1"/>
 				</sequence>
 			</extension>
 		</complexContent>

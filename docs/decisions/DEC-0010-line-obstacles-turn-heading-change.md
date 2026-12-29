@@ -55,7 +55,8 @@ Rewriting the Example 1 runway 28R examples (DEC-0007) showed:
 
 ## Still open
 - Turn direction (left / right) for `FlightPathTurnDefinitionTimeSlice` (TODO(CCB)).
-- Scale of `fixedGradientLossValue` (percent or ratio), the reference point of flight path
+- Scale of `fixedGradientLossValue`: decided percent (DEC-0014, 2026-12-29).
+- The reference point of flight path
   distances, and the height reference of `turnStartGrossHeight` / `turnStartNetHeight`
   (TODO(CCB) notes in the schema).
 - Obstacle-set entries for terrain ("Terrain+Trees"), which have no source obstacle and

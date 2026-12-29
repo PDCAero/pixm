@@ -54,12 +54,12 @@
                     </gml:validTime>
                     <pixm:interpretation>BASELINE</pixm:interpretation>
                     <pixm:asda uom="M">2500</pixm:asda>
-                    <pixm:asdaSlope>-0.32</pixm:asdaSlope>
+                    <pixm:asdaSlope uom="PERCENT">-0.32</pixm:asdaSlope>
                     <pixm:elevation uom="FT">1416</pixm:elevation>
                     <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                     <pixm:runwayWidth uom="M">60</pixm:runwayWidth>
                     <pixm:toda uom="M">2560</pixm:toda>
-                    <pixm:todaSlope>-0.32</pixm:todaSlope>
+                    <pixm:todaSlope uom="PERCENT">-0.32</pixm:todaSlope>
                     <pixm:tora uom="M">2500</pixm:tora>
                     <pixm:surfaceExtent>
                         <gml:Polygon gml:id="rwy28_phase1_area" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -227,12 +227,12 @@
                     </gml:validTime>
                     <pixm:interpretation>BASELINE</pixm:interpretation>
                     <pixm:asda uom="M">2500</pixm:asda>
-                    <pixm:asdaSlope>-0.32</pixm:asdaSlope>
+                    <pixm:asdaSlope uom="PERCENT">-0.32</pixm:asdaSlope>
                     <pixm:elevation uom="FT">1416</pixm:elevation>
                     <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                     <pixm:runwayWidth uom="M">60</pixm:runwayWidth>
                     <pixm:toda uom="M">2560</pixm:toda>
-                    <pixm:todaSlope>-0.32</pixm:todaSlope>
+                    <pixm:todaSlope uom="PERCENT">-0.32</pixm:todaSlope>
                     <pixm:tora uom="M">2500</pixm:tora>
                     <pixm:surfaceExtent>
                         <gml:Polygon gml:id="rwy28_phase2_area" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -592,12 +592,12 @@
                     </gml:validTime>
                     <pixm:interpretation>BASELINE</pixm:interpretation>
                     <pixm:asda uom="M">2500</pixm:asda>
-                    <pixm:asdaSlope>-0.32</pixm:asdaSlope>
+                    <pixm:asdaSlope uom="PERCENT">-0.32</pixm:asdaSlope>
                     <pixm:elevation uom="FT">1416</pixm:elevation>
                     <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                     <pixm:runwayWidth uom="M">60</pixm:runwayWidth>
                     <pixm:toda uom="M">2560</pixm:toda>
-                    <pixm:todaSlope>-0.32</pixm:todaSlope>
+                    <pixm:todaSlope uom="PERCENT">-0.32</pixm:todaSlope>
                     <pixm:tora uom="M">2500</pixm:tora>
                     <pixm:surfaceExtent>
                         <gml:Polygon gml:id="rwy28_phase3_area" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -957,12 +957,12 @@
                     </gml:validTime>
                     <pixm:interpretation>BASELINE</pixm:interpretation>
                     <pixm:asda uom="M">2500</pixm:asda>
-                    <pixm:asdaSlope>-0.32</pixm:asdaSlope>
+                    <pixm:asdaSlope uom="PERCENT">-0.32</pixm:asdaSlope>
                     <pixm:elevation uom="FT">1416</pixm:elevation>
                     <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                     <pixm:runwayWidth uom="M">60</pixm:runwayWidth>
                     <pixm:toda uom="M">2560</pixm:toda>
-                    <pixm:todaSlope>-0.32</pixm:todaSlope>
+                    <pixm:todaSlope uom="PERCENT">-0.32</pixm:todaSlope>
                     <pixm:tora uom="M">2500</pixm:tora>
                     <pixm:surfaceExtent>
                         <gml:Polygon gml:id="rwy28_phase4_area" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -1322,12 +1322,12 @@
                     </gml:validTime>
                     <pixm:interpretation>BASELINE</pixm:interpretation>
                     <pixm:asda uom="M">2500</pixm:asda>
-                    <pixm:asdaSlope>-0.32</pixm:asdaSlope>
+                    <pixm:asdaSlope uom="PERCENT">-0.32</pixm:asdaSlope>
                     <pixm:elevation uom="FT">1416</pixm:elevation>
                     <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                     <pixm:runwayWidth uom="M">60</pixm:runwayWidth>
                     <pixm:toda uom="M">2560</pixm:toda>
-                    <pixm:todaSlope>-0.32</pixm:todaSlope>
+                    <pixm:todaSlope uom="PERCENT">-0.32</pixm:todaSlope>
                     <pixm:tora uom="M">2500</pixm:tora>
                     <pixm:surfaceExtent>
                         <gml:Polygon gml:id="rwy28_phase5_area" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">
@@ -1495,12 +1495,12 @@
                     </gml:validTime>
                     <pixm:interpretation>BASELINE</pixm:interpretation>
                     <pixm:asda uom="M">2350</pixm:asda>
-                    <pixm:asdaSlope>-0.32</pixm:asdaSlope>
+                    <pixm:asdaSlope uom="PERCENT">-0.32</pixm:asdaSlope>
                     <pixm:elevation uom="FT">1416</pixm:elevation>
                     <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                     <pixm:runwayWidth uom="M">60</pixm:runwayWidth>
                     <pixm:toda uom="M">2410</pixm:toda>
-                    <pixm:todaSlope>-0.32</pixm:todaSlope>
+                    <pixm:todaSlope uom="PERCENT">-0.32</pixm:todaSlope>
                     <pixm:tora uom="M">2350</pixm:tora>
                     <pixm:surfaceExtent>
                         <gml:Polygon gml:id="rwy28_phase6_area" srsName="urn:ogc:def:crs:OGC:1.3:CRS84">

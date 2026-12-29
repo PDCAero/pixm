@@ -83,8 +83,8 @@
                         </gml:validTime>
                         <pixm:interpretation>BASELINE</pixm:interpretation>
                         <pixm:description>Min LO Path</pixm:description>
-                        <pixm:netFinalSegClimbGradient>3.2</pixm:netFinalSegClimbGradient>
-                        <pixm:netSecondSegClimbGradient>3.7</pixm:netSecondSegClimbGradient>
+                        <pixm:netFinalSegClimbGradient uom="PERCENT">3.2</pixm:netFinalSegClimbGradient>
+                        <pixm:netSecondSegClimbGradient uom="PERCENT">3.7</pixm:netSecondSegClimbGradient>
                         <pixm:oeiNetGeometricProfile gml:id="oeiNetGeometricProfile">
                             <pixm:timeSlice>
                                 <pixm:GeometricProfileTimeSlice gml:id="oeiNetGeometricProfile_ts1">
@@ -215,8 +215,8 @@
                         </gml:validTime>
                         <pixm:interpretation>BASELINE</pixm:interpretation>
                         <pixm:description>Min LO Path</pixm:description>
-                        <pixm:grossFinalSegClimbGradient>4.0</pixm:grossFinalSegClimbGradient>
-                        <pixm:grossSecondSegClimbGradient>4.5</pixm:grossSecondSegClimbGradient>
+                        <pixm:grossFinalSegClimbGradient uom="PERCENT">4.0</pixm:grossFinalSegClimbGradient>
+                        <pixm:grossSecondSegClimbGradient uom="PERCENT">4.5</pixm:grossSecondSegClimbGradient>
                         <pixm:oeiGrossPerformanceProfile gml:id="oeiGrossPerformanceProfile">
                             <pixm:timeSlice>
                                 <pixm:PerformanceProfileTimeSlice gml:id="oeiGrossPerformanceProfile_ts1">

@@ -152,6 +152,19 @@
     </xs:union>
   </xs:simpleType>
 
+  <!-- DEC-0014: new closed unit list for slopes and gradients (known defect S7). -->
+  <xs:simpleType name="UomSlopeType">
+    <xs:annotation>
+      <xs:documentation>The unit of a slope or gradient. Closed list. [PIXM]</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PERCENT">
+        <xs:annotation>
+          <xs:documentation>Percent: the change in height per 100 units of horizontal distance. [PIXM]</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
   <xs:simpleType name="UomSpeedType">
     <xs:union>
       <xs:simpleType>

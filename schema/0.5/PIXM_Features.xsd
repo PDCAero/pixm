@@ -17,12 +17,39 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<xs:element name="contamDepth" type="pixm:ValDepthType" minOccurs="0"/>
-					<xs:element name="contamSpecificGravity" type="xs:decimal" minOccurs="0"/>
-					<xs:element name="contamType" type="pixm:CodeContaminationType" minOccurs="0"/>
-					<xs:element name="muValue" type="pixm:ValMuType" minOccurs="0"/>
-					<xs:element name="rcrValue" type="xs:positiveInteger" minOccurs="0"/>
-					<xs:element name="location" type="xs:string" minOccurs="0"/>
+					<xs:element name="contamDepth" type="pixm:ValDepthType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The depth of the contaminant on the runway surface. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): typed xs:decimal directly (known defect S10). -->
+					<xs:element name="contamSpecificGravity" type="xs:decimal" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The specific gravity of the contaminant: its density divided by the density of water; dimensionless, greater than zero. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="contamType" type="pixm:CodeContaminationType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The type of contaminant on the runway surface. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="muValue" type="pixm:ValMuType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The measured friction coefficient (mu) of the contaminated runway surface; dimensionless. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): scale and source of the reading; typed xs:positiveInteger directly (known defect S10). -->
+					<xs:element name="rcrValue" type="xs:positiveInteger" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The runway condition reading (RCR) of the contaminated runway surface. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): free text; a structured location may replace it (open.md #14); typed xs:string directly (known defect S10). -->
+					<xs:element name="location" type="xs:string" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The part of the runway covered by the contaminant, as text. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -344,9 +371,24 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<xs:element name="numObs" type="xs:int"/>
-					<xs:element name="referencePointName" type="xs:string" minOccurs="0"/>
-					<xs:element name="referencePointGeometry" type="gml:PointType" minOccurs="0"/>
+					<!-- TODO(CCB): abbreviated name; typed xs:int directly (known defect S10). -->
+					<xs:element name="numObs" type="xs:int" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The number of obstacle definitions in the obstacle set; dimensionless count. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): free text overlapping CodeObstacleDatum (examples use BRAKE_RELEASE and DER); typed xs:string directly (known defect S10). -->
+					<xs:element name="referencePointName" type="xs:string" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The name of the point from which the distances of the obstacles in the set are measured. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): typed gml:PointType directly, not a property type. -->
+					<xs:element name="referencePointGeometry" type="gml:PointType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The position of the point from which the distances of the obstacles in the set are measured. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="obstacleDefinition" type="pixm:PerformanceObstacleType" minOccurs="0" maxOccurs="unbounded"/>
 				</xs:sequence>
 			</xs:extension>
@@ -382,8 +424,16 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<xs:element name="expandedSplayForTurns" type="pixm:CodeYesNoType"/>
-					<xs:element name="initialHalfWidth" type="pixm:ValDistanceType"/>
+					<xs:element name="expandedSplayForTurns" type="pixm:CodeYesNoType" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Whether the obstacle accountability area is widened where the departure turns. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="initialHalfWidth" type="pixm:ValDistanceType" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The half-width of the obstacle accountability area at its start point, measured horizontally at right angles from the intended flight path. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<!-- DEC-0009: optional (was mandatory). -->
 					<xs:element name="maxHalfWidthAfterTurn" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
@@ -396,8 +446,16 @@
 							<xs:documentation>The largest half-width of the splay for a departure without turns, measured horizontally at right angles from the intended flight path. [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="oeiSplaySelection" type="pixm:CodeOeiSplaySelectionType"/>
-					<xs:element name="oeiSplayStart" type="pixm:CodeOeiSplayStartType"/>
+					<xs:element name="oeiSplaySelection" type="pixm:CodeOeiSplaySelectionType" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The regulation or guidance that defines the one-engine-inoperative obstacle accountability area. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="oeiSplayStart" type="pixm:CodeOeiSplayStartType" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The point on the runway where the one-engine-inoperative obstacle accountability area starts. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<!-- DEC-0009: optional (was mandatory). -->
 					<xs:element name="splayTurningGrowthRate" type="pixm:ValPercentType" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
@@ -411,8 +469,17 @@
 						</xs:annotation>
 					</xs:element>
 					<xs:choice>
-						<xs:element name="surfaceExtent_3D" type="gml:SurfaceType"/>
-						<xs:element name="surfaceExtent_2D" type="gml:SurfaceType"/>
+						<!-- TODO(CCB): names with underscore (surfaceExtent_3D, surfaceExtent_2D) against lowerCamelCase; typed gml:SurfaceType directly, not a property type. -->
+						<xs:element name="surfaceExtent_3D" type="gml:SurfaceType" minOccurs="1" maxOccurs="1">
+							<xs:annotation>
+								<xs:documentation>The outline of the obstacle accountability area as a surface with heights. [PIXM]</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="surfaceExtent_2D" type="gml:SurfaceType" minOccurs="1" maxOccurs="1">
+							<xs:annotation>
+								<xs:documentation>The horizontal outline of the obstacle accountability area. [PIXM]</xs:documentation>
+							</xs:annotation>
+						</xs:element>
 					</xs:choice>
 				</xs:sequence>
 			</xs:extension>
@@ -667,10 +734,10 @@
 							<xs:documentation>The bank angle held throughout the turn when the turn is flown at a constant bank angle, as an absolute value (the value does not give the turn direction). [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<!-- TODO(CCB): confirm the scale (percent or ratio); the 28R TR0 example has 0.4. -->
+					<!-- DEC-0014: scale is percent (uom PERCENT); the 28R TR0 example has 0.4 PERCENT. -->
 					<xs:element name="fixedGradientLossValue" type="pixm:ValSlopeType" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
-							<xs:documentation>The loss of climb gradient applied throughout the turn when a specified value is used instead of the AFM or manufacturer value; dimensionless, as a percentage of gradient. [PIXM]</xs:documentation>
+							<xs:documentation>The loss of climb gradient applied throughout the turn when a specified value is used instead of the AFM or manufacturer value; expressed in percent (uom PERCENT): the loss in climb gradient, in percent of horizontal distance. [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element name="fixedTurnRadius" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
@@ -881,7 +948,7 @@
 	<!--Next element for a Performance profile which is a collection of PerformanceProfilePoints and/or-->
 	<!--PerformanceProfileSegments-->
 	<xs:element name="PerformanceProfileTimeSlice" type="pixm:PerformanceProfileTimeSliceType" substitutionGroup="pixm:AbstractPIXMTimeSlice"/>
-	<xs:element name="PerformanceProfile" type="pixm:PerformanceProfileType"></xs:element>
+	<xs:element name="PerformanceProfile" type="pixm:PerformanceProfileType" substitutionGroup="pixm:AbstractPIXMFeature"/>
 	<xs:complexType name="PerformanceProfileTimeSliceType">
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
@@ -2856,18 +2923,71 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<xs:element name="appClimbLimitWeight" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="brakeEnergyLimitWeight" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="glidepathMinLandingWeight" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="ldaLimitWeight" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="ldgClimbLimitWeight" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="lvoAeoClimbLimitWeight" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="lvoOeiClimbLimitWeight" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="maxLandingWeightLimit" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="quickTurnLimitWeight" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="regulatoryLandingWeightLimit" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="tireSpeedLimitWeight" type="pixm:ValWeightType" minOccurs="0"/>
-					<xs:element name="twoEngineInopGoAroundLimitWeight" type="pixm:ValWeightType" minOccurs="0"/>
+					<!-- TODO(CCB): property names use abbreviations (app, ldg, lda, lvo, aeo, oei, inop) against CLAUDE.md §5 principle 1; renaming needs a CCB decision. -->
+					<xs:element name="appClimbLimitWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight limited by the approach climb gradient requirement (one engine inoperative, approach configuration). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="brakeEnergyLimitWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight limited by the energy the brakes can absorb. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): meaning unclear (a minimum, not a limit on the maximum); confirm. -->
+					<xs:element name="glidepathMinLandingWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The minimum landing weight associated with flying the approach glide path. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ldaLimitWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight limited by the landing distance available. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ldgClimbLimitWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight limited by the landing climb gradient requirement (all engines operating, landing configuration). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(VERIFY): "lvo" read as low-visibility operations. -->
+					<xs:element name="lvoAeoClimbLimitWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight limited by the climb gradient required, with all engines operating, for a missed approach in low-visibility operations. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(VERIFY): "lvo" read as low-visibility operations. -->
+					<xs:element name="lvoOeiClimbLimitWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight limited by the climb gradient required, with one engine inoperative, for a missed approach in low-visibility operations. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="maxLandingWeightLimit" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum allowable landing weight for the conditions of the calculation: the lowest of all landing weight limits considered. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="quickTurnLimitWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight from which the airplane can be dispatched again without waiting for the brakes to cool (quick turnaround limit). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): which requirements (certified structural maximum, or regulatory landing distance)? -->
+					<xs:element name="regulatoryLandingWeightLimit" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight that meets the applicable regulatory requirements for the landing. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="tireSpeedLimitWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight limited by the speed rating of the tires. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="twoEngineInopGoAroundLimitWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The maximum landing weight limited by the go-around climb gradient with two engines inoperative (airplanes with three or more engines). [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>

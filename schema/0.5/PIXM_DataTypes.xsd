@@ -951,24 +951,24 @@
 	</xs:complexType>
   <xs:complexType name="AirspeedType">
     <xs:annotation>
-        <xs:documentation>A complex type representing airspeed data, including the type of airspeed, a descriptive name, and the speed value with units.</xs:documentation>
+        <xs:documentation>A complex type representing airspeed data, including the type of airspeed, a descriptive name, and the speed value with units. [PIXM]</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-        <xs:element name="airspeedType" type="pixm:CodeAirspeedType" minOccurs="1">
+        <xs:element name="airspeedType" type="pixm:CodeAirspeedType" minOccurs="1" maxOccurs="1">
             <xs:annotation>
-                <xs:documentation>Indicates the type of airspeed (e.g., CAS, TAS, IAS, EAS).</xs:documentation>
+                <xs:documentation>Indicates the type of airspeed (e.g., CAS, TAS, IAS, EAS). [PIXM]</xs:documentation>
             </xs:annotation>
         </xs:element>
         
-        <xs:element name="speedName" type="xs:string" minOccurs="0">
+        <xs:element name="speedName" type="xs:string" minOccurs="0" maxOccurs="1">
             <xs:annotation>
-                <xs:documentation>A descriptive name for the specific airspeed value.</xs:documentation>
+                <xs:documentation>A descriptive name for the specific airspeed value. [PIXM]</xs:documentation>
             </xs:annotation>
         </xs:element>
         
-        <xs:element name="valSpeed" type="pixm:ValSpeedType" minOccurs="1">
+        <xs:element name="valSpeed" type="pixm:ValSpeedType" minOccurs="1" maxOccurs="1">
             <xs:annotation>
-                <xs:documentation>The numerical value of the speed along with its unit of measure.</xs:documentation>
+                <xs:documentation>The numerical value of the speed along with its unit of measure. [PIXM]</xs:documentation>
             </xs:annotation>
         </xs:element>
     </xs:sequence>

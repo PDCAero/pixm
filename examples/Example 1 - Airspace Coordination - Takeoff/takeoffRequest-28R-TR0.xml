@@ -93,7 +93,7 @@
                                     </gml:validTime>
                                     <pixm:interpretation>TEMPDELTA</pixm:interpretation>
                                     <pixm:fixedBankAngle uom="DEG">15</pixm:fixedBankAngle>
-                                    <pixm:fixedGradientLossValue>0.4</pixm:fixedGradientLossValue>
+                                    <pixm:fixedGradientLossValue uom="PERCENT">0.4</pixm:fixedGradientLossValue>
                                     <pixm:gradientLossApplication>SPECIFIED</pixm:gradientLossApplication>
                                     <pixm:turnEndHeadingChange uom="DEG">14</pixm:turnEndHeadingChange>
                                     <pixm:turnId>1</pixm:turnId>
@@ -187,12 +187,12 @@
                                     </gml:validTime>
                                     <pixm:interpretation>TEMPDELTA</pixm:interpretation>
                                     <pixm:asda uom="FT">11870</pixm:asda>
-                                    <pixm:asdaSlope>-0.23</pixm:asdaSlope>
+                                    <pixm:asdaSlope uom="PERCENT">-0.23</pixm:asdaSlope>
                                     <pixm:elevation uom="FT">13</pixm:elevation>
                                     <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                                     <pixm:runwayWidth uom="FT">150</pixm:runwayWidth>
                                     <pixm:toda uom="FT">11870</pixm:toda>
-                                    <pixm:todaSlope>-0.23</pixm:todaSlope>
+                                    <pixm:todaSlope uom="PERCENT">-0.23</pixm:todaSlope>
                                     <pixm:tora uom="FT">11870</pixm:tora>
                                     <pixm:splayDefinition gml:id="splay">
                                         <pixm:timeSlice>

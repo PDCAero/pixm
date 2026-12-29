@@ -155,12 +155,12 @@
                                     </gml:validTime>
                                     <pixm:interpretation>BASELINE</pixm:interpretation>
                                     <pixm:asda uom="FT">8650</pixm:asda>
-                                    <pixm:asdaSlope>-0.23</pixm:asdaSlope>
+                                    <pixm:asdaSlope uom="PERCENT">-0.23</pixm:asdaSlope>
                                     <pixm:elevation uom="FT">13</pixm:elevation>
                                     <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                                     <pixm:runwayWidth uom="FT">150</pixm:runwayWidth>
                                     <pixm:toda uom="FT">8650</pixm:toda>
-                                    <pixm:todaSlope>-0.23</pixm:todaSlope>
+                                    <pixm:todaSlope uom="PERCENT">-0.23</pixm:todaSlope>
                                     <pixm:tora uom="FT">8650</pixm:tora>
                                 </pixm:PerformanceRunwayTimeSlice>
                             </pixm:timeSlice>
