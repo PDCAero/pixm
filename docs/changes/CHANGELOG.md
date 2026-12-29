@@ -4,6 +4,9 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-29 — Superseded GML source files removed
+- REMOVE  examples (Example 1): `28r-straight-uas-obs.{gml,qmd,xsd}` and `28r-straight-vfr.{gml,qmd,xsd}`, superseded by the re-exported `uas-28r-straight.*` and `vfr-28r-straight.*` (same features; element names that are valid XML). Not referenced by any example. Compat: none. Ref: DEC-0012.
+
 ### 2026-12-29 — Example 1 runway 28R PNV request replaced; obstacle amslHeight optional (DEC-0007, DEC-0012)
 - CHANGE  PIXM_Features: `ObstacleTimeSliceType/amslHeight` mandatory → optional (0..1) (DEC-0009 rule: the UAS areas of the 28R PNV request have no AMSL height). Compat: none. Ref: DEC-0012.
 - ADD     examples: `takeoffRequest-28R-PNV.xml` replaces `takeoffRequest-28R_PNV.xml` (renamed, DEC-0007), rewritten against 0.5 with the same content: 19 obstacle-set entries linking by `xlink:href` to 18 of the 25 obstacles that are separate members of the `gml:FeatureCollection` (the taxiway Z work area used by two entries; seven obstacles unused, as in the old file); the five UAS areas and two VFR flyways are obstacles whose `surfaceExtent` links to a polygon in `uas-28r-straight.gml` / `vfr-28r-straight.gml`. Validates. Compat: none. Ref: DEC-0007, DEC-0012.
