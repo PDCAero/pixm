@@ -1,67 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  DRAFT FOR CCB DISCUSSION - validates against the draft PIXM_GRF_Proposal.xsd only.
-  Purpose:   The two contamination models side by side on one performance runway (both
-             optional, neither replaces the other): the existing SCAP-equivalent
-             contamDefinition and the proposed GRF runway condition report.
-  Scenario:  GRF proposal prototype (docs/proposals/grf/README.md).
-  PIXM:      0.5 + GRF draft
-  Exercises: PerformanceRunway (redefined in the draft), ContaminationDefinition (existing),
-             GRFRunwayConditionReport, SurfaceContaminationLayer.
-  Data:      Illustrative only, based on a fictional aerodrome (LXXX). Conditions and identifiers
-             are fictional. Declared distances are illustrative. Not for operational use.
+  Purpose:   A GRF runway condition report for runway 28 sent on its own as a notification:
+             RWYCC 5/3/3; wet on the first third, wet snow 3 mm on the second third, and
+             dry snow 2 mm on top of compacted snow (two layers) on the last third;
+             cleared width 40 m, further clearance by 06:30 UTC.
+  Scenario:  Example 7 - GRF Runway Condition Reporting (DEC-0006).
+  PIXM:      0.5
+  Exercises: GRFRunwayConditionNotification, GRFRunwayConditionReport, RunwayContamination,
+             RunwaySectionContamination, SurfaceContaminationLayer.
+  Data:      Illustrative only, not a real aerodrome (LXXX). Conditions and identifiers
+             are fictional. Not for operational use.
+  Changed:   The prototype also gave a runway condition code (3), contaminant (WET_SNOW)
+             and depth (3 mm) for the whole runway; removed, as the schema has no
+             whole-runway condition (open question 14). The thirds carry these values.
 -->
-<pixm:PerformanceRunway xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:GRFRunwayConditionNotification xmlns:pixm="http://www.pixm.aero/schema/0.5"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../PIXM_GRF_Proposal.xsd"
-    gml:id="prwy_lxxx_28">
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+    gml:id="grf_28">
     <pixm:timeSlice>
-        <pixm:PerformanceRunwayTimeSlice gml:id="prwy_lxxx_28_ts1">
+        <pixm:GRFRunwayConditionNotificationTimeSlice gml:id="grf_28_ts1">
             <gml:validTime>
-                <gml:TimePeriod gml:id="prwy_lxxx_28_tp1">
+                <gml:TimePeriod gml:id="grf__28_tp1">
                     <gml:beginPosition>2026-12-15T05:40:00Z</gml:beginPosition>
                     <gml:endPosition indeterminatePosition="unknown"/>
                 </gml:TimePeriod>
             </gml:validTime>
             <pixm:interpretation>BASELINE</pixm:interpretation>
-            <pixm:lda uom="M">2500</pixm:lda>
-            <pixm:tora uom="M">2500</pixm:tora>
+            <pixm:messageId>0d6f1b2e-8c4a-4e3b-9f21-5a7c3e9d4b10</pixm:messageId>
+            <pixm:sourceId>3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b</pixm:sourceId>
 
-            <!-- Existing SCAP-equivalent model (unchanged) -->
-            <pixm:contamDefinition gml:id="scap_lxxx_28">
-                <pixm:timeSlice>
-                    <pixm:ContaminationTimeSlice gml:id="scap_lxxx_28_ts1">
-                        <gml:validTime>
-                            <gml:TimePeriod gml:id="scap_lxxx_28_tp1">
-                                <gml:beginPosition>2026-12-15T05:40:00Z</gml:beginPosition>
-                                <gml:endPosition indeterminatePosition="unknown"/>
-                            </gml:TimePeriod>
-                        </gml:validTime>
-                        <pixm:interpretation>BASELINE</pixm:interpretation>
-                        <pixm:contamDepth uom="MM">3</pixm:contamDepth>
-                        <pixm:contamType>WET_SNOW</pixm:contamType>
-                    </pixm:ContaminationTimeSlice>
-                </pixm:timeSlice>
-            </pixm:contamDefinition>
-            
-            <!-- Proposed GRF report (draft) -->
             <pixm:grfRunwayConditionReport>
-                <pixm:aerodromeDesignator>lxxx</pixm:aerodromeDesignator>
+                <pixm:aerodromeDesignator>LXXX</pixm:aerodromeDesignator>
                 <pixm:runwayDirectionDesignator>28</pixm:runwayDirectionDesignator>
                 <pixm:observationTime>2026-12-15T05:40:00Z</pixm:observationTime>
-
-                <pixm:conditionReportFormat>FAA</pixm:conditionReportFormat>
-
                 
                 <pixm:rcamVersionReference>DOC9981</pixm:rcamVersionReference>
 
+                <!-- Whole runway contamination example-->
                 <pixm:runwayContamination>
                     <pixm:clearedWidth uom="M">40</pixm:clearedWidth>
+                    <pixm:furtherClearanceTime>2026-12-15T06:30:00Z</pixm:furtherClearanceTime>
+                    <pixm:furtherTotalClearance>YES</pixm:furtherTotalClearance>
                     <pixm:nextObservationTime>2026-12-15T07:00:00Z</pixm:nextObservationTime>
                 </pixm:runwayContamination>
 
-
+                <!-- Runway 1/3s contamination example-->
                 <pixm:sectionContamination>
                     <pixm:section>FIRST</pixm:section>
                     <pixm:runwayConditionCode>5</pixm:runwayConditionCode>
@@ -69,8 +54,8 @@
                         <pixm:layerOrder>1</pixm:layerOrder>
                         <pixm:contaminant>WET</pixm:contaminant>
                     </pixm:layer>
-                    <pixm:proportion>75_100</pixm:proportion>
                 </pixm:sectionContamination>
+
                 <pixm:sectionContamination>
                     <pixm:section>SECOND</pixm:section>
                     <pixm:runwayConditionCode>3</pixm:runwayConditionCode>
@@ -81,6 +66,7 @@
                     </pixm:layer>
                     <pixm:proportion>50_75</pixm:proportion>
                 </pixm:sectionContamination>
+
                 <pixm:sectionContamination>
                     <pixm:section>THIRD</pixm:section>
                     <pixm:runwayConditionCode>3</pixm:runwayConditionCode>
@@ -88,9 +74,15 @@
                         <pixm:layerOrder>1</pixm:layerOrder>
                         <pixm:contaminant>COMPACTED_SNOW</pixm:contaminant>
                     </pixm:layer>
+                    <pixm:layer>
+                        <pixm:layerOrder>2</pixm:layerOrder>
+                        <pixm:contaminant>DRY_SNOW</pixm:contaminant>
+                        <pixm:depth uom="MM">2</pixm:depth>
+                    </pixm:layer>
                     <pixm:proportion>75_100</pixm:proportion>
                 </pixm:sectionContamination>
+                
             </pixm:grfRunwayConditionReport>
-        </pixm:PerformanceRunwayTimeSlice>
+        </pixm:GRFRunwayConditionNotificationTimeSlice>
     </pixm:timeSlice>
-</pixm:PerformanceRunway>
+</pixm:GRFRunwayConditionNotification>

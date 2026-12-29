@@ -985,4 +985,49 @@
         <xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
     </xs:restriction>
 </xs:simpleType>
+
+  <!-- DEC-0006: GRF runway condition reporting (moved from docs/proposals/grf, DEC-0014). -->
+  <xs:complexType name="CodeRunwayThirdType">
+    <xs:annotation>
+      <xs:documentation>A third of the runway length, with an optional reason when the value is missing. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="pixm:CodeRunwayThirdBaseType">
+        <xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="CodeRunwayConditionType">
+    <xs:annotation>
+      <xs:documentation>A runway condition code (RWYCC), with an optional reason when the value is missing. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="pixm:CodeRunwayConditionBaseType">
+        <xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="CodeContaminantCoverageType">
+    <xs:annotation>
+      <xs:documentation>A contaminant coverage band, with an optional reason when the value is missing. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="pixm:CodeContaminantCoverageBaseType">
+        <xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="CodeGRFContaminantType">
+    <xs:annotation>
+      <xs:documentation>A GRF runway surface contaminant type, with an optional reason when the value is missing. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="pixm:CodeGRFContaminantBaseType">
+        <xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
 </xs:schema>

@@ -524,4 +524,121 @@
 		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
 	</xs:complexType>
 
+	<!-- ========================================================== -->
+	<!-- DEC-0006 (B1): GRF report sent on its own as a notification -->
+	<!-- ========================================================== -->
+
+	<xs:element name="GRFRunwayConditionNotificationTimeSlice" type="pixm:GRFRunwayConditionNotificationTimeSliceType" substitutionGroup="pixm:AbstractPIXMNotificationTimeSlice"/>
+	<xs:complexType name="GRFRunwayConditionNotificationTimeSliceType">
+		<xs:annotation>
+			<xs:documentation>A time slice of a notification carrying a GRF runway condition report; valid from the assessment until it is replaced. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMNotificationTimeSliceType">
+				<xs:sequence>
+					<xs:element name="grfRunwayConditionReport" type="pixm:GRFRunwayConditionReportType" minOccurs="0" maxOccurs="1">
+						<xs:annotation><xs:documentation>The runway condition report. [Doc 9981]</xs:documentation></xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="GRFRunwayConditionNotification" type="pixm:GRFRunwayConditionNotificationType" substitutionGroup="pixm:AbstractPIXMNotification"/>
+	<xs:complexType name="GRFRunwayConditionNotificationType">
+		<xs:annotation>
+			<xs:documentation>An unsolicited notification of the runway condition of one runway direction in the Global Reporting Format. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMNotificationType">
+				<xs:sequence>
+					<xs:element name="timeSlice" type="pixm:GRFRunwayConditionNotificationTimeSlicePropertyType" minOccurs="1" maxOccurs="unbounded">
+						<xs:annotation><xs:documentation>A time slice of the GRF Runway Condition Notification feature: its state during one period of validity. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="GRFRunwayConditionNotificationTimeSlicePropertyType">
+		<xs:annotation>
+			<xs:documentation>A property that contains one GRF Runway Condition Notification time slice. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="pixm:GRFRunwayConditionNotificationTimeSlice" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+
+	<!-- ========================================================== -->
+	<!-- Runway contamination clearance request (A2)                -->
+	<!-- From an aircraft operator to an aerodrome: bring a runway  -->
+	<!-- to at least a minimum condition by a given time.           -->
+	<!-- requestId, requesterId, requestTimestamp are inherited     -->
+	<!-- from AbstractPIXMRequestTimeSlice (DEC-0004).              -->
+	<!-- ========================================================== -->
+
+	<xs:element name="MinimumRunwayClearance" type="pixm:MinimumRunwayClearanceType"/>
+	<xs:complexType name="MinimumRunwayClearanceType">
+		<xs:annotation>
+			<xs:documentation>The minimum condition requested for one runway direction: a minimum runway condition code and a minimum cleared width. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="runwayDirectionDesignator" type="pixm:TextDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>Designator of the runway direction to which the request applies (e.g. 28). [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<!-- DEC-0006 (B7): one minimum code applying to every third. -->
+			<xs:element name="minimumRunwayConditionCode" type="pixm:CodeRunwayConditionType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The lowest runway condition code acceptable on every third of the runway. [PIXM]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="minimumClearedWidth" type="pixm:ValDistanceType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The narrowest cleared runway width acceptable. [PIXM]</xs:documentation></xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="RunwayContaminationClearanceRequestTimeSlice" type="pixm:RunwayContaminationClearanceRequestTimeSliceType" substitutionGroup="pixm:AbstractPIXMRequestTimeSlice"/>
+	<xs:complexType name="RunwayContaminationClearanceRequestTimeSliceType">
+		<xs:annotation>
+			<xs:documentation>A time slice of a request from an aircraft operator to an aerodrome to clear one or more runway directions to at least a minimum condition by a given time. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMRequestTimeSliceType">
+				<xs:sequence>
+					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
+						<xs:annotation><xs:documentation>Designator of the aerodrome to which the request is addressed (e.g. the ICAO location indicator LSZH). [AIXM 5.1.1]</xs:documentation></xs:annotation>
+					</xs:element>
+					<xs:element name="requiredClearedTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
+						<xs:annotation><xs:documentation>UTC date and time by which the requested minimum condition is needed (e.g. the estimated time of arrival or departure). [PIXM]</xs:documentation></xs:annotation>
+					</xs:element>
+					<!-- DEC-0006 (B7): any number (0..*) of runway entries. -->
+					<xs:element name="runwayClearanceRequest" type="pixm:MinimumRunwayClearanceType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation><xs:documentation>The minimum condition requested for one runway direction. Unordered. [PIXM]</xs:documentation></xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="RunwayContaminationClearanceRequest" type="pixm:RunwayContaminationClearanceRequestType" substitutionGroup="pixm:AbstractPIXMRequest"/>
+	<xs:complexType name="RunwayContaminationClearanceRequestType">
+		<xs:annotation>
+			<xs:documentation>A request from an aircraft operator to an aerodrome to bring one or more runway directions to at least a minimum runway condition by a given time. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMRequestType">
+				<xs:sequence>
+					<xs:element name="timeSlice" type="pixm:RunwayContaminationClearanceRequestTimeSlicePropertyType" minOccurs="1" maxOccurs="unbounded">
+						<xs:annotation><xs:documentation>A time slice of the Runway Contamination Clearance Request feature: its state during one period of validity. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="RunwayContaminationClearanceRequestTimeSlicePropertyType">
+		<xs:annotation>
+			<xs:documentation>A property that contains one Runway Contamination Clearance Request time slice. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="pixm:RunwayContaminationClearanceRequestTimeSlice" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
 </xs:schema>

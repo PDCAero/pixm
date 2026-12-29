@@ -1879,4 +1879,74 @@
     </xs:union>
   </xs:simpleType>
 
+  <!-- DEC-0006: GRF runway condition reporting (moved from docs/proposals/grf, DEC-0014). -->
+  <xs:simpleType name="CodeRunwayThirdBaseType">
+    <xs:annotation>
+      <xs:documentation>A third of the runway length, numbered from the threshold of the runway direction in use. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FIRST">
+        <xs:annotation><xs:documentation>The first third, beginning at the threshold of the runway direction in use. [Doc 9981]</xs:documentation></xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SECOND">
+        <xs:annotation><xs:documentation>The middle third. [Doc 9981]</xs:documentation></xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="THIRD">
+        <xs:annotation><xs:documentation>The last third, ending at the end of the runway in the direction in use. [Doc 9981]</xs:documentation></xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- DEC-0006 (B4): runway condition code as a closed codelist, not an integer. -->
+  <xs:simpleType name="CodeRunwayConditionBaseType">
+    <xs:annotation>
+      <xs:documentation>The runway condition code (RWYCC) assigned to a runway third with the runway condition assessment matrix (RCAM), from 6 (dry) to 0 (braking action less than poor). The literals are ordered: a higher code means better braking. Meanings below give the associated pilot-reported braking action; TODO(VERIFY) against the RCAM. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="6"><xs:annotation><xs:documentation>Dry runway. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="5"><xs:annotation><xs:documentation>Braking action good. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="4"><xs:annotation><xs:documentation>Braking action good to medium. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="3"><xs:annotation><xs:documentation>Braking action medium. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="2"><xs:annotation><xs:documentation>Braking action medium to poor. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="1"><xs:annotation><xs:documentation>Braking action poor. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="0"><xs:annotation><xs:documentation>Braking action less than poor. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- DEC-0006 (B11): coverage reported as a band, not a percentage value.
+       Band boundaries TODO(VERIFY) against Doc 9981. -->
+  <xs:simpleType name="CodeContaminantCoverageBaseType">
+    <xs:annotation>
+      <xs:documentation>The proportion of a runway third covered by a contaminant, as a band of percentages of the third's area. Each band includes its upper bound and excludes its lower bound. TODO(VERIFY) bands and boundaries against Doc 9981. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="0_25"><xs:annotation><xs:documentation>More than 0 percent and up to 25 percent of the third covered. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="25_50"><xs:annotation><xs:documentation>More than 25 percent and up to 50 percent of the third covered. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="50_75"><xs:annotation><xs:documentation>More than 50 percent and up to 75 percent of the third covered. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="75_100"><xs:annotation><xs:documentation>More than 75 percent and up to 100 percent of the third covered. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- DEC-0006 (B3): a closed GRF contaminant list of single contaminants. Combined
+       conditions (e.g. dry snow on top of ice) are reported as SurfaceContaminationLayer
+       entries, as in AIXM, not as combined literals. Literals TODO(VERIFY). -->
+  <xs:simpleType name="CodeGRFContaminantBaseType">
+    <xs:annotation>
+      <xs:documentation>A single type of runway surface contaminant as reported in the Global Reporting Format. A contaminant lying on top of another is reported as a separate layer, not as a combined value. TODO(VERIFY) list against Doc 9981. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="DRY"><xs:annotation><xs:documentation>Dry: no contaminant and no visible moisture. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="WET"><xs:annotation><xs:documentation>Wet: covered by visible moisture or water up to 3 mm deep. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="SLIPPERY_WET"><xs:annotation><xs:documentation>Slippery wet: a wet runway whose surface friction is degraded. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="STANDING_WATER"><xs:annotation><xs:documentation>Standing water more than 3 mm deep. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="FROST"><xs:annotation><xs:documentation>Frost. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="SLUSH"><xs:annotation><xs:documentation>Slush. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="DRY_SNOW"><xs:annotation><xs:documentation>Dry snow. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="WET_SNOW"><xs:annotation><xs:documentation>Wet snow. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="COMPACTED_SNOW"><xs:annotation><xs:documentation>Compacted snow. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="ICE"><xs:annotation><xs:documentation>Ice. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="WET_ICE"><xs:annotation><xs:documentation>Wet ice. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="SPECIALLY_PREPARED_WINTER_RUNWAY"><xs:annotation><xs:documentation>A specially prepared winter runway. [Doc 9981]</xs:documentation></xs:annotation></xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
 </xs:schema>

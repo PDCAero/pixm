@@ -4,6 +4,18 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-29 — 0.9 migration step 3: GRF runway condition reporting moved into the schema (DEC-0006, DEC-0014)
+- ADD     PIXM_Codelists, PIXM_DataTypes: `CodeRunwayThird`, `CodeRunwayCondition` (RWYCC 6 to 0), `CodeContaminantCoverage` (coverage bands) and `CodeGRFContaminant` (single GRF contaminants), each as `…BaseType` + `…Type`. Compat: none. Ref: DEC-0006.
+- ADD     PIXM_Features: data blocks `GRFRunwayConditionReport`, `RunwayContamination`, `RunwaySectionContamination`, `SurfaceContaminationLayer`, `Ridge`. Compat: none. Ref: DEC-0006.
+- ADD     PIXM_Features: `PerformanceRunwayTimeSliceType/grfRunwayConditionReport` (0..1), after `contamDefinition`; both optional (B8). Compat: none. Ref: DEC-0006.
+- ADD     PIXM_Messages: `GRFRunwayConditionNotification` (notification), `RunwayContaminationClearanceRequest` (request) and the block `MinimumRunwayClearance`. Compat: none. Ref: DEC-0006.
+- CHANGE  (relative to the prototype) value properties of the moved types are `nillable="true"` (S16 rule); content otherwise unchanged. Compat: none. Ref: DEC-0014.
+- ADD     examples: `Example 7 - GRF Runway Condition Reporting/` with `grfRunwayConditionNotification-RWY-28.xml`, `performanceRunway-LXXX-28-SCAP-and-GRF.xml` and `runwayContaminationClearanceRequest-RWY-28.xml`, moved from `docs/proposals/grf/examples/` and pointed at the schema. All validate. Compat: none. Ref: DEC-0006.
+- FIX     examples (GRF performance runway): `aerodromeDesignator` `lxxx` → `LXXX`. Compat: none.
+- REMOVE  examples (GRF notification): whole-runway `runwayConditionCode`, `contaminant` and `depth` on `runwayContamination` (not in the schema; open question 14). Listed in the file header. Compat: none. Ref: DEC-0014.
+- REMOVE  docs: `docs/proposals/grf/` (prototype XSD, README, examples). Concept mapping and prototype decisions A1–A6, B6 moved to DEC-0006; open points to DEC-0006 "Still open". Compat: none. Ref: DEC-0014.
+- DOC     mapping `aixm-5.1.1.md`: GRF section (verified against the cached AIXM 5.1.1 XSD) and no-equivalent rows. `schema/README.md`, `open.md` #14, DEC-0006 (implementation), DEC-0014 decision 9 updated. Compat: none.
+
 ### 2026-12-29 — 0.9 migration step 2: value properties nillable (known defect S16, DEC-0014)
 - CHANGE  PIXM_Features (448), PIXM_Messages (14), PIXM_DataTypes (2): `nillable="true"` added to all 464 property elements typed with a `Code…Type`, `Val…Type` or `Text…Type` (79 types, all carrying `nilReason`). A missing value is now valid as `<x xsi:nil="true" nilReason="…"/>`; a measure keeps its required `uom`. Types, multiplicities and meanings unchanged; existing instances stay valid (known defect S16). Compat: none. Ref: DEC-0014.
 - CHANGE  examples (28R TR0 response): `firstSegLimitWeight` and `secondSegLimitWeight`, omitted in the 0.5 rewrite because empty values did not validate, restored as `xsi:nil="true" nilReason="unknown" uom="LB"`; header updated. Validates. Compat: none. Ref: DEC-0014.

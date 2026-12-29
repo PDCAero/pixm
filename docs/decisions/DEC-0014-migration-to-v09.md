@@ -51,6 +51,14 @@
    was rejected: it would relax the units rule in the core schema, and no Schematron
    tooling exists yet. (Decided 2026-12-29, step 2.)
 
+9. **GRF move (step 3).** The prototype moves into the schema unchanged in content,
+   with value properties nillable (decision 2). The whole-runway condition code,
+   contaminant and depth in the prototype's notification example are dropped from the
+   example, not added to the schema: the question stays open (open question 14). The
+   prototype folder is deleted; its concept mapping and prototype decisions move to
+   DEC-0006 and its AIXM correspondences to `docs/mappings/aixm-5.1.1.md`.
+   (Decided 2026-12-29.)
+
 ## Rationale
 - A branch of its own keeps each step reviewable and the global edits apart from the
   example work.

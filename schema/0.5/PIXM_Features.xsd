@@ -605,6 +605,13 @@
 							<xs:documentation>A description of contamination on the runway, used in performance calculations. [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
+					<!-- DEC-0006 (B1, B8): GRF report embedded in PerformanceRunway alongside the existing
+					     SCAP-equivalent contamDefinition; both optional. -->
+					<xs:element name="grfRunwayConditionReport" type="pixm:GRFRunwayConditionReportType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The runway condition report in the Global Reporting Format for this runway direction. An alternative to, and independent of, the SCAP-equivalent contamDefinition. [Doc 9981]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
 					<xs:element name="splayDefinition" type="pixm:ObstacleAccountabilitySplayType" minOccurs="0" maxOccurs="unbounded">
 						<xs:annotation>
 							<xs:documentation>An obstacle accountability area (splay) for departures from the runway: obstacles inside it are accounted for. [PIXM]</xs:documentation>
@@ -3821,6 +3828,141 @@
 				<xs:annotation>
 					<xs:documentation>The identifier that the issuing authority gave the study, as the authority writes it (e.g. an FAA aeronautical study number). [PIXM]</xs:documentation>
 				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ========================================================== -->
+	<!-- GRF runway condition report (DEC-0006; moved from docs/proposals/grf, DEC-0014) -->
+	<!-- DEC-0006 (B2): composition - report header + whole-runway  -->
+	<!-- part + up to three third sections - instead of inheritance -->
+	<!-- from GRFContaminationDefinition.                           -->
+	<!-- ========================================================== -->
+
+	<xs:element name="GRFRunwayConditionReport" type="pixm:GRFRunwayConditionReportType"/>
+	<xs:complexType name="GRFRunwayConditionReportType">
+		<xs:annotation>
+			<xs:documentation>A runway condition report (RCR) in the Global Reporting Format for one runway direction at one time: the assessment of each runway third and the condition of the runway as a whole. [Doc 9981]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>Designator of the aerodrome (e.g. the ICAO location indicator LSZH). [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="runwayDirectionDesignator" type="pixm:TextDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>Designator of the runway direction assessed (e.g. 28); the runway thirds are numbered from its threshold. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="observationTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>UTC date and time at which the assessment was completed. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<!-- DEC-0006 (B10): optional open designator so that receivers can branch on the
+			     source format; no codelist for now. -->
+			<xs:element name="conditionReportFormat" type="pixm:TextDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>Designator of the format or national variant in which the source runway condition report was issued (e.g. FAA, ICAO), so that a receiver can apply format-specific handling. An open designator, not a controlled list. [PIXM]</xs:documentation></xs:annotation>
+			</xs:element>
+			<!-- DEC-0006 (B9): open designator; DOC9981 is the default used in examples. -->
+			<xs:element name="rcamVersionReference" type="pixm:TextDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>Reference to the edition of the runway condition assessment matrix (RCAM) used for the assessment (e.g. DOC9981). An open designator, not a controlled list. [PIXM]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="runwayContamination" type="pixm:RunwayContaminationType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The condition of the runway as a whole: cleared dimensions, snowbanks and clearance information. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="sectionContamination" type="pixm:RunwaySectionContaminationType" minOccurs="0" maxOccurs="3">
+				<xs:annotation><xs:documentation>The assessment of one runway third; at most one entry per third. Unordered: each entry identifies its third. [Doc 9981]</xs:documentation></xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="RunwaySectionContamination" type="pixm:RunwaySectionContaminationType"/>
+	<xs:complexType name="RunwaySectionContaminationType">
+		<xs:annotation>
+			<xs:documentation>The assessment of one third of a runway in the Global Reporting Format: runway condition code, contaminant layers and coverage. [Doc 9981]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="section" type="pixm:CodeRunwayThirdType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The runway third assessed, numbered from the threshold of the runway direction in use. [Doc 9981]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="runwayConditionCode" type="pixm:CodeRunwayConditionType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The runway condition code (RWYCC) assigned to the third. [Doc 9981]</xs:documentation></xs:annotation>
+			</xs:element>
+			<!-- DEC-0006 (B3): contaminants reported as layers, as in AIXM. -->
+			<xs:element name="layer" type="pixm:SurfaceContaminationLayerType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation><xs:documentation>One layer of contaminant on the third. Several layers describe one contaminant lying on top of another (e.g. dry snow on top of ice); each layer states its position in the stack, so the entries are unordered. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="proportion" type="pixm:CodeContaminantCoverageType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The band of percentage of the third covered by the contaminant (e.g. 50_75). [Doc 9981]</xs:documentation></xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- DEC-0006 (B3, B3a): adapted from AIXM 5.1.1 SurfaceContaminationLayer.
+	     Kept: layerOrder; AIXM "type" renamed contaminant and typed with the GRF list.
+	     Not kept: extent (geometry; the third already locates the layer) and annotation (free text).
+	     Depth is per layer (B3a), a deliberate deviation: AIXM has one depth on the parent contamination.
+	     TODO(VERIFY): layerOrder numbering direction against AIXM 5.1.1 guidance. -->
+	<xs:element name="SurfaceContaminationLayer" type="pixm:SurfaceContaminationLayerType"/>
+	<xs:complexType name="SurfaceContaminationLayerType">
+		<xs:annotation>
+			<xs:documentation>One layer of a single contaminant on a runway surface area, with its position in the stack of layers and its depth. Adapted from the AIXM SurfaceContaminationLayer. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="layerOrder" type="pixm:NoSequenceType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The position of the layer in the stack, counted upward from the runway surface: 1 is the layer in contact with the surface, 2 the layer on top of it, and so on. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="contaminant" type="pixm:CodeGRFContaminantType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The type of contaminant forming the layer (AIXM: type). [Doc 9981]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="depth" type="pixm:ValDepthType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The mean depth of the layer. Reported only for contaminants for which depth is assessed; otherwise absent or nilReason. TODO(VERIFY) which contaminants. [Doc 9981]</xs:documentation></xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="RunwayContamination" type="pixm:RunwayContaminationType"/>
+	<xs:complexType name="RunwayContaminationType">
+		<xs:annotation>
+			<xs:documentation>The condition of a runway as a whole: cleared dimensions, snowbanks and further clearance information. Adapted from the AIXM RunwayContamination. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="clearedLength" type="pixm:ValDistanceType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The length of runway cleared of contaminant. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="clearedWidth" type="pixm:ValDistanceType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The width of runway cleared, to which the runway condition codes apply when less than the published width. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="clearedSide" type="pixm:CodeRunwaySideType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The side of the runway centerline on which the cleared width lies when it is not centered, seen in the runway direction assessed. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="criticalRidge" type="pixm:RidgeType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation><xs:documentation>A snowbank or ridge of contaminant along the runway that may affect operations. Unordered. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<!-- Decided (B6, CCB 2026-12-06): kept from AIXM, optional, whole runway only.
+			     furtherClearanceTime is a full date and time (AIXM: time of day only). -->
+			<xs:element name="furtherClearanceTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>UTC date and time by which further clearance is expected to be completed. A full date and time, unlike the AIXM time of day, so that a clearance ending after midnight is unambiguous. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="furtherTotalClearance" type="pixm:CodeYesNoType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>Whether the further clearance will cover the full runway length and width (YES) or not (NO). [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="nextObservationTime" type="pixm:DateTimeType" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>UTC date and time of the next planned assessment. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="Ridge" type="pixm:RidgeType"/>
+	<xs:complexType name="RidgeType">
+		<xs:annotation>
+			<xs:documentation>A snowbank or ridge of contaminant alongside the runway. Adapted from the AIXM Ridge. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="side" type="pixm:CodeRunwaySideType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The side of the runway on which the ridge lies, seen in the runway direction assessed. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="distanceFromCenterline" type="pixm:ValDistanceType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The lateral distance from the runway centerline to the ridge. [AIXM 5.1.1]</xs:documentation></xs:annotation>
+			</xs:element>
+			<xs:element name="height" type="pixm:ValDepthType" nillable="true" minOccurs="0" maxOccurs="1">
+				<xs:annotation><xs:documentation>The height of the ridge above the runway surface (AIXM: depth). [AIXM 5.1.1]</xs:documentation></xs:annotation>
 			</xs:element>
 		</xs:sequence>
 	</xs:complexType>
