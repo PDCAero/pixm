@@ -189,14 +189,46 @@ Instance:
 The abstract substitution heads are `pixm:AbstractPIXMFeature` (in
 `gml:AbstractFeature`) and `pixm:AbstractPIXMTimeSlice` (in `gml:AbstractTimeSlice`).
 
-## 6. Reference to an external AIXM feature
+## 6. Feature property: inline or by reference
+
+A property whose value is a whole feature uses a `…PropertyType` that follows the GML 3.2
+property pattern (`gml:FeaturePropertyType`): it either contains the feature or carries an
+`xlink:href` to it, in the same document or another one. Exactly one of the two is given
+(not checkable in XSD; Schematron rule TODO(CCB)). DEC-0012.
+
+```xml
+<xs:complexType name="ObstaclePropertyType">
+  <xs:annotation><xs:documentation>A property whose value is an Obstacle feature, given either inline … or by reference … [GML 3.2] [PIXM]</xs:documentation></xs:annotation>
+  <xs:sequence minOccurs="0" maxOccurs="1">
+    <xs:element ref="pixm:Obstacle" minOccurs="1" maxOccurs="1"/>
+  </xs:sequence>
+  <xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  <xs:attributeGroup ref="gml:AssociationAttributeGroup"/>
+</xs:complexType>
+```
+
+Instance, inline and by reference:
+
+```xml
+<pixm:sourceObstacle>
+  <pixm:Obstacle gml:id="obs_06_034038">…</pixm:Obstacle>
+</pixm:sourceObstacle>
+
+<pixm:sourceObstacle xlink:href="#obs_06_034038"/>
+```
+
+Data held in a non-PIXM file is linked through geometry, not through the feature
+property: the PIXM feature stays in the document and its `gml:SurfacePropertyType` (or
+curve or point) property carries the `xlink:href` to the external geometry.
+
+## 7. Reference to an external AIXM feature
 
 Target pattern for replacing the AIXM import (known defect). To be designed and
 approved on the `known-defects` branch; shape will be an xlink reference to the
 AIXM feature identifier plus an optional human-readable designator.
 `TODO(CCB)`: confirm final structure.
 
-## 7. Checklist for a new or touched element
+## 8. Checklist for a new or touched element
 
 - Named, global type; correct family pattern (§1–§5).
 - `xs:documentation` on the type, each property and each literal, ending with a source tag.

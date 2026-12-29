@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Purpose:   An obstacle sent on its own, with its position: a fence near runway 01R.
+  Scenario:  Example 5 - Standalone Data Blocks (principle 4: a block is interpretable on its own).
+  PIXM:      0.5
+  Exercises: Obstacle, ObstacleTimeSlice, location (ElevatedPoint).
+  Data:      Illustrative only, taken from obstacle 06-034038 at a real aerodrome (KSFO) in
+             Example 1 (source: SFO ADIP pull, June 2025). Not for operational use.
+             The source gave the position as a 3D point (latitude, longitude, elevation of the
+             top); here the top elevation is amslHeight and the point is 2D. The identifier
+             codeSpace is illustrative.
+-->
+<pixm:Obstacle xmlns:pixm="http://www.pixm.aero/schema/0.5"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd"
+    gml:id="obs_06_034038">
+    <gml:identifier codeSpace="urn:x-example:obstacle">06-034038</gml:identifier>
+    <pixm:timeSlice>
+        <pixm:ObstacleTimeSlice gml:id="obs_06_034038_ts1">
+            <gml:validTime>
+                <gml:TimePeriod gml:id="obs_06_034038_tp1">
+                    <gml:beginPosition>2025-06-01T00:00:00Z</gml:beginPosition>
+                    <gml:endPosition indeterminatePosition="unknown"/>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <pixm:interpretation>BASELINE</pixm:interpretation>
+            <pixm:sequenceNumber>1</pixm:sequenceNumber>
+            <pixm:source>SFO ADIP Pull JUN25</pixm:source>
+            <pixm:aglHeight uom="FT">4</pixm:aglHeight>
+            <pixm:amslHeight uom="FT">15</pixm:amslHeight>
+            <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+            <pixm:name>06-034038</pixm:name>
+            <pixm:studyNumber>N/A</pixm:studyNumber>
+            <pixm:type>FENCE</pixm:type>
+            <pixm:verticalAccuracy uom="FT">3</pixm:verticalAccuracy>
+            <pixm:location>
+                <pixm:point>
+                    <gml:Point gml:id="obs_06_034038_pt" srsName="urn:ogc:def:crs:EPSG::4326">
+                        <gml:pos>37.62856390 -122.36626110</gml:pos>
+                    </gml:Point>
+                </pixm:point>
+            </pixm:location>
+        </pixm:ObstacleTimeSlice>
+    </pixm:timeSlice>
+</pixm:Obstacle>

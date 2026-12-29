@@ -11,6 +11,18 @@ PIXM does not import these AIXM types; it adapts them (DEC-0001, DEC-0004, DEC-0
 | `pixm:…/aerodromeDesignator` | `aixm:AirportHeliportTimeSlice/aixm:designator` | equivalent | Carried as a designator, not a reference to the AIXM feature. | DEC-0004 |
 | `pixm:…/runwayDirectionDesignator` | `aixm:RunwayDirectionTimeSlice/aixm:designator` | equivalent | `pixm:TextDesignatorType` has the same facets as `aixm:TextDesignatorType`. | DEC-0004 |
 
+## Obstacle location (DEC-0008, DEC-0009, DEC-0010)
+| PIXM element | Source element path | Relationship | Notes | Decision |
+|---|---|---|---|---|
+| `pixm:ObstacleTimeSlice/surfaceExtent` | `aixm:VerticalStructurePart/aixm:horizontalProjection_surfaceExtent` | partial | GML surface, not an AIXM `ElevatedSurface`; heights in `aglHeight` / `amslHeight`. | DEC-0009 |
+| `pixm:ObstacleTimeSlice/linearExtent` | `aixm:VerticalStructurePart/aixm:horizontalProjection_linearExtent` | partial | GML curve (2D), not an AIXM `ElevatedCurve`; heights in `aglHeight` / `amslHeight`. | DEC-0010 |
+| `pixm:ObstacleTimeSlice/location` | `aixm:VerticalStructurePart/aixm:horizontalProjection_location` | partial | PIXM obstacles have no parts; location is on the time slice. PIXM `location/elevation` is the ground at the base (top is `amslHeight`); AIXM meaning TODO(VERIFY). | DEC-0008 |
+
+## Performance runway outline (DEC-0011)
+| PIXM element | Source element path | Relationship | Notes | Decision |
+|---|---|---|---|---|
+| `pixm:PerformanceRunwayTimeSlice/surfaceExtent` | `aixm:RunwayElement/aixm:extent` | partial | GML surface, not an AIXM `ElevatedSurface`; one outline for the runway direction, not per runway element. | DEC-0011 |
+
 ## Runway reference points (DEC-0005)
 | PIXM element | Source element path | Relationship | Notes | Decision |
 |---|---|---|---|---|
@@ -43,37 +55,11 @@ PIXM does not import these AIXM types; it adapts them (DEC-0001, DEC-0004, DEC-0
 | `pixm:BearingStrength/maximumTirePressure` | `aixm:SurfaceCharacteristics/aixm:maxTyrePressurePCN` | equivalent | `pixm:CodeTirePressureCategoryType` = `aixm:CodePCNTyrePressureType` (W, X, Y, Z), closed. | DEC-0005 |
 | `pixm:BearingStrength/evaluationMethod` | `aixm:SurfaceCharacteristics/aixm:evaluationMethodPCN` | equivalent | `pixm:CodePavementEvaluationMethodType` = `aixm:CodePCNMethodType` (TECH, ACFT), closed. | DEC-0005 |
 
-## Vertical structures and temporary obstructions (DEC-0006)
-AIXM paths verified against the cached AIXM 5.1.1 XSD on 2026-12-06. The same
-AIXM structure is used to encode obstacles in digital NOTAM; that use of it is
-TODO(VERIFY) against the digital NOTAM event specification.
-
+## Obstacle source (DEC-0012)
 | PIXM element | Source element path | Relationship | Notes | Decision |
 |---|---|---|---|---|
-| `pixm:VerticalStructure` | `aixm:VerticalStructure` | partial | No `marker`; parts embedded as data blocks; adds `aeronauticalStudy`. | DEC-0006 |
-| `pixm:VerticalStructureTimeSlice/name` | `aixm:VerticalStructureTimeSlice/aixm:name` | equivalent | `pixm:TextNameType` has the facets of `aixm:TextNameType`. | DEC-0006 |
-| `…/type`, `lighted`, `markingICAOStandard`, `group`, `length`, `width`, `radius`, `lightingICAOStandard`, `synchronisedLighting` | `aixm:VerticalStructureTimeSlice/aixm:` (same names) | equivalent | | DEC-0006 |
-| `pixm:VerticalStructureTimeSlice/part` | `aixm:VerticalStructureTimeSlice/aixm:part` | equivalent | | DEC-0006 |
-| `pixm:VerticalStructurePart` | `aixm:VerticalStructurePart` | partial | No `constructionStatus`, `markingPattern`, `markingFirstColour`, `markingSecondColour`, `visibleMaterial`, `lighting`, `annotation`. Elevation, datum and accuracy are on the part, not on the geometry. | DEC-0006 |
-| `pixm:VerticalStructurePart/designator`, `type`, `mobile`, `frangible` | `aixm:VerticalStructurePart/aixm:` (same names) | equivalent | | DEC-0006 |
-| `pixm:VerticalStructurePart/location` | `aixm:VerticalStructurePart/aixm:horizontalProjection_location` | partial | GML point; AIXM `ElevatedPoint` elevation, datum and accuracies map to the part properties below. | DEC-0006 |
-| `pixm:VerticalStructurePart/linearExtent` | `aixm:VerticalStructurePart/aixm:horizontalProjection_linearExtent` | partial | GML curve; as above (`aixm:ElevatedCurve`). | DEC-0006 |
-| `pixm:VerticalStructurePart/surfaceExtent` | `aixm:VerticalStructurePart/aixm:horizontalProjection_surfaceExtent` | partial | GML surface; as above (`aixm:ElevatedSurface`). | DEC-0006 |
-| `pixm:VerticalStructurePart/aglHeight` | `aixm:VerticalStructurePart/aixm:verticalExtent` | equivalent | Meaning of `verticalExtent` as height above ground: TODO(VERIFY). | DEC-0006 |
-| `pixm:VerticalStructurePart/amslHeight` | `aixm:Elevated…/aixm:elevation` (of the part's geometry) | equivalent | | DEC-0006 |
-| `pixm:VerticalStructurePart/verticalDatum` | `aixm:Elevated…/aixm:verticalDatum` | equivalent | | DEC-0006 |
-| `pixm:VerticalStructurePart/horizontalAccuracy` | `aixm:Elevated…/aixm:horizontalAccuracy` | equivalent | | DEC-0006 |
-| `pixm:VerticalStructurePart/verticalAccuracy` | `aixm:VerticalStructurePart/aixm:verticalExtentAccuracy`, `aixm:Elevated…/aixm:verticalAccuracy` | broader | One PIXM accuracy for all heights and elevations of the part. | DEC-0006 |
-| `pixm:VerticalStructurePart/schedule` | `aixm:VerticalStructurePart/aixm:timeInterval` | partial | See `Timesheet`. | DEC-0006 |
-| `pixm:Timesheet` | `aixm:Timesheet` | narrower | `day`, `dayTil`, `startTime`, `endTime`, `excluded` only; `timeReference` fixed to UTC; no dates, events or daylight saving. | DEC-0006 |
-| `pixm:CodeDayType` | `aixm:CodeDayType` | narrower | MON–SUN and ANY only; closed. | DEC-0006 |
-
-## No AIXM equivalent (DEC-0006)
-| PIXM element | Source element path | Relationship | Notes | Decision |
-|---|---|---|---|---|
-| `pixm:VerticalStructurePart/groundElevation`, `highestPoint` | — | none | | DEC-0006 |
-| `pixm:AeronauticalStudyReference`, `pixm:VerticalStructureTimeSlice/aeronauticalStudy` | — | none | | DEC-0006 |
-| `pixm:TemporaryObstructionNotification` | — | none | Nearest AIXM concept: a digital NOTAM event creating a `VerticalStructure`. | DEC-0006 |
+| `pixm:VerticalStructurePropertyType` | `aixm:VerticalStructurePropertyType` | partial | AIXM gives the vertical structure by reference only; PIXM allows inline or by reference (GML 3.2 property pattern). | DEC-0012 |
+| `pixm:ObstaclePropertyType` | `aixm:VerticalStructurePropertyType` | partial | Targets a PIXM `Obstacle`, not an AIXM vertical structure; inline or by reference. | DEC-0012 |
 
 ## No AIXM equivalent
 | PIXM element | Source element path | Relationship | Notes | Decision |
