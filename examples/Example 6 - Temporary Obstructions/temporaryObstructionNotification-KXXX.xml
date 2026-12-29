@@ -7,16 +7,16 @@
              1. A tower crane (point, mobile), raised on weekdays only, with an FAA aeronautical study.
              2. A temporary power line in two spans (line parts), with the highest point of each span.
              3. A soil stockpile (polygon), not lighted.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: TemporaryObstructionNotification, VerticalStructure, VerticalStructurePart,
              Timesheet, AeronauticalStudyReference.
   Data:      Fictional aerodrome (KXXX), positions, heights and study identifier.
              Not for operational use.
 -->
-<pixm:TemporaryObstructionNotification xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:TemporaryObstructionNotification xmlns:pixm="http://www.pixm.aero/schema/0.9"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Messages.xsd"
     gml:id="ton_KXXX">
     <pixm:timeSlice>
         <pixm:TemporaryObstructionNotificationTimeSlice gml:id="ton_KXXX_ts1">

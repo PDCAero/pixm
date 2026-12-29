@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-          targetNamespace="http://www.pixm.aero/schema/0.5"
-           xmlns="http://www.pixm.aero/schema/0.5"
-           xmlns:pixm="http://www.pixm.aero/schema/0.5"
+          targetNamespace="http://www.pixm.aero/schema/0.9"
+           xmlns="http://www.pixm.aero/schema/0.9"
+           xmlns:pixm="http://www.pixm.aero/schema/0.9"
            xmlns:gml="http://www.opengis.net/gml/3.2"
            elementFormDefault="qualified"
-           version="0.5">
+           version="0.9">
   <xs:import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
   <xs:include schemaLocation="PIXM_Codelists.xsd"/>
   <xs:complexType name="CodeACorECSBleedType">
@@ -951,24 +951,24 @@
 	</xs:complexType>
   <xs:complexType name="AirspeedType">
     <xs:annotation>
-        <xs:documentation>A complex type representing airspeed data, including the type of airspeed, a descriptive name, and the speed value with units.</xs:documentation>
+        <xs:documentation>A complex type representing airspeed data, including the type of airspeed, a descriptive name, and the speed value with units. [PIXM]</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-        <xs:element name="airspeedType" type="pixm:CodeAirspeedType" minOccurs="1">
+        <xs:element name="airspeedType" type="pixm:CodeAirspeedType" nillable="true" minOccurs="1" maxOccurs="1">
             <xs:annotation>
-                <xs:documentation>Indicates the type of airspeed (e.g., CAS, TAS, IAS, EAS).</xs:documentation>
+                <xs:documentation>Indicates the type of airspeed (e.g., CAS, TAS, IAS, EAS). [PIXM]</xs:documentation>
             </xs:annotation>
         </xs:element>
         
-        <xs:element name="speedName" type="xs:string" minOccurs="0">
+        <xs:element name="speedName" type="xs:string" minOccurs="0" maxOccurs="1">
             <xs:annotation>
-                <xs:documentation>A descriptive name for the specific airspeed value.</xs:documentation>
+                <xs:documentation>A descriptive name for the specific airspeed value. [PIXM]</xs:documentation>
             </xs:annotation>
         </xs:element>
         
-        <xs:element name="valSpeed" type="pixm:ValSpeedType" minOccurs="1">
+        <xs:element name="valSpeed" type="pixm:ValSpeedType" nillable="true" minOccurs="1" maxOccurs="1">
             <xs:annotation>
-                <xs:documentation>The numerical value of the speed along with its unit of measure.</xs:documentation>
+                <xs:documentation>The numerical value of the speed along with its unit of measure. [PIXM]</xs:documentation>
             </xs:annotation>
         </xs:element>
     </xs:sequence>
@@ -985,4 +985,49 @@
         <xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
     </xs:restriction>
 </xs:simpleType>
+
+  <!-- DEC-0006: GRF runway condition reporting (moved from docs/proposals/grf, DEC-0014). -->
+  <xs:complexType name="CodeRunwayThirdType">
+    <xs:annotation>
+      <xs:documentation>A third of the runway length, with an optional reason when the value is missing. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="pixm:CodeRunwayThirdBaseType">
+        <xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="CodeRunwayConditionType">
+    <xs:annotation>
+      <xs:documentation>A runway condition code (RWYCC), with an optional reason when the value is missing. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="pixm:CodeRunwayConditionBaseType">
+        <xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="CodeContaminantCoverageType">
+    <xs:annotation>
+      <xs:documentation>A contaminant coverage band, with an optional reason when the value is missing. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="pixm:CodeContaminantCoverageBaseType">
+        <xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="CodeGRFContaminantType">
+    <xs:annotation>
+      <xs:documentation>A GRF runway surface contaminant type, with an optional reason when the value is missing. [Doc 9981]</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="pixm:CodeGRFContaminantBaseType">
+        <xs:attribute name="nilReason" type="gml:NilReasonEnumeration"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
 </xs:schema>

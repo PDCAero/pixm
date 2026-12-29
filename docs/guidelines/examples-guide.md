@@ -14,7 +14,7 @@ Every example starts with a comment like:
 <!--
   Purpose:   Takeoff request for runway 28R, baseline configuration.
   Scenario:  Example 1 - Airspace Coordination - Takeoff.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: TakeoffRequest, TakeoffRunwaySettings, TakeoffEnvironmentalSettings.
   Data:      Illustrative only, based on a real aerodrome. Not for operational use.
   Mapping:   (optional) legacy source fields → PIXM elements, e.g. TOLD card or SNOWTAM.
@@ -23,7 +23,8 @@ Every example starts with a comment like:
 
 ## Content
 - Use `uom` on every measure that has one.
-- Use `nilReason` to show a deliberately absent value; never sentinel values.
+- Show a deliberately absent value with `xsi:nil="true"` and `nilReason` (a measure keeps
+  its `uom`); never sentinel values or an empty element.
 - Keep at least one example that sends a single block on its own (e.g. only an
   aircraft configuration) to show the block is interpretable without a parent.
 - When a value comes from a legacy or operational format (TOLD card, SNOWTAM),
@@ -31,7 +32,7 @@ Every example starts with a comment like:
 
 ## schemaLocation
 Point at the schema by a path relative to the example file (e.g.
-`../../schema/0.5/PIXM_Features.xsd`) and at external schemas by their official
+`../../schema/0.9/PIXM_Features.xsd`) and at external schemas by their official
 online URL. `tools/validate.py` resolves both.
 
 ## Validation

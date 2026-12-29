@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  DRAFT FOR CCB DISCUSSION - validates against the draft PIXM_GRF_Proposal.xsd only.
   Purpose:   A GRF runway condition report for runway 28 sent on its own as a notification:
              RWYCC 5/3/3; wet on the first third, wet snow 3 mm on the second third, and
              dry snow 2 mm on top of compacted snow (two layers) on the last third;
              cleared width 40 m, further clearance by 06:30 UTC.
-  Scenario:  GRF proposal prototype (docs/proposals/grf/README.md).
-  PIXM:      0.5 + GRF draft
+  Scenario:  Example 7 - GRF Runway Condition Reporting (DEC-0006).
+  PIXM:      0.9
   Exercises: GRFRunwayConditionNotification, GRFRunwayConditionReport, RunwayContamination,
              RunwaySectionContamination, SurfaceContaminationLayer.
   Data:      Illustrative only, not a real aerodrome (LXXX). Conditions and identifiers
              are fictional. Not for operational use.
+  Changed:   The prototype also gave a runway condition code (3), contaminant (WET_SNOW)
+             and depth (3 mm) for the whole runway; removed, as the schema has no
+             whole-runway condition (open question 14). The thirds carry these values.
 -->
-<pixm:GRFRunwayConditionNotification xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:GRFRunwayConditionNotification xmlns:pixm="http://www.pixm.aero/schema/0.9"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../PIXM_GRF_Proposal.xsd"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Messages.xsd"
     gml:id="grf_28">
     <pixm:timeSlice>
         <pixm:GRFRunwayConditionNotificationTimeSlice gml:id="grf_28_ts1">
@@ -38,9 +40,6 @@
 
                 <!-- Whole runway contamination example-->
                 <pixm:runwayContamination>
-                    <pixm:runwayConditionCode>3</pixm:runwayConditionCode>
-                    <pixm:contaminant>WET_SNOW</pixm:contaminant>
-                    <pixm:depth uom="MM">3</pixm:depth>
                     <pixm:clearedWidth uom="M">40</pixm:clearedWidth>
                     <pixm:furtherClearanceTime>2026-12-15T06:30:00Z</pixm:furtherClearanceTime>
                     <pixm:furtherTotalClearance>YES</pixm:furtherTotalClearance>

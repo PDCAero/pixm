@@ -2,7 +2,45 @@
 
 One line per change to the schema or examples. Format: `docs/process/ccb-process.md` §3.
 
-## 0.5 (unreleased)
+## 0.9 (unreleased)
+
+0.5 was never released; its entries below are part of 0.9. Namespace and schema folder renamed 0.5 → 0.9 on 2026-12-29.
+
+### 2026-12-29 — 0.9 migration step 4: namespace and folder renamed 0.5 → 0.9 (DEC-0014)
+- CHANGE  all schema files: namespace `http://www.pixm.aero/schema/0.5` → `http://www.pixm.aero/schema/0.9`; `version="0.5"` → `version="0.9"`; folder `schema/0.5/` → `schema/0.9/`. Compat: breaking (every instance must use the new namespace). Ref: DEC-0014.
+- CHANGE  examples (all 33): namespace, `xsi:schemaLocation` (`../../schema/0.9/…`) and header `PIXM: 0.9`. All validate. Compat: none. Ref: DEC-0014.
+- DOC     tools: `validate.py`, `schema_cache.py`, `README.md` and the 1,614 `lint-baseline.json` entries point at `schema/0.9/` (no entry added or removed). Compat: none.
+- DOC     CLAUDE.md §3.1 and §9, `README.md`, `schema/README.md`, `examples-guide.md`, `aixm-5.1.1.md` title, `open.md` #4: version 0.9. Decision records and this change log keep 0.5 where they describe the past. Compat: none.
+
+### 2026-12-29 — 0.9 migration step 3: GRF runway condition reporting moved into the schema (DEC-0006, DEC-0014)
+- ADD     PIXM_Codelists, PIXM_DataTypes: `CodeRunwayThird`, `CodeRunwayCondition` (RWYCC 6 to 0), `CodeContaminantCoverage` (coverage bands) and `CodeGRFContaminant` (single GRF contaminants), each as `…BaseType` + `…Type`. Compat: none. Ref: DEC-0006.
+- ADD     PIXM_Features: data blocks `GRFRunwayConditionReport`, `RunwayContamination`, `RunwaySectionContamination`, `SurfaceContaminationLayer`, `Ridge`. Compat: none. Ref: DEC-0006.
+- ADD     PIXM_Features: `PerformanceRunwayTimeSliceType/grfRunwayConditionReport` (0..1), after `contamDefinition`; both optional (B8). Compat: none. Ref: DEC-0006.
+- ADD     PIXM_Messages: `GRFRunwayConditionNotification` (notification), `RunwayContaminationClearanceRequest` (request) and the block `MinimumRunwayClearance`. Compat: none. Ref: DEC-0006.
+- CHANGE  (relative to the prototype) value properties of the moved types are `nillable="true"` (S16 rule); content otherwise unchanged. Compat: none. Ref: DEC-0014.
+- ADD     examples: `Example 7 - GRF Runway Condition Reporting/` with `grfRunwayConditionNotification-RWY-28.xml`, `performanceRunway-LXXX-28-SCAP-and-GRF.xml` and `runwayContaminationClearanceRequest-RWY-28.xml`, moved from `docs/proposals/grf/examples/` and pointed at the schema. All validate. Compat: none. Ref: DEC-0006.
+- FIX     examples (GRF performance runway): `aerodromeDesignator` `lxxx` → `LXXX`. Compat: none.
+- REMOVE  examples (GRF notification): whole-runway `runwayConditionCode`, `contaminant` and `depth` on `runwayContamination` (not in the schema; open question 14). Listed in the file header. Compat: none. Ref: DEC-0014.
+- REMOVE  docs: `docs/proposals/grf/` (prototype XSD, README, examples). Concept mapping and prototype decisions A1–A6, B6 moved to DEC-0006; open points to DEC-0006 "Still open". Compat: none. Ref: DEC-0014.
+- DOC     mapping `aixm-5.1.1.md`: GRF section (verified against the cached AIXM 5.1.1 XSD) and no-equivalent rows. `schema/README.md`, `open.md` #14, DEC-0006 (implementation), DEC-0014 decision 9 updated. Compat: none.
+
+### 2026-12-29 — 0.9 migration step 2: value properties nillable (known defect S16, DEC-0014)
+- CHANGE  PIXM_Features (448), PIXM_Messages (14), PIXM_DataTypes (2): `nillable="true"` added to all 464 property elements typed with a `Code…Type`, `Val…Type` or `Text…Type` (79 types, all carrying `nilReason`). A missing value is now valid as `<x xsi:nil="true" nilReason="…"/>`; a measure keeps its required `uom`. Types, multiplicities and meanings unchanged; existing instances stay valid (known defect S16). Compat: none. Ref: DEC-0014.
+- CHANGE  examples (28R TR0 response): `firstSegLimitWeight` and `secondSegLimitWeight`, omitted in the 0.5 rewrite because empty values did not validate, restored as `xsi:nil="true" nilReason="unknown" uom="LB"`; header updated. Validates. Compat: none. Ref: DEC-0014.
+- DOC     `xsd-patterns.md` §5: nillable value properties and the nil form; §8 checklist item. `examples-guide.md`: how to write a missing value. DEC-0014: decision 8 (a nil measure keeps its `uom`). Known defect S16 removed (fixed). Compat: none.
+
+### 2026-12-29 — 0.9 migration step 1: known defects S4, S6, S7, S8, S11 (DEC-0014)
+- FIX     PIXM_Features: `PerformanceProfile` element given `substitutionGroup="pixm:AbstractPIXMFeature"` (was missing; known defect S4). Compat: none. Ref: DEC-0014.
+- CHANGE  PIXM_Measures: `uom` optional → required on the 14 measure types that had one (`ValAngleType`, `ValBearingType`, `ValBrakeEnergyType`, `ValDepthType`, `ValDistanceType`, `ValDistanceSignedType`, `ValDistanceVerticalType`, `ValDurationType`, `ValFLType`, `ValPressureType`, `ValSpeedType`, `ValTemperatureType`, `ValThrustSettingType`, `ValWeightType`) (known defect S6). Compat: breaking (a value without `uom` is now invalid). Ref: DEC-0001, DEC-0014.
+- ADD     PIXM_UoM: `UomSlopeType`, closed unit list with one literal, `PERCENT` (known defect S7). Compat: none. Ref: DEC-0014.
+- CHANGE  PIXM_Measures: `ValSlopeType` gets a required `uom` (`pixm:UomSlopeType`) and `ValRunwayEntryAngleType` a required `uom` (`pixm:UomAngleType`); neither had one (known defect S7). Compat: breaking. Ref: DEC-0014.
+- REMOVE  PIXM_Measures: `ValMagneticVariationBaseType`, `ValMagneticVariationType`, `ValMagneticVariationChangeBaseType`, `ValMagneticVariationChangeType` (unused; known defect S7). Compat: breaking (for any user of the types; no PIXM property used them). Ref: DEC-0014.
+- DOC     PIXM_Measures: every base and measure type defined; `ValFrictionType`, `ValMuType`, `ValPCNType`, `ValPercentType` say "dimensionless" and state their range (known defect S8). TODO(CCB) on the degree ranges of the angle types with `uom` RAD; TODO(VERIFY) on `FLOOR` / `CEILING`, the FL and SM scales, and the runway entry angle reference. Compat: none. Ref: DEC-0014.
+- DOC     PIXM_Features: `fixedGradientLossValue` scale is percent (`uom` PERCENT); TODO(CCB) closed and DEC-0010 open item closed. Compat: none. Ref: DEC-0014.
+- CHANGE  examples: `uom="PERCENT"` added to the 65 slope and gradient values (`asdaSlope`, `todaSlope`, `ldaSlope`, climb gradients, `fixedGradientLossValue` 0.4 and others) in the 16 Example 1 requests and responses and `zrh_phased_obstacles.xml`. All validate. Compat: none. Ref: DEC-0014.
+- FIX     PIXM_AbstractGML_ObjectTypes, PIXM_DataTypes, PIXM_Features: `minOccurs` / `maxOccurs` made explicit on the 47 element declarations that relied on the defaults (known defect S11); multiplicities unchanged. Compat: none.
+- DOC     PIXM_AbstractGML_ObjectTypes, PIXM_Features: definitions added to `featureMetadata`, `timeSliceMetadata`, `messageMetadata` and the properties of `ContaminationTimeSliceType` (6), `LandingWeightLimitResultTimeSliceType` (12), `ObstacleAccountabilitySplayTimeSliceType` (4 + the 2 surface extents) and `PerformanceObstacleSetTimeSliceType` (3); source tags added to `AirspeedType` (fix on touch). TODO(CCB) notes on unclear meanings, abbreviated names and directly used XSD or GML types (S10). Compat: none.
+- DOC     tools/lint-baseline.json: 144 entries removed (fixed). decisions: DEC-0014 added. Known defects S4, S6, S7, S8, S11 removed (fixed). Compat: none.
 
 ### 2026-12-29 — Repair of the update-examples-to-v09 merge; temporary obstructions renumbered DEC-0013
 - FIX     PIXM_Features: duplicate declarations of `VerticalStructureType` and `VerticalStructureTimeSlicePropertyType` removed. Merge d8c7137 kept the old, undocumented pair beside the documented pair from the temporary-obstruction change, and the schema did not compile. The documented pair is kept. Compat: none.

@@ -44,7 +44,7 @@ What already exists and what has been decided. Where another rule in this file
 conflicts with this section, this section wins.
 
 ### 3.1 Status
-- PIXM version: **0.5 (pre-release)**. Namespace: `http://www.pixm.aero/schema/0.5`, prefix `pixm:`.
+- PIXM version: **0.9 (pre-release)**. Namespace: `http://www.pixm.aero/schema/0.9`, prefix `pixm:`.
 - Until 1.0, breaking changes are permitted but every one is recorded in the
   change log (§4.5). The deprecation process (§6.4) applies from 1.0 onwards.
 
@@ -257,7 +257,7 @@ Procedures and table formats: `docs/process/traceability.md`.
 
 ## 9. Repository layout
     CLAUDE.md
-    schema/0.5/          PIXM_*.xsd (current version)
+    schema/0.9/          PIXM_*.xsd (current version)
     rules/               Schematron business rules
     examples/            Example instances, one folder per scenario
     tools/               validate.py, fetch_schemas.py, lint baseline, README

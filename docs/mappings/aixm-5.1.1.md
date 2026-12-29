@@ -1,4 +1,4 @@
-# Mapping: PIXM 0.5 ↔ AIXM 5.1.1
+# Mapping: PIXM 0.9 ↔ AIXM 5.1.1
 
 Procedure: `docs/process/traceability.md` §2. Source element paths verified
 against the AIXM 5.1.1 XSD (`https://aixm.aero/schema/5.1.1/`) on 2026-11-21.
@@ -86,6 +86,33 @@ TODO(VERIFY) against the digital NOTAM event specification.
 | `pixm:Timesheet` | `aixm:Timesheet` | narrower | `day`, `dayTil`, `startTime`, `endTime`, `excluded` only; `timeReference` fixed to UTC; no dates, events or daylight saving. | DEC-0013 |
 | `pixm:CodeDayType` | `aixm:CodeDayType` | narrower | MON–SUN and ANY only; closed. | DEC-0013 |
 
+## GRF runway condition reporting (DEC-0006)
+Verified against the cached AIXM 5.1.1 XSD on 2026-12-29. In AIXM, `RunwayContamination` and
+`RunwaySectionContamination` are features that share `SurfaceContaminationPropertyGroup`;
+in PIXM they are data blocks inside one `GRFRunwayConditionReport`.
+| PIXM element | Source element path | Relationship | Notes | Decision |
+|---|---|---|---|---|
+| `pixm:GRFRunwayConditionReport` | `aixm:RunwayContamination` + `aixm:RunwaySectionContamination` | partial | One block for one runway direction: header, whole-runway part, up to three thirds. | DEC-0006 |
+| `pixm:GRFRunwayConditionReport/observationTime` | `aixm:RunwayContaminationTimeSlice/aixm:observationTime` | equivalent | Once per report, not per part. | DEC-0006 |
+| `pixm:RunwayContamination` | `aixm:RunwayContamination` | partial | No `furtherClearanceLength`, `furtherClearanceWidth`, `clearedLengthBegin`, `obscuredLightsSide`, `taxiwayAvailable`, `apronAvailable`; no surface condition (RWYCC, layers) for the whole runway (open question 14). | DEC-0006 |
+| `pixm:RunwayContamination/clearedLength`, `clearedWidth` | `aixm:RunwayContaminationTimeSlice/aixm:clearedLength`, `aixm:clearedWidth` | equivalent | | DEC-0006 |
+| `pixm:RunwayContamination/clearedSide` | `aixm:RunwayContaminationTimeSlice/aixm:clearedSide` | narrower | `pixm:CodeRunwaySideType` (LEFT, RIGHT); `aixm:CodeSideType` also has BOTH. | DEC-0006 |
+| `pixm:RunwayContamination/criticalRidge` | `aixm:RunwayContaminationTimeSlice/aixm:criticalRidge` | equivalent | | DEC-0006 |
+| `pixm:RunwayContamination/furtherClearanceTime` | `aixm:RunwayContaminationTimeSlice/aixm:furtherClearanceTime` | partial | Full UTC date and time; AIXM `aixm:TimeType` is a time of day. | DEC-0006 (B6) |
+| `pixm:RunwayContamination/furtherTotalClearance`, `nextObservationTime` | `aixm:RunwayContaminationTimeSlice/aixm:furtherTotalClearance`, `aixm:nextObservationTime` | equivalent | Whole runway only. | DEC-0006 (B6) |
+| `pixm:RunwaySectionContamination` | `aixm:RunwaySectionContamination` | narrower | Thirds only; no friction (B5) or obscured lights. | DEC-0006 |
+| `pixm:RunwaySectionContamination/section` | `aixm:RunwaySectionContaminationTimeSlice/aixm:section` | narrower | `FIRST`, `SECOND`, `THIRD` correspond to AIXM `1_THIRD`, `2_THIRD`, `3_THIRD`; other AIXM sections not used. | DEC-0006 |
+| `pixm:RunwaySectionContamination/layer` | `aixm:RunwaySectionContaminationTimeSlice/aixm:layer` | equivalent | | DEC-0006 (B3) |
+| `pixm:RunwaySectionContamination/proportion` | `aixm:RunwaySectionContaminationTimeSlice/aixm:proportion` | partial | Coverage band (`pixm:CodeContaminantCoverageType`), not `aixm:ValPercentType`. | DEC-0006 (B11) |
+| `pixm:SurfaceContaminationLayer` | `aixm:SurfaceContaminationLayer` | partial | No `extent` or `annotation`; adds `depth`. | DEC-0006 (B3) |
+| `pixm:SurfaceContaminationLayer/layerOrder` | `aixm:SurfaceContaminationLayer/aixm:layerOrder` | equivalent | Numbering direction TODO(VERIFY) against AIXM guidance. | DEC-0006 |
+| `pixm:SurfaceContaminationLayer/contaminant` | `aixm:SurfaceContaminationLayer/aixm:type` | partial | GRF list `pixm:CodeGRFContaminantType`, not `aixm:CodeContaminationType`; literal correspondence TODO(VERIFY). | DEC-0006 (B3) |
+| `pixm:SurfaceContaminationLayer/depth` | `aixm:RunwaySectionContaminationTimeSlice/aixm:depth` | partial | Per layer in PIXM, per contamination in AIXM (intentional deviation). | DEC-0006 (B3a) |
+| `pixm:Ridge` | `aixm:Ridge` | partial | No `annotation`. | DEC-0006 |
+| `pixm:Ridge/side` | `aixm:Ridge/aixm:side` | narrower | See `clearedSide`. | DEC-0006 |
+| `pixm:Ridge/distanceFromCenterline` | `aixm:Ridge/aixm:distance` | equivalent | Renamed to state the reference. | DEC-0006 |
+| `pixm:Ridge/height` | `aixm:Ridge/aixm:depth` | equivalent | Renamed: a ridge's vertical size is a height. | DEC-0006 |
+
 ## No AIXM equivalent
 | PIXM element | Source element path | Relationship | Notes | Decision |
 |---|---|---|---|---|
@@ -96,3 +123,6 @@ TODO(VERIFY) against the digital NOTAM event specification.
 | `pixm:VerticalStructurePart/groundElevation`, `highestPoint` | — | none | | DEC-0013 |
 | `pixm:AeronauticalStudyReference`, `pixm:VerticalStructureTimeSlice/aeronauticalStudy` | — | none | | DEC-0013 |
 | `pixm:TemporaryObstructionNotification` | — | none | Nearest AIXM concept: a digital NOTAM event creating a `VerticalStructure`. | DEC-0013 |
+| `pixm:GRFRunwayConditionNotification`, `pixm:RunwayContaminationClearanceRequest`, `pixm:MinimumRunwayClearance` | — | none | | DEC-0006 |
+| `pixm:RunwaySectionContamination/runwayConditionCode`, `pixm:CodeRunwayConditionType` | — | none | RWYCC is not in AIXM 5.1.1; AIXM 5.2 not checked (TODO(VERIFY)). | DEC-0006 (B4) |
+| `pixm:GRFRunwayConditionReport/conditionReportFormat`, `rcamVersionReference` | — | none | | DEC-0006 (B9, B10) |

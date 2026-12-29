@@ -1,6 +1,6 @@
 # PIXM schema files
 
-Current version: **0.5** (pre-release). Namespace: `http://www.pixm.aero/schema/0.5`, prefix `pixm:`.
+Current version: **0.9** (pre-release). Namespace: `http://www.pixm.aero/schema/0.9`, prefix `pixm:`.
 Schema files live in `schema/<version>/`.
 
 Keep this file up to date whenever schema files are added, split, renamed or moved.
@@ -12,8 +12,8 @@ Keep this file up to date whenever schema files are added, split, renamed or mov
 | `PIXM_DataTypes.xsd` | `Code…Type` / `Text…Type` wrappers with `nilReason` | Codelists, GML |
 | `PIXM_UoM.xsd` | `Uom…Type` unit lists | — |
 | `PIXM_Measures.xsd` | `Val…BaseType` / `Val…Type` measures with `uom` and `nilReason` | UoM, DataTypes, GML |
-| `PIXM_Features.xsd` | All features and their time slices, and shared data blocks | All of the above (and, until removed, AIXM 5.1.1) |
-| `PIXM_Messages.xsd` | Request, response and notification (unsolicited message) bases; simple runway status request, response and message; departure intersection and landing exit status notifications; temporary obstruction notification | `PIXM_Features.xsd` |
+| `PIXM_Features.xsd` | All features and their time slices, and shared data blocks (including the GRF runway condition report) | All of the above (and, until removed, AIXM 5.1.1) |
+| `PIXM_Messages.xsd` | Request, response and notification (unsolicited message) bases; simple runway status request, response and message; departure intersection and landing exit status notifications; temporary obstruction notification; GRF runway condition notification; runway contamination clearance request | `PIXM_Features.xsd` |
 
 ## External schemas
 

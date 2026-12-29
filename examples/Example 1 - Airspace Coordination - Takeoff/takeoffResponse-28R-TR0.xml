@@ -2,9 +2,9 @@
 <!--
   Purpose:   Takeoff performance response to takeoffRequest-28R-TR0.xml (NOTAM work area, turn,
              landing gear extended). The first- and second-segment limit weights had no value in
-             the old file and are omitted.
+             the old file and are given as nil values (S16, DEC-0014).
   Scenario:  Example 1 - Airspace Coordination - Takeoff.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: TakeoffResponse, ThrustSettingResult, TakeoffRunwayResult,
              TakeoffWeightLimitResult, OeiNetGeometricProfile, GeometricProfile,
              GeometricProfilePoint, OeiTakeoffPerformanceProfile, PerformanceProfile,
@@ -15,8 +15,8 @@
   Changed:
              - 3D profile point positions -> 2D (height kept in heightAboveReference /
                pressureAltitude)
-             - firstSegLimitWeight with nilReason and no value omitted (empty values do not
-               validate)
+             - firstSegLimitWeight with nilReason and no value -> xsi:nil="true",
+               nilReason="unknown", uom kept (DEC-0014)
              - inputId 0abcd1234-5678-90ab-cdef-1234567890ab ->
                abcd1234-5678-90ab-cdef-1234567890ab (9 characters in the first group: not a
                UUID; request and response changed alike)
@@ -25,15 +25,15 @@
              - oeiTOR had no uom: FT taken from the other distances in the same block
              - pressureAltitude rounded to 4 decimal places (schema limit)
              - profile points labeled CRS83 but latitude first -> 4269
-             - secondSegLimitWeight with nilReason and no value omitted (empty values do
-               not validate)
+             - secondSegLimitWeight with nilReason and no value -> xsi:nil="true",
+               nilReason="unknown", uom kept (DEC-0014)
   Dropped (listed in docs/changes/CHANGELOG.md):
              - contextUsage = Demonstration - 28R + TRN + Gear Down
              - V1SpeedType = BALANCED
              - gearPosition = EXTENDED
              - gearPosition = RETRACTED
 -->
-<pixm:TakeoffResponse xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="response" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd">
+<pixm:TakeoffResponse xmlns:pixm="http://www.pixm.aero/schema/0.9" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="response" xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd">
     <pixm:timeSlice>
         <pixm:TakeoffResponseTimeSlice gml:id="response_ts1">
             <gml:validTime>
@@ -88,8 +88,8 @@
                         </gml:validTime>
                         <pixm:interpretation>BASELINE</pixm:interpretation>
                         <pixm:description>Min LO Path</pixm:description>
-                        <pixm:netFinalSegClimbGradient>0.8</pixm:netFinalSegClimbGradient>
-                        <pixm:netSecondSegClimbGradient>2.1</pixm:netSecondSegClimbGradient>
+                        <pixm:netFinalSegClimbGradient uom="PERCENT">0.8</pixm:netFinalSegClimbGradient>
+                        <pixm:netSecondSegClimbGradient uom="PERCENT">2.1</pixm:netSecondSegClimbGradient>
                         <pixm:oeiNetGeometricProfile gml:id="oeiNetGeometricProfile">
                             <pixm:timeSlice>
                                 <pixm:GeometricProfileTimeSlice gml:id="oeiNetGeometricProfile_ts1">
@@ -237,8 +237,8 @@
                         </gml:validTime>
                         <pixm:interpretation>BASELINE</pixm:interpretation>
                         <pixm:description>Min LO Path</pixm:description>
-                        <pixm:grossFinalSegClimbGradient>1.6</pixm:grossFinalSegClimbGradient>
-                        <pixm:grossSecondSegClimbGradient>2.9</pixm:grossSecondSegClimbGradient>
+                        <pixm:grossFinalSegClimbGradient uom="PERCENT">1.6</pixm:grossFinalSegClimbGradient>
+                        <pixm:grossSecondSegClimbGradient uom="PERCENT">2.9</pixm:grossSecondSegClimbGradient>
                         <pixm:oeiGrossPerformanceProfile gml:id="oeiGrossPerformanceProfile">
                             <pixm:timeSlice>
                                 <pixm:PerformanceProfileTimeSlice gml:id="oeiGrossPerformanceProfile_ts1">
@@ -490,8 +490,10 @@
                         <pixm:brakeEnergyLimitWeight uom="LB">188978</pixm:brakeEnergyLimitWeight>
                         <pixm:fieldLengthLimitWeight uom="LB">190000</pixm:fieldLengthLimitWeight>
                         <pixm:finalSegLimitWeight uom="LB">183151</pixm:finalSegLimitWeight>
+                        <pixm:firstSegLimitWeight xsi:nil="true" nilReason="unknown" uom="LB"/>
                         <pixm:maxStructuralTOLimitWeight uom="LB">190000</pixm:maxStructuralTOLimitWeight>
                         <pixm:obstacleLimitWeight uom="LB">179172</pixm:obstacleLimitWeight>
+                        <pixm:secondSegLimitWeight xsi:nil="true" nilReason="unknown" uom="LB"/>
                         <pixm:tireSpeedLimitWeight uom="LB">190000</pixm:tireSpeedLimitWeight>
                     </pixm:TakeoffWeightLimitResultTimeSlice>
                 </pixm:timeSlice>

@@ -9,7 +9,7 @@
              obstacles whose surfaceExtent links to a polygon in uas-28r-straight.gml or
              vfr-28r-straight.gml (QGIS exports in this folder).
   Scenario:  Example 1 - Airspace Coordination - Takeoff.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: TakeoffRequest, FlightPathConfigurationSettings, TakeoffAircraftConfigurationSettings,
              TakeoffCGConfigurationSettings, TakeoffEnvironmentalSettings, TakeoffRunwaySettings,
              PerformanceRunway, ObstacleAccountabilitySplay, PerformanceObstacleSet,
@@ -60,7 +60,7 @@
              - runwayIdent = 28R
              - runwayName = 28R-BASE
 -->
-<gml:FeatureCollection xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink" gml:id="collection" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd">
+<gml:FeatureCollection xmlns:pixm="http://www.pixm.aero/schema/0.9" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink" gml:id="collection" xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd">
     <gml:featureMember>
         <pixm:TakeoffRequest gml:id="request">
             <pixm:timeSlice>
@@ -182,12 +182,12 @@
                                             </gml:validTime>
                                             <pixm:interpretation>TEMPDELTA</pixm:interpretation>
                                             <pixm:asda uom="FT">11870</pixm:asda>
-                                            <pixm:asdaSlope>-0.23</pixm:asdaSlope>
+                                            <pixm:asdaSlope uom="PERCENT">-0.23</pixm:asdaSlope>
                                             <pixm:elevation uom="FT">13</pixm:elevation>
                                             <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                                             <pixm:runwayWidth uom="FT">150</pixm:runwayWidth>
                                             <pixm:toda uom="FT">11870</pixm:toda>
-                                            <pixm:todaSlope>-0.23</pixm:todaSlope>
+                                            <pixm:todaSlope uom="PERCENT">-0.23</pixm:todaSlope>
                                             <pixm:tora uom="FT">11870</pixm:tora>
                                             <pixm:splayDefinition gml:id="splay">
                                                 <pixm:timeSlice>

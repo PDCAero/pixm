@@ -3,15 +3,15 @@
   Purpose:   Request for the current operational status of all runway ends at an aerodrome,
              including the next expected change.
   Scenario:  Example 4 - Runway Status Messages.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: SimpleRunwayStatusRequest.
   Data:      Illustrative only, based on a real aerodrome (LSZH). Identifiers are fictional.
              Not for operational use.
 -->
-<pixm:SimpleRunwayStatusRequest xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:SimpleRunwayStatusRequest xmlns:pixm="http://www.pixm.aero/schema/0.9"
                                 xmlns:gml="http://www.opengis.net/gml/3.2"
                                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                                xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+                                xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Messages.xsd"
                                 gml:id="rs_req_1">
     <pixm:timeSlice>
         <pixm:SimpleRunwayStatusRequestTimeSlice gml:id="rs_req_ts_1">

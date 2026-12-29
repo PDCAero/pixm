@@ -19,7 +19,7 @@ from lxml import etree
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_DIR = os.path.join(REPO_ROOT, '.schema-cache')
-SCHEMA_DIR = os.path.join(REPO_ROOT, 'schema', '0.5')
+SCHEMA_DIR = os.path.join(REPO_ROOT, 'schema', '0.9')
 
 XS = 'http://www.w3.org/2001/XMLSchema'
 USER_AGENT = 'pixm-schema-fetch/1.0'

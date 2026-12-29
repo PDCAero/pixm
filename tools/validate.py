@@ -1,7 +1,7 @@
 """PIXM validation: the authoritative check (CLAUDE.md §10).
 
 Checks
-  1. The PIXM schema set compiles (all schema/0.5/PIXM_*.xsd together).
+  1. The PIXM schema set compiles (all schema/0.9/PIXM_*.xsd together).
   2. Every example is well-formed and valid against the schema.
   3. Lint of the PIXM schema files (see tools/README.md for the rules).
 
@@ -37,7 +37,7 @@ EXAMPLES_DIR = os.path.join(REPO_ROOT, 'examples')
 BASELINE = os.path.join(REPO_ROOT, 'tools', 'lint-baseline.json')
 
 XS = 'http://www.w3.org/2001/XMLSchema'
-PIXM_NS = 'http://www.pixm.aero/schema/0.5'
+PIXM_NS = 'http://www.pixm.aero/schema/0.9'
 Q = '{%s}' % XS
 
 UPPER_CAMEL_TYPE = re.compile(r'^[A-Z][A-Za-z0-9]*Type$')

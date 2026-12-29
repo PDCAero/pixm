@@ -20,7 +20,7 @@ This repository houses the primary data model, including XML Schemas (XSD), Pyth
 .
 ├── schema/
 │   ├── README.md               # What each schema file contains
-│   └── 0.5/                    # The core PIXM XML Schema Definition files (XSD), version 0.5
+│   └── 0.9/                    # The core PIXM XML Schema Definition files (XSD), version 0.9
 │       ├── PIXM_Features.xsd   # Main feature definitions (Aircraft, Engines, etc.)
 │       ├── PIXM_DataTypes.xsd  # Fundamental types (Speed, Weight, Temperature)
 │       ├── PIXM_Codelists.xsd  # Enumerated values (controlled vocabulary)

@@ -4,7 +4,7 @@
              the runway reference point (end of the landing rollout), declared distances,
              pavement bearing strength and exit angle.
   Scenario:  Example 3 - Landing Exits and Departure Ints.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: LandingExit, RunwayReferencePoint, ElevatedPoint, DeclaredDistances,
              UsageLimitation, BearingStrength.
   Data:      Illustrative only, based on a real aerodrome (LSZH). Elevations are
@@ -13,7 +13,7 @@
              reference point designator. Designators are upper-cased (e.g. E(North) ->
              E(NORTH)) as designators allow capitals only. Not for operational use.
 -->
-<gml:FeatureCollection xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd" gml:id="fc_landing_exits_all">
+<gml:FeatureCollection xmlns:pixm="http://www.pixm.aero/schema/0.9" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd" gml:id="fc_landing_exits_all">
     <gml:featureMember>
         <pixm:LandingExit gml:id="ext_uuid_362564ed-7de7-409f-80f7-cd30e4b33251">
             <pixm:timeSlice>

@@ -7,7 +7,7 @@
              path. The old data names the turn a right turn; PIXM has no turn direction yet
              (TODO(CCB), DEC-0010).
   Scenario:  Example 1 - Airspace Coordination - Takeoff.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: TakeoffRequest, FlightPathConfigurationSettings, FlightPathTurnDefinition
              (turnEndHeadingChange), TakeoffAircraftConfigurationSettings,
              TakeoffCGConfigurationSettings, TakeoffEnvironmentalSettings, TakeoffRunwaySettings,
@@ -47,7 +47,7 @@
              - runwayIdent = 28R
              - runwayName = 28R-BASE
 -->
-<pixm:TakeoffRequest xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="request" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd">
+<pixm:TakeoffRequest xmlns:pixm="http://www.pixm.aero/schema/0.9" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="request" xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd">
     <pixm:timeSlice>
         <pixm:TakeoffRequestTimeSlice gml:id="request_ts1">
             <gml:validTime>
@@ -93,7 +93,7 @@
                                     </gml:validTime>
                                     <pixm:interpretation>TEMPDELTA</pixm:interpretation>
                                     <pixm:fixedBankAngle uom="DEG">15</pixm:fixedBankAngle>
-                                    <pixm:fixedGradientLossValue>0.4</pixm:fixedGradientLossValue>
+                                    <pixm:fixedGradientLossValue uom="PERCENT">0.4</pixm:fixedGradientLossValue>
                                     <pixm:gradientLossApplication>SPECIFIED</pixm:gradientLossApplication>
                                     <pixm:turnEndHeadingChange uom="DEG">14</pixm:turnEndHeadingChange>
                                     <pixm:turnId>1</pixm:turnId>
@@ -187,12 +187,12 @@
                                     </gml:validTime>
                                     <pixm:interpretation>TEMPDELTA</pixm:interpretation>
                                     <pixm:asda uom="FT">11870</pixm:asda>
-                                    <pixm:asdaSlope>-0.23</pixm:asdaSlope>
+                                    <pixm:asdaSlope uom="PERCENT">-0.23</pixm:asdaSlope>
                                     <pixm:elevation uom="FT">13</pixm:elevation>
                                     <pixm:perfRunwaySurface>GROOVED_POROUS</pixm:perfRunwaySurface>
                                     <pixm:runwayWidth uom="FT">150</pixm:runwayWidth>
                                     <pixm:toda uom="FT">11870</pixm:toda>
-                                    <pixm:todaSlope>-0.23</pixm:todaSlope>
+                                    <pixm:todaSlope uom="PERCENT">-0.23</pixm:todaSlope>
                                     <pixm:tora uom="FT">11870</pixm:tora>
                                     <pixm:splayDefinition gml:id="splay">
                                         <pixm:timeSlice>
