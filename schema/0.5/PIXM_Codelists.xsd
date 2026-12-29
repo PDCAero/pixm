@@ -383,6 +383,54 @@
     </xs:union>
   </xs:simpleType>
 
+  <xs:simpleType name="CodeDayBaseType">
+    <xs:annotation>
+      <xs:documentation>A day of the week on which a scheduled period applies. Closed list, reduced from the AIXM CodeDay: days that depend on a local calendar (working days, holidays) are not included (DEC-0006). [AIXM 5.1.1]</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MON">
+        <xs:annotation>
+          <xs:documentation>Monday. [AIXM 5.1.1]</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="TUE">
+        <xs:annotation>
+          <xs:documentation>Tuesday. [AIXM 5.1.1]</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="WED">
+        <xs:annotation>
+          <xs:documentation>Wednesday. [AIXM 5.1.1]</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="THU">
+        <xs:annotation>
+          <xs:documentation>Thursday. [AIXM 5.1.1]</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="FRI">
+        <xs:annotation>
+          <xs:documentation>Friday. [AIXM 5.1.1]</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SAT">
+        <xs:annotation>
+          <xs:documentation>Saturday. [AIXM 5.1.1]</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SUN">
+        <xs:annotation>
+          <xs:documentation>Sunday. [AIXM 5.1.1]</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ANY">
+        <xs:annotation>
+          <xs:documentation>Any day of the week. [AIXM 5.1.1]</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:simpleType name="CodeDeclaredDistanceBaseType">
     <xs:union>
       <xs:simpleType>

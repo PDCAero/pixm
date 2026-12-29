@@ -15,3 +15,5 @@ Each needs CCB approval; the initial list and casing are an open decision
 | VMU | `vMU` | Minimum unstick speed | 14 CFR 1.2 / CS-Definitions | Candidate |
 | GRF | `grf` (properties), `GRF` (types) | Global Reporting Format: the ICAO method for assessing and reporting runway surface conditions | ICAO PANS-AD (Doc 9981) | Accepted (CCB, 2026-11-23) |
 | RCAM | `rcam` | Runway condition assessment matrix: the GRF table that assigns runway condition codes | ICAO PANS-AD (Doc 9981) | Accepted (CCB, 2026-11-23) |
+| AGL | `agl` (prefix, e.g. `aglHeight`) | Above ground level: a height measured from the ground at the base of an object | ICAO Doc 8400 (TODO(VERIFY)) | Accepted (CCB, 2026-12-06, DEC-0006) |
+| AMSL | `amsl` (prefix, e.g. `amslHeight`) | Above mean sea level: an elevation measured from mean sea level as defined by a vertical datum | ICAO Doc 8400 (TODO(VERIFY)) | Accepted (CCB, 2026-12-06, DEC-0006) |

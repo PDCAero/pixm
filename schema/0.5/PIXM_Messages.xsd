@@ -470,4 +470,58 @@
 		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
 	</xs:complexType>
 
+	<!-- ========================================================== -->
+	<!-- Temporary obstruction notification (DEC-0006)              -->
+	<!-- ========================================================== -->
+
+	<xs:element name="TemporaryObstructionNotificationTimeSlice" type="pixm:TemporaryObstructionNotificationTimeSliceType" substitutionGroup="pixm:AbstractPIXMNotificationTimeSlice"/>
+	<xs:complexType name="TemporaryObstructionNotificationTimeSliceType">
+		<xs:annotation>
+			<xs:documentation>A time slice of a notification by which an aerodrome informs aircraft operators of temporary obstructions at or near the aerodrome, so that operators can decide whether to consider them in performance calculations. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMNotificationTimeSliceType">
+				<xs:sequence>
+					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>Designator of the aerodrome at or near which the obstructions are located (e.g. the ICAO location indicator LSZH). [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="obstruction" type="pixm:VerticalStructureType" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>A temporary obstruction, given as a vertical structure whose time slices state the period during which it is present and whose parts may carry their own schedules. Unordered. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+
+	<xs:element name="TemporaryObstructionNotification" type="pixm:TemporaryObstructionNotificationType" substitutionGroup="pixm:AbstractPIXMNotification"/>
+	<xs:complexType name="TemporaryObstructionNotificationType">
+		<xs:annotation>
+			<xs:documentation>A notification by which an aerodrome informs aircraft operators of temporary obstructions at or near the aerodrome. The obstructions are information: whether one must be considered depends on the operator's procedure design. [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pixm:AbstractPIXMNotificationType">
+				<xs:sequence>
+					<xs:element name="timeSlice" type="pixm:TemporaryObstructionNotificationTimeSlicePropertyType" minOccurs="1" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>A time slice of the Temporary Obstruction Notification feature: its state during one period of validity. [AIXM 5.1.1]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TemporaryObstructionNotificationTimeSlicePropertyType">
+		<xs:annotation>
+			<xs:documentation>A property that contains one Temporary Obstruction Notification time slice. [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="pixm:TemporaryObstructionNotificationTimeSlice" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+	</xs:complexType>
+
 </xs:schema>

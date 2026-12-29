@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Purpose:   An aerodrome informs aircraft operators of three temporary obstructions near
+             the aerodrome, for operators to consider in performance calculations where
+             their procedure design requires it.
+  Scenario:  Example 6 - Temporary Obstructions.
+             1. A tower crane (point, mobile), raised on weekdays only, with an FAA aeronautical study.
+             2. A temporary power line in two spans (line parts), with the highest point of each span.
+             3. A soil stockpile (polygon), not lighted.
+  PIXM:      0.5
+  Exercises: TemporaryObstructionNotification, VerticalStructure, VerticalStructurePart,
+             Timesheet, AeronauticalStudyReference.
+  Data:      Fictional aerodrome (KXXX), positions, heights and study identifier.
+             Not for operational use.
+-->
+<pixm:TemporaryObstructionNotification xmlns:pixm="http://www.pixm.aero/schema/0.5"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+    gml:id="ton_KXXX">
+    <pixm:timeSlice>
+        <pixm:TemporaryObstructionNotificationTimeSlice gml:id="ton_KXXX_ts1">
+            <gml:validTime>
+                <gml:TimePeriod gml:id="ton_KXXX_tp1">
+                    <gml:beginPosition>2026-12-07T00:00:00Z</gml:beginPosition>
+                    <gml:endPosition>2027-03-31T23:59:00Z</gml:endPosition>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <pixm:interpretation>BASELINE</pixm:interpretation>
+            <pixm:messageId>5c1d7e2a-8b3f-4a6c-9d0e-1f2a3b4c5d6e</pixm:messageId>
+            <pixm:sourceId>a7b8c9d0-1e2f-4a3b-8c4d-5e6f7a8b9c0d</pixm:sourceId>
+            <pixm:aerodromeDesignator>KXXX</pixm:aerodromeDesignator>
+
+            <!-- 1. Tower crane: present for the whole period, raised Monday to Friday 13:00-23:00 UTC -->
+            <pixm:obstruction gml:id="vs_crane_1">
+                <pixm:timeSlice>
+                    <pixm:VerticalStructureTimeSlice gml:id="vs_crane_1_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="vs_crane_1_tp1">
+                                <gml:beginPosition>2026-12-07T00:00:00Z</gml:beginPosition>
+                                <gml:endPosition>2027-02-28T23:59:00Z</gml:endPosition>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:group>NO</pixm:group>
+                        <pixm:lighted>YES</pixm:lighted>
+                        <pixm:name>TERMINAL EXPANSION TOWER CRANE 1</pixm:name>
+                        <pixm:type>CRANE</pixm:type>
+                        <pixm:part>
+                            <pixm:designator>CRANE1</pixm:designator>
+                            <pixm:type>CRANE</pixm:type>
+                            <pixm:mobile>YES</pixm:mobile>
+                            <pixm:frangible>NO</pixm:frangible>
+                            <pixm:location>
+                                <gml:Point gml:id="vs_crane_1_pt" srsName="urn:ogc:def:crs:EPSG::4326">
+                                    <gml:pos>39.512345 -104.701234</gml:pos>
+                                </gml:Point>
+                            </pixm:location>
+                            <pixm:amslHeight uom="FT">5612</pixm:amslHeight>
+                            <pixm:aglHeight uom="FT">180</pixm:aglHeight>
+                            <pixm:groundElevation uom="FT">5432</pixm:groundElevation>
+                            <pixm:verticalDatum>NAVD88</pixm:verticalDatum>
+                            <pixm:horizontalAccuracy uom="FT">20</pixm:horizontalAccuracy>
+                            <pixm:verticalAccuracy uom="FT">10</pixm:verticalAccuracy>
+                            <pixm:schedule>
+                                <pixm:day>MON</pixm:day>
+                                <pixm:dayTil>FRI</pixm:dayTil>
+                                <pixm:startTime>13:00</pixm:startTime>
+                                <pixm:endTime>23:00</pixm:endTime>
+                                <pixm:excluded>NO</pixm:excluded>
+                            </pixm:schedule>
+                        </pixm:part>
+                        <pixm:aeronauticalStudy>
+                            <pixm:issuingAuthority>FAA</pixm:issuingAuthority>
+                            <pixm:studyIdentifier>2026-XXX-0001-OE</pixm:studyIdentifier>
+                        </pixm:aeronauticalStudy>
+                    </pixm:VerticalStructureTimeSlice>
+                </pixm:timeSlice>
+            </pixm:obstruction>
+
+            <!-- 2. Temporary power line: two spans, each a line part with its highest point -->
+            <pixm:obstruction gml:id="vs_powerline_1">
+                <pixm:timeSlice>
+                    <pixm:VerticalStructureTimeSlice gml:id="vs_powerline_1_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="vs_powerline_1_tp1">
+                                <gml:beginPosition>2026-12-15T00:00:00Z</gml:beginPosition>
+                                <gml:endPosition>2027-03-31T23:59:00Z</gml:endPosition>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:lighted>NO</pixm:lighted>
+                        <pixm:name>TEMPORARY CONSTRUCTION POWER LINE</pixm:name>
+                        <pixm:type>TRANSMISSION_LINE</pixm:type>
+                        <pixm:part>
+                            <pixm:designator>SPAN1</pixm:designator>
+                            <pixm:mobile>NO</pixm:mobile>
+                            <pixm:linearExtent>
+                                <gml:LineString gml:id="vs_powerline_1_span1" srsName="urn:ogc:def:crs:EPSG::4326">
+                                    <gml:posList>39.520100 -104.712000 39.521900 -104.708500</gml:posList>
+                                </gml:LineString>
+                            </pixm:linearExtent>
+                            <pixm:highestPoint>
+                                <gml:Point gml:id="vs_powerline_1_span1_hp" srsName="urn:ogc:def:crs:EPSG::4326">
+                                    <gml:pos>39.521900 -104.708500</gml:pos>
+                                </gml:Point>
+                            </pixm:highestPoint>
+                            <pixm:amslHeight uom="FT">5498</pixm:amslHeight>
+                            <pixm:aglHeight uom="FT">45</pixm:aglHeight>
+                            <pixm:groundElevation uom="FT">5453</pixm:groundElevation>
+                            <pixm:verticalDatum>NAVD88</pixm:verticalDatum>
+                        </pixm:part>
+                        <pixm:part>
+                            <pixm:designator>SPAN2</pixm:designator>
+                            <pixm:mobile>NO</pixm:mobile>
+                            <pixm:linearExtent>
+                                <gml:LineString gml:id="vs_powerline_1_span2" srsName="urn:ogc:def:crs:EPSG::4326">
+                                    <gml:posList>39.521900 -104.708500 39.523600 -104.705100</gml:posList>
+                                </gml:LineString>
+                            </pixm:linearExtent>
+                            <pixm:highestPoint>
+                                <gml:Point gml:id="vs_powerline_1_span2_hp" srsName="urn:ogc:def:crs:EPSG::4326">
+                                    <gml:pos>39.523600 -104.705100</gml:pos>
+                                </gml:Point>
+                            </pixm:highestPoint>
+                            <pixm:amslHeight uom="FT">5521</pixm:amslHeight>
+                            <pixm:aglHeight uom="FT">45</pixm:aglHeight>
+                            <pixm:groundElevation uom="FT">5476</pixm:groundElevation>
+                            <pixm:verticalDatum>NAVD88</pixm:verticalDatum>
+                        </pixm:part>
+                    </pixm:VerticalStructureTimeSlice>
+                </pixm:timeSlice>
+            </pixm:obstruction>
+
+            <!-- 3. Soil stockpile: an area, no schedule (present throughout its period of validity) -->
+            <pixm:obstruction gml:id="vs_stockpile_1">
+                <pixm:timeSlice>
+                    <pixm:VerticalStructureTimeSlice gml:id="vs_stockpile_1_ts1">
+                        <gml:validTime>
+                            <gml:TimePeriod gml:id="vs_stockpile_1_tp1">
+                                <gml:beginPosition>2026-12-07T00:00:00Z</gml:beginPosition>
+                                <gml:endPosition>2027-01-31T23:59:00Z</gml:endPosition>
+                            </gml:TimePeriod>
+                        </gml:validTime>
+                        <pixm:interpretation>BASELINE</pixm:interpretation>
+                        <pixm:lighted>NO</pixm:lighted>
+                        <pixm:name>APRON EXCAVATION STOCKPILE</pixm:name>
+                        <pixm:type>EARTHEN_WORKS</pixm:type>
+                        <pixm:part>
+                            <pixm:designator>PILE1</pixm:designator>
+                            <pixm:mobile>NO</pixm:mobile>
+                            <pixm:surfaceExtent>
+                                <gml:Polygon gml:id="vs_stockpile_1_area" srsName="urn:ogc:def:crs:EPSG::4326">
+                                    <gml:exterior>
+                                        <gml:LinearRing>
+                                            <gml:posList>39.505000 -104.695000 39.505000 -104.694200 39.504400 -104.694200 39.504400 -104.695000 39.505000 -104.695000</gml:posList>
+                                        </gml:LinearRing>
+                                    </gml:exterior>
+                                </gml:Polygon>
+                            </pixm:surfaceExtent>
+                            <pixm:highestPoint>
+                                <gml:Point gml:id="vs_stockpile_1_hp" srsName="urn:ogc:def:crs:EPSG::4326">
+                                    <gml:pos>39.504700 -104.694600</gml:pos>
+                                </gml:Point>
+                            </pixm:highestPoint>
+                            <pixm:amslHeight uom="FT">5465</pixm:amslHeight>
+                            <pixm:aglHeight uom="FT">35</pixm:aglHeight>
+                            <pixm:groundElevation uom="FT">5430</pixm:groundElevation>
+                            <pixm:verticalDatum>NAVD88</pixm:verticalDatum>
+                            <pixm:horizontalAccuracy uom="FT">10</pixm:horizontalAccuracy>
+                        </pixm:part>
+                    </pixm:VerticalStructureTimeSlice>
+                </pixm:timeSlice>
+            </pixm:obstruction>
+        </pixm:TemporaryObstructionNotificationTimeSlice>
+    </pixm:timeSlice>
+</pixm:TemporaryObstructionNotification>
