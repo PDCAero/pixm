@@ -1,7 +1,9 @@
-# DEC-0006: Temporary obstructions
+# DEC-0013: Temporary obstructions
 
 - Date: 2026-12-06
 - Status: Decided (preliminary; for review by the full CCB)
+- Renumbered: first recorded as DEC-0006, a number also used by the GRF decision;
+  renumbered DEC-0013 on 2026-12-29 (CCB). GRF keeps DEC-0006.
 - Affected elements: feature `VerticalStructure` (reworked); new blocks
   `VerticalStructurePart`, `Timesheet`, `AeronauticalStudyReference`; new codelist
   `CodeDay`; new text types `TextNameType`, `TextAeronauticalStudyIdentifierType`;

@@ -385,7 +385,7 @@
 
   <xs:simpleType name="CodeDayBaseType">
     <xs:annotation>
-      <xs:documentation>A day of the week on which a scheduled period applies. Closed list, reduced from the AIXM CodeDay: days that depend on a local calendar (working days, holidays) are not included (DEC-0006). [AIXM 5.1.1]</xs:documentation>
+      <xs:documentation>A day of the week on which a scheduled period applies. Closed list, reduced from the AIXM CodeDay: days that depend on a local calendar (working days, holidays) are not included (DEC-0013). [AIXM 5.1.1]</xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:string">
       <xs:enumeration value="MON">

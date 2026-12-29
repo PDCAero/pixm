@@ -121,28 +121,6 @@
 		</xs:complexContent>
 	</xs:complexType>
 	
-<xs:complexType name="VerticalStructureType">
-        <xs:complexContent>
-            <xs:extension base="pixm:AbstractPIXMFeatureType">
-                <xs:sequence>
-                    <xs:element name="timeSlice" type="pixm:VerticalStructureTimeSlicePropertyType" minOccurs="1" maxOccurs="unbounded">
-                    	<xs:annotation>
-                    		<xs:documentation>A time slice of the Vertical Structure feature: its state during one period of validity. [AIXM 5.1.1]</xs:documentation>
-                    	</xs:annotation>
-                    </xs:element>
-                </xs:sequence>
-            </xs:extension>
-        </xs:complexContent>
-    </xs:complexType>
-<xs:complexType name="VerticalStructureTimeSlicePropertyType">
-	<xs:annotation>
-		<xs:documentation>A property that contains one Vertical Structure time slice. [AIXM 5.1.1]</xs:documentation>
-	</xs:annotation>
-	<xs:sequence>
-		<xs:element ref="pixm:VerticalStructureTimeSlice" minOccurs="1" maxOccurs="1"/>
-	</xs:sequence>
-	<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
-</xs:complexType>
 	<!-- DEC-0012: vertical structure given inline or by reference. -->
 	<xs:complexType name="VerticalStructurePropertyType">
 		<xs:annotation>
@@ -216,7 +194,7 @@
 					</xs:element>
 					<xs:element name="name" type="pixm:TextNameType" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
-							<xs:documentation>The name of the vertical structure, as text for human readers (free text approved by the CCB, DEC-0006). [AIXM 5.1.1]</xs:documentation>
+							<xs:documentation>The name of the vertical structure, as text for human readers (free text approved by the CCB, DEC-0013). [AIXM 5.1.1]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element name="radius" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
@@ -3571,7 +3549,7 @@
 
 	<!-- ========================================================== -->
 	<!-- Vertical structure blocks (embedded; no time slices)       -->
-	<!-- DEC-0006                                                   -->
+	<!-- DEC-0013                                                   -->
 	<!-- ========================================================== -->
 
 	<xs:element name="VerticalStructurePart" type="pixm:VerticalStructurePartType">
@@ -3644,7 +3622,7 @@
 			</xs:element>
 			<xs:element name="verticalDatum" type="pixm:CodeVerticalDatumType" minOccurs="0" maxOccurs="1">
 				<xs:annotation>
-					<xs:documentation>The vertical datum to which the elevations of the part (top and ground) are referenced. It should be given with any elevation; no datum is assumed when it is absent (DEC-0006). [AIXM 5.1.1]</xs:documentation>
+					<xs:documentation>The vertical datum to which the elevations of the part (top and ground) are referenced. It should be given with any elevation; no datum is assumed when it is absent (DEC-0013). [AIXM 5.1.1]</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element name="horizontalAccuracy" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
@@ -3667,12 +3645,12 @@
 
 	<xs:element name="Timesheet" type="pixm:TimesheetType">
 		<xs:annotation>
-			<xs:documentation>A recurring weekly period, in UTC: one day or a range of days, and a start and end time on each of those days. Reduced from the AIXM Timesheet: no dates (the containing period of validity bounds it), no local time or daylight saving adjustment, and no sunrise or sunset events (DEC-0006). [AIXM 5.1.1]</xs:documentation>
+			<xs:documentation>A recurring weekly period, in UTC: one day or a range of days, and a start and end time on each of those days. Reduced from the AIXM Timesheet: no dates (the containing period of validity bounds it), no local time or daylight saving adjustment, and no sunrise or sunset events (DEC-0013). [AIXM 5.1.1]</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:complexType name="TimesheetType">
 		<xs:annotation>
-			<xs:documentation>A recurring weekly period, in UTC: one day or a range of days, and a start and end time on each of those days. Reduced from the AIXM Timesheet: no dates (the containing period of validity bounds it), no local time or daylight saving adjustment, and no sunrise or sunset events (DEC-0006). [AIXM 5.1.1]</xs:documentation>
+			<xs:documentation>A recurring weekly period, in UTC: one day or a range of days, and a start and end time on each of those days. Reduced from the AIXM Timesheet: no dates (the containing period of validity bounds it), no local time or daylight saving adjustment, and no sunrise or sunset events (DEC-0013). [AIXM 5.1.1]</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
 			<xs:element name="day" type="pixm:CodeDayType" minOccurs="0" maxOccurs="1">
