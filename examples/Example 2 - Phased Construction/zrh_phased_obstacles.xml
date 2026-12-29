@@ -8,7 +8,7 @@
              dates: all six are valid from 2026-01-01 with no end, so they are alternatives,
              not a timeline.
   Scenario:  Example 2 - Phased Construction.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: PerformanceRunway (surfaceExtent), PerformanceObstacleSet, PerformanceObstacle
              (obstacleDatum END_TODA and BEGIN_TORA), Obstacle (surfaceExtent),
              ObstacleAccountabilitySplay (surfaceExtent_2D).
@@ -41,7 +41,7 @@
              - contextUsage = PIXM Test
              - lifecycleStageStatus = ACTIVE
 -->
-<gml:FeatureCollection xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="collection" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd">
+<gml:FeatureCollection xmlns:pixm="http://www.pixm.aero/schema/0.9" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="collection" xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd">
     <gml:featureMember>
         <pixm:PerformanceRunway gml:id="rwy28_phase1">
             <pixm:timeSlice>

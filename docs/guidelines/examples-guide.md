@@ -14,7 +14,7 @@ Every example starts with a comment like:
 <!--
   Purpose:   Takeoff request for runway 28R, baseline configuration.
   Scenario:  Example 1 - Airspace Coordination - Takeoff.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: TakeoffRequest, TakeoffRunwaySettings, TakeoffEnvironmentalSettings.
   Data:      Illustrative only, based on a real aerodrome. Not for operational use.
   Mapping:   (optional) legacy source fields → PIXM elements, e.g. TOLD card or SNOWTAM.
@@ -32,7 +32,7 @@ Every example starts with a comment like:
 
 ## schemaLocation
 Point at the schema by a path relative to the example file (e.g.
-`../../schema/0.5/PIXM_Features.xsd`) and at external schemas by their official
+`../../schema/0.9/PIXM_Features.xsd`) and at external schemas by their official
 online URL. `tools/validate.py` resolves both.
 
 ## Validation

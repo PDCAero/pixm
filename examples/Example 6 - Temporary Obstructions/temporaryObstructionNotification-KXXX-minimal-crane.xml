@@ -5,15 +5,15 @@
   Scenario:  Example 6 - Temporary Obstructions. A crane in place indefinitely, 24 hours a
              day, 7 days a week: the period of validity has no known end and the part has no
              schedule, so the crane is present throughout.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: TemporaryObstructionNotification, VerticalStructure, VerticalStructurePart
              (location, amslHeight, verticalDatum only).
   Data:      Fictional aerodrome (KXXX), position and height. Not for operational use.
 -->
-<pixm:TemporaryObstructionNotification xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:TemporaryObstructionNotification xmlns:pixm="http://www.pixm.aero/schema/0.9"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Messages.xsd"
     gml:id="ton_KXXX_min">
     <pixm:timeSlice>
         <pixm:TemporaryObstructionNotificationTimeSlice gml:id="ton_KXXX_min_ts1">

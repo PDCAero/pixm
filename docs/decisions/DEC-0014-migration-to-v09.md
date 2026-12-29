@@ -28,6 +28,7 @@
    2. S16, the nil fix.
    3. Move the GRF prototype (`docs/proposals/grf/`) into the schema.
    4. Rename the namespace and the schema folder from 0.5 to 0.9, last.
+   All four steps were completed on 2026-12-29.
 2. **S16 scope: all value properties.** Every property typed with a `Code…`, `Val…` or
    `Text…` type (not features, time slices or other complex blocks) gets
    `nillable="true"`, as in AIXM 5.1.1. A missing value is written

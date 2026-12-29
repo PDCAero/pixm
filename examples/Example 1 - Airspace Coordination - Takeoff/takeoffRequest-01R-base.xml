@@ -4,7 +4,7 @@
              maximum input weight, and an obstacle set of five obstacles measured from the
              departure end of the runway (two from the obstacle survey, two marine areas, one tower).
   Scenario:  Example 1 - Airspace Coordination - Takeoff.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: TakeoffRequest, FlightPathConfigurationSettings, TakeoffAircraftConfigurationSettings,
              TakeoffCGConfigurationSettings, TakeoffEnvironmentalSettings, TakeoffRunwaySettings,
              PerformanceRunway, ContaminationDefinition, ObstacleAccountabilitySplay,
@@ -37,7 +37,7 @@
              - contextUsage = PIXM Test
              - lifecycleStageStatus = ACTIVE
 -->
-<pixm:TakeoffRequest xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="request" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd">
+<pixm:TakeoffRequest xmlns:pixm="http://www.pixm.aero/schema/0.9" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="request" xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd">
     <pixm:timeSlice>
         <pixm:TakeoffRequestTimeSlice gml:id="request_ts1">
             <gml:validTime>

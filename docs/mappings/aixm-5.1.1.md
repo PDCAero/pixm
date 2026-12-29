@@ -1,4 +1,4 @@
-# Mapping: PIXM 0.5 ↔ AIXM 5.1.1
+# Mapping: PIXM 0.9 ↔ AIXM 5.1.1
 
 Procedure: `docs/process/traceability.md` §2. Source element paths verified
 against the AIXM 5.1.1 XSD (`https://aixm.aero/schema/5.1.1/`) on 2026-11-21.

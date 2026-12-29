@@ -3,7 +3,7 @@
   Purpose:   Takeoff performance response to the runway 28R request with the NOTAM work area,
              UAS areas and VFR flyways as obstacles (takeoffRequest-28R-PNV.xml).
   Scenario:  Example 1 - Airspace Coordination - Takeoff.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: TakeoffResponse, ThrustSettingResult, TakeoffRunwayResult,
              TakeoffWeightLimitResult, OeiNetGeometricProfile, GeometricProfile,
              GeometricProfilePoint, OeiTakeoffPerformanceProfile, PerformanceProfile,
@@ -25,7 +25,7 @@
              - gearPosition = Down
              - gearPosition = Up
 -->
-<pixm:TakeoffResponse xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="response" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd">
+<pixm:TakeoffResponse xmlns:pixm="http://www.pixm.aero/schema/0.9" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="response" xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd">
     <pixm:timeSlice>
         <pixm:TakeoffResponseTimeSlice gml:id="response_ts1">
             <gml:validTime>

@@ -5,7 +5,7 @@
              dry snow 2 mm on top of compacted snow (two layers) on the last third;
              cleared width 40 m, further clearance by 06:30 UTC.
   Scenario:  Example 7 - GRF Runway Condition Reporting (DEC-0006).
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: GRFRunwayConditionNotification, GRFRunwayConditionReport, RunwayContamination,
              RunwaySectionContamination, SurfaceContaminationLayer.
   Data:      Illustrative only, not a real aerodrome (LXXX). Conditions and identifiers
@@ -14,10 +14,10 @@
              and depth (3 mm) for the whole runway; removed, as the schema has no
              whole-runway condition (open question 14). The thirds carry these values.
 -->
-<pixm:GRFRunwayConditionNotification xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:GRFRunwayConditionNotification xmlns:pixm="http://www.pixm.aero/schema/0.9"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Messages.xsd"
     gml:id="grf_28">
     <pixm:timeSlice>
         <pixm:GRFRunwayConditionNotificationTimeSlice gml:id="grf_28_ts1">

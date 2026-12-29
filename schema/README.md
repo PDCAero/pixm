@@ -1,6 +1,6 @@
 # PIXM schema files
 
-Current version: **0.5** (pre-release). Namespace: `http://www.pixm.aero/schema/0.5`, prefix `pixm:`.
+Current version: **0.9** (pre-release). Namespace: `http://www.pixm.aero/schema/0.9`, prefix `pixm:`.
 Schema files live in `schema/<version>/`.
 
 Keep this file up to date whenever schema files are added, split, renamed or moved.

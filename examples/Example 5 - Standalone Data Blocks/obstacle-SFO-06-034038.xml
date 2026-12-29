@@ -2,7 +2,7 @@
 <!--
   Purpose:   An obstacle sent on its own, with its position: a fence near runway 01R.
   Scenario:  Example 5 - Standalone Data Blocks (principle 4: a block is interpretable on its own).
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: Obstacle, ObstacleTimeSlice, location (ElevatedPoint).
   Data:      Illustrative only, taken from obstacle 06-034038 at a real aerodrome (KSFO) in
              Example 1 (source: SFO ADIP pull, June 2025). Not for operational use.
@@ -10,10 +10,10 @@
              top); here the top elevation is amslHeight and the point is 2D. The identifier
              codeSpace is illustrative.
 -->
-<pixm:Obstacle xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:Obstacle xmlns:pixm="http://www.pixm.aero/schema/0.9"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd"
     gml:id="obs_06_034038">
     <gml:identifier codeSpace="urn:x-example:obstacle">06-034038</gml:identifier>
     <pixm:timeSlice>

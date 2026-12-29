@@ -8,7 +8,7 @@ file and remove it from this list.
 | 1 | Target AIRM version for traceability | 2026-11-19 | |
 | 2 | Target FIXM and IWXXM versions for mappings | 2026-11-19 | |
 | 3 | Initial list of accepted community terms and their casing (`docs/glossary/accepted-terms.md`) | 2026-11-19 | e.g. `vRef` vs `vref`, `vMCG` vs `vmcg` |
-| 4 | Confirm namespace URI `http://www.pixm.aero/schema/0.5` (domain ownership and form) | 2026-11-19 | |
+| 4 | Confirm namespace URI `http://www.pixm.aero/schema/0.9` (domain ownership and form) | 2026-11-19 | Was 0.5 until 2026-12-29 (DEC-0014) |
 | 5 | UML tool and source format | 2026-11-19 | Deferred until UML work starts |
 | 6 | Structure of the PIXM reference type replacing `aixm:RunwayDirectionPropertyType` | 2026-11-19 | Decided in principle (DEC-0001: port to PIXM); structure to approve on the `known-defects` branch |
 | 7 | Rename `AircraftConfigurationExtension` / `LandingAircraftConfigurationExtension` (features, not extensions) | 2026-11-19 | |

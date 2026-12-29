@@ -36,7 +36,7 @@ verify TLS with the `certifi` trust store.
 
 | Rule | Severity | What it checks |
 |---|---|---|
-| `SCHEMA` | error | all `schema/0.5/PIXM_*.xsd` files, compiled together with everything they include/import, compile |
+| `SCHEMA` | error | all `schema/0.9/PIXM_*.xsd` files, compiled together with everything they include/import, compile |
 | `FETCH` | error | An external schema could not be downloaded |
 | `WELLFORMED` | error | A schema or example file is not well-formed XML |
 | `EXAMPLE` | error | An example is not valid against the schema |
@@ -51,5 +51,5 @@ verify TLS with the `certifi` trust store.
 | `PAIR` | warning | Incomplete pattern: `Code/Val/Text…BaseType` without `…Type` (or the reverse); time-slice type without feature type or global elements; global element without `substitutionGroup` |
 | `UNITS` | warning | Measure `uom` not `use="required"`; measure without `uom` not documented as dimensionless |
 
-Lint applies to `schema/0.5/*.xsd` only. Anonymous member types inside `xs:union`
+Lint applies to `schema/0.9/*.xsd` only. Anonymous member types inside `xs:union`
 (the codelist pattern) are not flagged.

@@ -3,15 +3,15 @@
   Purpose:   Status of departure intersection B9 for runway 10: open and in use (BASELINE),
              with a planned temporary wingspan restriction during taxiway works (TEMPDELTA).
   Scenario:  Example 3 - Landing Exits and Departure Ints.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: DepartureIntersectionStatus (AbstractRunwayAccessPointStatus), UsageLimitation.
   Data:      Illustrative only, based on a real aerodrome (LSZH). The status, restriction
              and identifiers are fictional. Not for operational use.
 -->
-<pixm:DepartureIntersectionStatus xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:DepartureIntersectionStatus xmlns:pixm="http://www.pixm.aero/schema/0.9"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Messages.xsd"
     gml:id="dis_10_B9">
     <pixm:timeSlice>
         <pixm:DepartureIntersectionStatusTimeSlice gml:id="dis_10_B9_ts1">

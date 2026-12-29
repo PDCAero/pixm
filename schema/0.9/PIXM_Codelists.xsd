@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           xmlns:pixm="http://www.pixm.aero/schema/0.5"
-           targetNamespace="http://www.pixm.aero/schema/0.5"
+           xmlns:pixm="http://www.pixm.aero/schema/0.9"
+           targetNamespace="http://www.pixm.aero/schema/0.9"
            elementFormDefault="qualified"
-           version="0.5">
+           version="0.9">
 
 
   <xs:simpleType name="CodeACorECSBleedBaseType">

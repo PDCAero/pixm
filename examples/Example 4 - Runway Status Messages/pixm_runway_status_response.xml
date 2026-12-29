@@ -4,15 +4,15 @@
              (BASELINE), and the next expected change, a temporary closure of runway
              ends 16 and 34 (TEMPDELTA).
   Scenario:  Example 4 - Runway Status Messages.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: SimpleRunwayStatusResponse, SimpleRunwayEndStatus.
   Data:      Illustrative only, based on a real aerodrome (LSZH). Identifiers and the
              closure are fictional. Not for operational use.
 -->
-<pixm:SimpleRunwayStatusResponse xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:SimpleRunwayStatusResponse xmlns:pixm="http://www.pixm.aero/schema/0.9"
                                  xmlns:gml="http://www.opengis.net/gml/3.2"
                                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                                 xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+                                 xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Messages.xsd"
                                  gml:id="rs_resp_1">
     <pixm:timeSlice>
         <pixm:SimpleRunwayStatusResponseTimeSlice gml:id="rs_resp_ts_1">

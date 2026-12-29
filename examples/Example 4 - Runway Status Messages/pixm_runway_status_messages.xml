@@ -3,15 +3,15 @@
   Purpose:   Unsolicited message giving the operational status of all six runway ends at
              an aerodrome (all open), sent without a prior request.
   Scenario:  Example 4 - Runway Status Messages.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: SimpleRunwayStatusMessage (AbstractPIXMNotification), SimpleRunwayEndStatus.
   Data:      Illustrative only, based on a real aerodrome (LSZH). Identifiers are fictional.
              Not for operational use.
 -->
-<pixm:SimpleRunwayStatusMessage xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:SimpleRunwayStatusMessage xmlns:pixm="http://www.pixm.aero/schema/0.9"
                                 xmlns:gml="http://www.opengis.net/gml/3.2"
                                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                                xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Messages.xsd"
+                                xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Messages.xsd"
                                 gml:id="rs_msg_1">
     <pixm:timeSlice>
         <pixm:SimpleRunwayStatusMessageTimeSlice gml:id="rs_msg_ts_1">

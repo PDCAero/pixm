@@ -2,7 +2,15 @@
 
 One line per change to the schema or examples. Format: `docs/process/ccb-process.md` §3.
 
-## 0.5 (unreleased)
+## 0.9 (unreleased)
+
+0.5 was never released; its entries below are part of 0.9. Namespace and schema folder renamed 0.5 → 0.9 on 2026-12-29.
+
+### 2026-12-29 — 0.9 migration step 4: namespace and folder renamed 0.5 → 0.9 (DEC-0014)
+- CHANGE  all schema files: namespace `http://www.pixm.aero/schema/0.5` → `http://www.pixm.aero/schema/0.9`; `version="0.5"` → `version="0.9"`; folder `schema/0.5/` → `schema/0.9/`. Compat: breaking (every instance must use the new namespace). Ref: DEC-0014.
+- CHANGE  examples (all 33): namespace, `xsi:schemaLocation` (`../../schema/0.9/…`) and header `PIXM: 0.9`. All validate. Compat: none. Ref: DEC-0014.
+- DOC     tools: `validate.py`, `schema_cache.py`, `README.md` and the 1,614 `lint-baseline.json` entries point at `schema/0.9/` (no entry added or removed). Compat: none.
+- DOC     CLAUDE.md §3.1 and §9, `README.md`, `schema/README.md`, `examples-guide.md`, `aixm-5.1.1.md` title, `open.md` #4: version 0.9. Decision records and this change log keep 0.5 where they describe the past. Compat: none.
 
 ### 2026-12-29 — 0.9 migration step 3: GRF runway condition reporting moved into the schema (DEC-0006, DEC-0014)
 - ADD     PIXM_Codelists, PIXM_DataTypes: `CodeRunwayThird`, `CodeRunwayCondition` (RWYCC 6 to 0), `CodeContaminantCoverage` (coverage bands) and `CodeGRFContaminant` (single GRF contaminants), each as `…BaseType` + `…Type`. Compat: none. Ref: DEC-0006.

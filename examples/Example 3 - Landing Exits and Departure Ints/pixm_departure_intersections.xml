@@ -4,14 +4,14 @@
              feature per intersection point, with the runway reference point (start of the
              takeoff run), declared distances, pavement bearing strength and entry angle.
   Scenario:  Example 3 - Landing Exits and Departure Ints.
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: DepartureIntersection, RunwayReferencePoint, ElevatedPoint, DeclaredDistances,
              UsageLimitation, BearingStrength.
   Data:      Illustrative only, based on a real aerodrome (LSZH). Elevations are
              illustrative and relabeled to vertical datum EGM_96 (the source gave NAVD88),
              rounded to 4 decimal places. Not for operational use.
 -->
-<gml:FeatureCollection xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd" gml:id="fc_departure_intersections_all">
+<gml:FeatureCollection xmlns:pixm="http://www.pixm.aero/schema/0.9" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd" gml:id="fc_departure_intersections_all">
     <gml:featureMember>
         <pixm:DepartureIntersection gml:id="ext_uuid_c8ff2f82-e28f-4870-97c7-8bdd3c85026b">
             <pixm:timeSlice>

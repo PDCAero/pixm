@@ -4,16 +4,16 @@
              optional, neither replaces the other): the existing SCAP-equivalent
              contamDefinition and the GRF runway condition report.
   Scenario:  Example 7 - GRF Runway Condition Reporting (DEC-0006).
-  PIXM:      0.5
+  PIXM:      0.9
   Exercises: PerformanceRunway, ContaminationDefinition (existing),
              GRFRunwayConditionReport, SurfaceContaminationLayer.
   Data:      Illustrative only, based on a fictional aerodrome (LXXX). Conditions and identifiers
              are fictional. Declared distances are illustrative. Not for operational use.
 -->
-<pixm:PerformanceRunway xmlns:pixm="http://www.pixm.aero/schema/0.5"
+<pixm:PerformanceRunway xmlns:pixm="http://www.pixm.aero/schema/0.9"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd"
+    xsi:schemaLocation="http://www.pixm.aero/schema/0.9 ../../schema/0.9/PIXM_Features.xsd"
     gml:id="prwy_lxxx_28">
     <pixm:timeSlice>
         <pixm:PerformanceRunwayTimeSlice gml:id="prwy_lxxx_28_ts1">
