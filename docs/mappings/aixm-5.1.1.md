@@ -55,6 +55,12 @@ PIXM does not import these AIXM types; it adapts them (DEC-0001, DEC-0004, DEC-0
 | `pixm:BearingStrength/maximumTirePressure` | `aixm:SurfaceCharacteristics/aixm:maxTyrePressurePCN` | equivalent | `pixm:CodeTirePressureCategoryType` = `aixm:CodePCNTyrePressureType` (W, X, Y, Z), closed. | DEC-0005 |
 | `pixm:BearingStrength/evaluationMethod` | `aixm:SurfaceCharacteristics/aixm:evaluationMethodPCN` | equivalent | `pixm:CodePavementEvaluationMethodType` = `aixm:CodePCNMethodType` (TECH, ACFT), closed. | DEC-0005 |
 
+## Obstacle source (DEC-0012)
+| PIXM element | Source element path | Relationship | Notes | Decision |
+|---|---|---|---|---|
+| `pixm:VerticalStructurePropertyType` | `aixm:VerticalStructurePropertyType` | partial | AIXM gives the vertical structure by reference only; PIXM allows inline or by reference (GML 3.2 property pattern). | DEC-0012 |
+| `pixm:ObstaclePropertyType` | `aixm:VerticalStructurePropertyType` | partial | Targets a PIXM `Obstacle`, not an AIXM vertical structure; inline or by reference. | DEC-0012 |
+
 ## No AIXM equivalent
 | PIXM element | Source element path | Relationship | Notes | Decision |
 |---|---|---|---|---|

@@ -4,6 +4,14 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-29 — Obstacle sources inline or by reference, and optional (DEC-0012)
+- ADD     PIXM_Features: `ObstaclePropertyType` and `VerticalStructurePropertyType`: an `Obstacle` / `VerticalStructure` given inline or by `xlink:href` (GML 3.2 property pattern). Compat: none. Ref: DEC-0012.
+- CHANGE  PIXM_Features: `PerformanceObstacleTimeSliceType/sourceObstacle` type `pixm:ObstacleType` → `pixm:ObstaclePropertyType`, and `sourceAIXMObstacle` type `pixm:VerticalStructureType` → `pixm:VerticalStructurePropertyType`. An embedded obstacle is now wrapped: `<sourceObstacle><Obstacle gml:id=…>…</Obstacle></sourceObstacle>`. Compat: breaking. Ref: DEC-0012.
+- CHANGE  PIXM_Features: `PerformanceObstacleTimeSliceType` source choice 1..1 → 0..1 (an entry may have no source). Compat: none. Ref: DEC-0012.
+- DOC     PIXM_Features: `PerformanceObstacleTimeSliceType` and its `heightAboveReference`, `longitudinalDistance`, `lateralDistance`, `obstacleDatum`: definitions and explicit `maxOccurs` (fix on touch); TODO(CCB) notes on the reference elevation of `heightAboveReference` and the side of `lateralDistance`. 9 lint baseline entries removed. Compat: none.
+- CHANGE  examples: the 95 embedded obstacles in Example 1 (`takeoffRequest-01R-{base,UAS,UEV,verbose}.xml`, `takeoffRequest-28R-{base,NOT,TR0}.xml`) and Example 2 (`zrh_phased_obstacles.xml`) wrapped in `pixm:Obstacle`; content unchanged. All validate. Compat: none. Ref: DEC-0012.
+- DOC     decisions: DEC-0012 added. Mapping `aixm-5.1.1.md`: obstacle source rows. `xsd-patterns.md` §6: feature property pattern (later sections renumbered). Known defect E9 note. Compat: none.
+
 ### 2026-12-23 — Example 2 replaced; runway outline, END_TODA datum (DEC-0007, DEC-0011)
 - ADD     PIXM_Features: `PerformanceRunwayTimeSliceType/surfaceExtent` (`gml:SurfacePropertyType`, 0..1): horizontal outline of the runway. Compat: none. Ref: DEC-0011.
 - ADD     PIXM_Codelists: `CodeObstacleDatum` literal `END_TODA` (end of the takeoff distance available). Compat: none. Ref: DEC-0011.

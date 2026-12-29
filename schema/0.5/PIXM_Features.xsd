@@ -143,6 +143,17 @@
 	</xs:sequence>
 	<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
 </xs:complexType>
+	<!-- DEC-0012: vertical structure given inline or by reference. -->
+	<xs:complexType name="VerticalStructurePropertyType">
+		<xs:annotation>
+			<xs:documentation>A property whose value is a Vertical Structure feature, given either inline (the property contains one VerticalStructure element) or by reference (an xlink:href to a VerticalStructure elsewhere in the same document or in another document, and no content). Exactly one of the two is given, never both and never neither. [GML 3.2] [AIXM 5.1.1]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence minOccurs="0" maxOccurs="1">
+			<xs:element ref="pixm:VerticalStructure" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+		<xs:attributeGroup ref="gml:AssociationAttributeGroup"/>
+	</xs:complexType>
 
 	<xs:element name="VerticalStructure" type="pixm:VerticalStructureType" substitutionGroup="pixm:AbstractPIXMFeature"/>
 
@@ -190,26 +201,58 @@
 		</xs:sequence>
 		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
 	</xs:complexType>
+	<!-- DEC-0012: obstacle given inline or by reference. -->
+	<xs:complexType name="ObstaclePropertyType">
+		<xs:annotation>
+			<xs:documentation>A property whose value is an Obstacle feature, given either inline (the property contains one Obstacle element) or by reference (an xlink:href to an Obstacle elsewhere in the same document or in another document, and no content). Exactly one of the two is given, never both and never neither. [GML 3.2] [PIXM]</xs:documentation>
+		</xs:annotation>
+		<xs:sequence minOccurs="0" maxOccurs="1">
+			<xs:element ref="pixm:Obstacle" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="gml:OwnershipAttributeGroup"/>
+		<xs:attributeGroup ref="gml:AssociationAttributeGroup"/>
+	</xs:complexType>
 	
 	<xs:element name="PerformanceObstacleTimeSlice" type="pixm:PerformanceObstacleTimeSliceType" substitutionGroup="pixm:AbstractPIXMTimeSlice"/>
 	<xs:complexType name="PerformanceObstacleTimeSliceType">
+		<xs:annotation>
+			<xs:documentation>The state of a Performance Obstacle during one period of validity: one entry of a performance obstacle set, placing an obstacle relative to the runway for a takeoff or landing performance calculation. [PIXM]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<xs:element name="heightAboveReference" type="pixm:ValDistanceVerticalType" minOccurs="1"/>
-					<xs:element name="longitudinalDistance" type="pixm:ValDistanceType" minOccurs="1"/>
-					<xs:element name="lateralDistance" type="pixm:ValDistanceType" minOccurs="0"/>
-					<xs:element name="obstacleDatum" type="pixm:CodeObstacleDatumType" minOccurs="0"/>
-					<!-- DEC-0009: exactly one source per obstacle entry. -->
-					<xs:choice minOccurs="1" maxOccurs="1">
-						<xs:element name="sourceObstacle" type="pixm:ObstacleType" minOccurs="1" maxOccurs="1">
+					<!-- TODO(CCB): reference elevation of heightAboveReference (obstacle datum point, runway end, aerodrome elevation?). -->
+					<xs:element name="heightAboveReference" type="pixm:ValDistanceVerticalType" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The height of the top of the obstacle above the reference elevation used for the performance calculation; positive upward. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="longitudinalDistance" type="pixm:ValDistanceType" minOccurs="1" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The distance of the obstacle from the obstacle datum point, measured along the runway centerline and its extension in the direction of the operation; never negative, so an obstacle before a datum point is measured from an earlier one. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- TODO(CCB): side of the centerline (left / right) is not stated. -->
+					<xs:element name="lateralDistance" type="pixm:ValDistanceType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The distance of the obstacle from the runway centerline or its extension, measured perpendicular to it. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="obstacleDatum" type="pixm:CodeObstacleDatumType" minOccurs="0" maxOccurs="1">
+						<xs:annotation>
+							<xs:documentation>The point on the runway from which the longitudinal distance of the obstacle is measured. [PIXM]</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<!-- DEC-0012: at most one source per obstacle entry (was exactly one, DEC-0009); each given inline or by reference. -->
+					<xs:choice minOccurs="0" maxOccurs="1">
+						<xs:element name="sourceObstacle" type="pixm:ObstaclePropertyType" minOccurs="1" maxOccurs="1">
 							<xs:annotation>
-								<xs:documentation>The obstacle, described as a PIXM obstacle, that this entry places relative to the runway. [PIXM]</xs:documentation>
+								<xs:documentation>The obstacle, described as a PIXM obstacle, that this entry places relative to the runway, given inline or by reference. [PIXM]</xs:documentation>
 							</xs:annotation>
 						</xs:element>
-						<xs:element name="sourceAIXMObstacle" type="pixm:VerticalStructureType" minOccurs="1" maxOccurs="1">
+						<xs:element name="sourceAIXMObstacle" type="pixm:VerticalStructurePropertyType" minOccurs="1" maxOccurs="1">
 							<xs:annotation>
-								<xs:documentation>The obstacle, described as a vertical structure following AIXM, that this entry places relative to the runway. [AIXM 5.1.1]</xs:documentation>
+								<xs:documentation>The obstacle, described as a vertical structure following AIXM, that this entry places relative to the runway, given inline or by reference. [AIXM 5.1.1]</xs:documentation>
 							</xs:annotation>
 						</xs:element>
 					</xs:choice>

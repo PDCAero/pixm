@@ -28,4 +28,4 @@ task (CLAUDE.md §4.3); remove each item when fixed and log it in `CHANGELOG.md`
 | E6 | `gml:id` values contain colons (`urn:uuid:obs-…`); `gml:id` must be an NCName | Example 1 `takeoffRequest-28R_PNV.xml` |
 | E7 | Feature properties placed directly on the feature (no time slice), and time slices / `obstacleSet` placed directly in `gml:featureMember` | `obstacleSet` in Example 1 `takeoffRequest-28R_PNV.xml` |
 | E8 | Time slices have no `pixm:interpretation`, which the schema requires | Example 1 `takeoffRequest-28R_PNV.xml` |
-| E9 | Example 1 `takeoffRequest-28R_PNV.xml` fails validation (83 errors on 2026-12-23; held for its UAS and VFR source data, DEC-0010). All other examples replaced or deleted under DEC-0007 | `python tools/validate.py` |
+| E9 | Example 1 `takeoffRequest-28R_PNV.xml` fails validation (83 errors on 2026-12-23; held for its UAS and VFR source data, DEC-0010; GML files to be re-exported, DEC-0012). All other examples replaced or deleted under DEC-0007 | `python tools/validate.py` |
