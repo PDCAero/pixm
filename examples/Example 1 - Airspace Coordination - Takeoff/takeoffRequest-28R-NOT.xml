@@ -20,6 +20,8 @@
                1221) exceed amslHeight in places, so their meaning is unclear
                (TODO(VERIFY))
              - 3D polygon -> 2D (height kept in amslHeight)
+             - identifier 06-034143 of obstacle obs_28r_twyz_notam omitted: it is the
+               identifier of another obstacle (localizer 06-034143) (CCB decision)
              - interpretation TEMP_DELTA -> TEMPDELTA
              - obstacle entry type moved to the obstacle (Obstacle/type)
              - obstacleDatum DER -> END_TORA
@@ -215,7 +217,6 @@
                                                             <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
                                                             <pixm:sourceObstacle>
                                                                 <pixm:Obstacle gml:id="obs_28r_twyz_notam">
-                                                                    <gml:identifier codeSpace="urn:x-example:obstacle">06-034143</gml:identifier>
                                                                     <pixm:timeSlice>
                                                                         <pixm:ObstacleTimeSlice gml:id="obs_28r_twyz_notam_ts1">
                                                                             <gml:validTime>

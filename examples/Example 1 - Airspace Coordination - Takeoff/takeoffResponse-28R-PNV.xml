@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Purpose:   Takeoff performance response to the runway 28R request with the NOTAM work area,
-             UAS areas and VFR flyways as obstacles. That request (takeoffRequest-28R-PNV.xml) is
-             not yet rewritten: its UAS and VFR obstacle data are awaited.
+             UAS areas and VFR flyways as obstacles (takeoffRequest-28R-PNV.xml).
   Scenario:  Example 1 - Airspace Coordination - Takeoff.
   PIXM:      0.5
   Exercises: TakeoffResponse, ThrustSettingResult, TakeoffRunwayResult,

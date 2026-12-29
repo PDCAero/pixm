@@ -57,6 +57,15 @@ Checked against the cached schemas:
    start with a digit: as exported, element names such as `ogr:28r_straight_uas_obs` are
    not well-formed XML and `gml:id` values such as `28r_straight_uas_obs.6` are not NCNames.
 
+6. **UAS areas without an AMSL height:** `ObstacleTimeSliceType/amslHeight` is made optional
+   (DEC-0009 rule), as the old data gives no AMSL height for the UAS areas and the linked
+   GML bands do not match the confirmed heights. The VFR flyways take their ceiling
+   (`ceiling_ft`) as `amslHeight`. Could return to mandatory with a nil value after the
+   0.9 nil fix (known defect S16). (Decided 2026-12-29, converting the PNV request.)
+7. **Duplicate identifier:** the taxiway Z work area carried the localizer's identifier
+   06-034143 in the old data. It is removed from that obstacle in the 28R NOT and PNV
+   requests. (Decided 2026-12-29.)
+
 ## Rationale
 - One property type serves both uses, follows GML, and keeps the XSD regular for UML
   generation.
@@ -82,4 +91,7 @@ Checked against the cached schemas:
   31,768 ft; 28R TR0 terrain, 593 ft at 30,304 ft; 01R UAS, 2,164 ft at 98,555 ft). The
   legacy entry type (e.g. "Terrain+Trees") has no element without a source obstacle and is
   kept as a comment. TODO(CCB): whether terrain needs its own source type (DEC-0010).
-- `takeoffRequest-28R_PNV.xml` is converted once the GML files are re-exported.
+- `takeoffRequest-28R_PNV.xml`: converted on 2026-12-29 as `takeoffRequest-28R-PNV.xml`,
+  after the CCB re-exported the GML files as `uas-28r-straight.gml` / `vfr-28r-straight.gml`.
+  Their feature `gml:id`s (`28r_straight_uas_obs.N`) still start with a digit; the polygon
+  ids, which the request links to, are valid.

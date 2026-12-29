@@ -58,14 +58,14 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMTimeSliceType">
 				<xs:sequence>
-					<!-- TODO(CCB): amslHeight is mandatory (open.md #8). -->
 					<!-- DEC-0010: optional (was mandatory; DEC-0009 rule). -->
 					<xs:element name="aglHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>The height of the highest point of the obstacle above the ground at its base, positive upward. [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="amslHeight" type="pixm:ValDistanceVerticalType" minOccurs="1" maxOccurs="1">
+					<!-- DEC-0012: optional (was mandatory; DEC-0009 rule). -->
+					<xs:element name="amslHeight" type="pixm:ValDistanceVerticalType" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>The elevation of the highest point of the obstacle above mean sea level, positive upward. [PIXM]</xs:documentation>
 						</xs:annotation>

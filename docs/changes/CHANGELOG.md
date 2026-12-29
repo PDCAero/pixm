@@ -4,6 +4,14 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-29 — Example 1 runway 28R PNV request replaced; obstacle amslHeight optional (DEC-0007, DEC-0012)
+- CHANGE  PIXM_Features: `ObstacleTimeSliceType/amslHeight` mandatory → optional (0..1) (DEC-0009 rule: the UAS areas of the 28R PNV request have no AMSL height). Compat: none. Ref: DEC-0012.
+- ADD     examples: `takeoffRequest-28R-PNV.xml` replaces `takeoffRequest-28R_PNV.xml` (renamed, DEC-0007), rewritten against 0.5 with the same content: 19 obstacle-set entries linking by `xlink:href` to 18 of the 25 obstacles that are separate members of the `gml:FeatureCollection` (the taxiway Z work area used by two entries; seven obstacles unused, as in the old file); the five UAS areas and two VFR flyways are obstacles whose `surfaceExtent` links to a polygon in `uas-28r-straight.gml` / `vfr-28r-straight.gml`. Validates. Compat: none. Ref: DEC-0007, DEC-0012.
+- FIX     examples (28R PNV): `TEMP_DELTA` → `TEMPDELTA`; DER → `END_TORA`; numObs 18 → 19 (entries written); `gml:id` `urn:uuid:obs-…` → `obs_…`; entry `type` moved to the obstacle; obstacle `geometry` → `surfaceExtent` / `linearExtent` (2D); splay `FAA_AC120-91` → `FAA_AC120_91`, growth rate 0.06125 → 6.125 percent; time `2025-06-11 23:00:00Z` → `2025-06-11T23:00:00Z`; obstacle `06-034143` copied from the base request; UAS heights 344 / 744 / 994 ft kept (CCB; linked bands differ, TODO(VERIFY)); VFR `amslHeight` = flyway ceiling. Compat: none. Ref: DEC-0012.
+- FIX     examples (28R NOT, PNV): `gml:identifier` 06-034143 removed from the taxiway Z work area (it is the localizer's identifier). Compat: none. Ref: DEC-0012.
+- REMOVE  examples (28R PNV): `contextUsage`, `runwayIdent` / `runwayName`. Listed in the file header. Compat: none.
+- DOC     examples: `takeoffResponse-28R-PNV.xml` header no longer says its request is awaited. Known defects E4, E6, E7, E8, E9 removed (fixed); S14 count note. DEC-0012: decisions 6 and 7. Compat: none.
+
 ### 2026-12-29 — Obstacle entries without a source restored (DEC-0012)
 - CHANGE  examples (Example 1): obstacle-set entries without a source obstacle, dropped under DEC-0009, restored as the last entry of their set with datum DER → `END_TORA`: `takeoffRequest-28R-base.xml` and `-NOT.xml` (806 ft at 31,768 ft; numObs 17 → 18), `takeoffRequest-28R-TR0.xml` (593 ft at 30,304 ft; numObs 10 → 11), `takeoffRequest-01R-UAS.xml` (2,164 ft at 98,555 ft, lateral 0 ft; numObs 6 → 7). Legacy entry types "Terrain+Trees" / "Terrain + Vegetation" kept as XML comments (no element without a source obstacle). Headers updated. Compat: none. Ref: DEC-0012.
 

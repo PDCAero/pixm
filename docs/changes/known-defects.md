@@ -18,14 +18,8 @@ task (CLAUDE.md §4.3); remove each item when fixed and log it in `CHANGELOG.md`
 | S11 | Property elements without explicit `minOccurs`/`maxOccurs` (89 lint warnings) | `PIXM_Features`, `PIXM_AbstractGML_ObjectTypes`, `PIXM_DataTypes` | No |
 | S12 | Documentation largely absent (1,627 `DOC` lint warnings) | all | No (fix on touch; bulk pass optional) |
 | S13 | Feature types named `…Extension` that are not extensions | `AircraftConfigurationExtension`, `LandingAircraftConfigurationExtension` | Yes (open.md #7) |
-| S14 | 69 properties (16 made optional by DEC-0009 to DEC-0011) mandatory (`minOccurs="1"`) against the optional-by-default principle | `PIXM_Features` | Yes (open.md #8) |
+| S14 | 69 properties (17 made optional by DEC-0009 to DEC-0012) mandatory (`minOccurs="1"`) against the optional-by-default principle | `PIXM_Features` | Yes (open.md #8) |
 | S16 | `nilReason` cannot mark a missing value: no property is `nillable` and an empty value never matches its base type, so `<x nilReason="unknown"/>` is always invalid | all value types (`Code…`, `Val…`, `Text…`) | Yes (0.9 global edits; DEC-0009) |
 
 ## Examples (`known-defects` branch)
-| # | Defect | Where |
-|---|---|---|
-| E4 | Headers lack the illustrative-data statement and PIXM version | Example 1 `takeoffRequest-28R_PNV.xml` |
-| E6 | `gml:id` values contain colons (`urn:uuid:obs-…`); `gml:id` must be an NCName | Example 1 `takeoffRequest-28R_PNV.xml` |
-| E7 | Feature properties placed directly on the feature (no time slice), and time slices / `obstacleSet` placed directly in `gml:featureMember` | `obstacleSet` in Example 1 `takeoffRequest-28R_PNV.xml` |
-| E8 | Time slices have no `pixm:interpretation`, which the schema requires | Example 1 `takeoffRequest-28R_PNV.xml` |
-| E9 | Example 1 `takeoffRequest-28R_PNV.xml` fails validation (83 errors on 2026-12-23; held for its UAS and VFR source data, DEC-0010; GML files to be re-exported, DEC-0012). All other examples replaced or deleted under DEC-0007 | `python tools/validate.py` |
+None open. E1 to E9 were fixed by replacing the legacy examples (DEC-0007, 2026-12-29).
