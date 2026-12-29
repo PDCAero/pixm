@@ -21,7 +21,6 @@
                (TODO(VERIFY))
              - 3D polygon -> 2D (height kept in amslHeight)
              - interpretation TEMP_DELTA -> TEMPDELTA
-             - numObs 18 -> 17 (entries written)
              - obstacle entry type moved to the obstacle (Obstacle/type)
              - obstacleDatum DER -> END_TORA
              - splayTypicalGrowthRate 0.06125 (ratio) -> 6.125 percent
@@ -30,8 +29,6 @@
              - contextUsage = Demonstration - 28R NOTAM
              - runwayIdent = 28R
              - runwayName = 28R-BASE
-             - obstacleDefinition = entry without source obstacle (height 806, distance
-               31768) - DEC-0009
 -->
 <pixm:TakeoffRequest xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="request" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd">
     <pixm:timeSlice>
@@ -201,7 +198,7 @@
                                                 </gml:validTime>
                                                 <pixm:interpretation>BASELINE</pixm:interpretation>
                                                 <pixm:sequenceNumber>1</pixm:sequenceNumber>
-                                                <pixm:numObs>17</pixm:numObs>
+                                                <pixm:numObs>18</pixm:numObs>
                                                 <pixm:referencePointName>DER</pixm:referencePointName>
                                                 <pixm:obstacleDefinition gml:id="obs_entry">
                                                     <pixm:timeSlice>
@@ -964,6 +961,23 @@
                                                                     </pixm:timeSlice>
                                                                 </pixm:Obstacle>
                                                             </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_18">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_18_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_18_tp1">
+                                                                    <gml:beginPosition>2025-06-11T00:00:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <!-- Legacy entry type "Terrain+Trees": no element for it in an entry without a source obstacle (DEC-0012). -->
+                                                            <pixm:heightAboveReference uom="FT">806</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">31768</pixm:longitudinalDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
                                                         </pixm:PerformanceObstacleTimeSlice>
                                                     </pixm:timeSlice>
                                                 </pixm:obstacleDefinition>

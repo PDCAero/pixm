@@ -19,7 +19,7 @@
   Changed:
              - horizontalAccuracy with nilReason and no value omitted (empty values do not
                validate)
-             - numObs 5 -> 6 (entries written)
+             - numObs 5 -> 7 (entries written)
              - obstacleDatum DER -> END_TORA
              - point labeled CRS84 but latitude first -> EPSG::4326
              - splay polygon without srsName -> EPSG::2227 (TODO(VERIFY))
@@ -34,8 +34,6 @@
              - obstacleSet = dangling reference #obs-set-01R-base
              - contextUsage = PIXM Test
              - lifecycleStageStatus = ACTIVE
-             - obstacleDefinition = entry without source obstacle (height 2164, distance
-               98555) - DEC-0009
 -->
 <pixm:TakeoffRequest xmlns:pixm="http://www.pixm.aero/schema/0.5" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="request" xsi:schemaLocation="http://www.pixm.aero/schema/0.5 ../../schema/0.5/PIXM_Features.xsd">
     <pixm:timeSlice>
@@ -229,7 +227,7 @@
                                                 </gml:validTime>
                                                 <pixm:interpretation>BASELINE</pixm:interpretation>
                                                 <pixm:sequenceNumber>1</pixm:sequenceNumber>
-                                                <pixm:numObs>6</pixm:numObs>
+                                                <pixm:numObs>7</pixm:numObs>
                                                 <pixm:referencePointName>DER</pixm:referencePointName>
                                                 <pixm:obstacleDefinition gml:id="obs_entry">
                                                     <pixm:timeSlice>
@@ -516,6 +514,23 @@
                                                                     </pixm:timeSlice>
                                                                 </pixm:Obstacle>
                                                             </pixm:sourceObstacle>
+                                                        </pixm:PerformanceObstacleTimeSlice>
+                                                    </pixm:timeSlice>
+                                                </pixm:obstacleDefinition>
+                                                <pixm:obstacleDefinition gml:id="obs_entry_7">
+                                                    <pixm:timeSlice>
+                                                        <pixm:PerformanceObstacleTimeSlice gml:id="obs_entry_7_ts1">
+                                                            <gml:validTime>
+                                                                <gml:TimePeriod gml:id="obs_entry_7_tp1">
+                                                                    <gml:beginPosition>2025-06-11T04:40:00Z</gml:beginPosition>
+                                                                    <gml:endPosition indeterminatePosition="unknown"/>
+                                                                </gml:TimePeriod>
+                                                            </gml:validTime>
+                                                            <pixm:interpretation>BASELINE</pixm:interpretation>
+                                                            <pixm:heightAboveReference uom="FT">2164</pixm:heightAboveReference>
+                                                            <pixm:longitudinalDistance uom="FT">98555</pixm:longitudinalDistance>
+                                                            <pixm:lateralDistance uom="FT">0</pixm:lateralDistance>
+                                                            <pixm:obstacleDatum>END_TORA</pixm:obstacleDatum>
                                                         </pixm:PerformanceObstacleTimeSlice>
                                                     </pixm:timeSlice>
                                                 </pixm:obstacleDefinition>

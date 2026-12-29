@@ -77,7 +77,9 @@ Checked against the cached schemas:
   Schematron rule; `rules/` has no rules or tooling yet. TODO(CCB).
 - Reference elevation of `heightAboveReference`, and the side of `lateralDistance`
   (TODO(CCB) notes in the schema).
-- The three legacy entries dropped for lacking a source (DEC-0009 decision 2) could now be
-  restored without one: 28R base and NOT terrain (806 ft at 31,768 ft), 28R TR0 terrain
-  (593 ft at 30,304 ft), 01R UAS (2,164 ft at 98,555 ft).
+- The three legacy entries dropped for lacking a source (DEC-0009 decision 2): restored
+  without a source on 2026-12-29 at the CCB's request (28R base and NOT terrain, 806 ft at
+  31,768 ft; 28R TR0 terrain, 593 ft at 30,304 ft; 01R UAS, 2,164 ft at 98,555 ft). The
+  legacy entry type (e.g. "Terrain+Trees") has no element without a source obstacle and is
+  kept as a comment. TODO(CCB): whether terrain needs its own source type (DEC-0010).
 - `takeoffRequest-28R_PNV.xml` is converted once the GML files are re-exported.

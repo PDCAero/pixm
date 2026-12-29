@@ -4,6 +4,9 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-29 — Obstacle entries without a source restored (DEC-0012)
+- CHANGE  examples (Example 1): obstacle-set entries without a source obstacle, dropped under DEC-0009, restored as the last entry of their set with datum DER → `END_TORA`: `takeoffRequest-28R-base.xml` and `-NOT.xml` (806 ft at 31,768 ft; numObs 17 → 18), `takeoffRequest-28R-TR0.xml` (593 ft at 30,304 ft; numObs 10 → 11), `takeoffRequest-01R-UAS.xml` (2,164 ft at 98,555 ft, lateral 0 ft; numObs 6 → 7). Legacy entry types "Terrain+Trees" / "Terrain + Vegetation" kept as XML comments (no element without a source obstacle). Headers updated. Compat: none. Ref: DEC-0012.
+
 ### 2026-12-29 — Obstacle sources inline or by reference, and optional (DEC-0012)
 - ADD     PIXM_Features: `ObstaclePropertyType` and `VerticalStructurePropertyType`: an `Obstacle` / `VerticalStructure` given inline or by `xlink:href` (GML 3.2 property pattern). Compat: none. Ref: DEC-0012.
 - CHANGE  PIXM_Features: `PerformanceObstacleTimeSliceType/sourceObstacle` type `pixm:ObstacleType` → `pixm:ObstaclePropertyType`, and `sourceAIXMObstacle` type `pixm:VerticalStructureType` → `pixm:VerticalStructurePropertyType`. An embedded obstacle is now wrapped: `<sourceObstacle><Obstacle gml:id=…>…</Obstacle></sourceObstacle>`. Compat: breaking. Ref: DEC-0012.
