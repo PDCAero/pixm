@@ -239,49 +239,49 @@
               <pixm:longitudinalDistance uom="FT">10752</pixm:longitudinalDistance>
               <pixm:obstacleDatum>DER</pixm:obstacleDatum>
               <pixm:type>UAS Area</pixm:type>
-              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#urn:uuid:uas-obs1-1"/>
+              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#28r_straight_uas_obs.6"/>
           </pixm:obstacleDefinition>
           <pixm:obstacleDefinition>
               <pixm:geomHeight uom="FT">244</pixm:geomHeight>
               <pixm:longitudinalDistance uom="FT">14109</pixm:longitudinalDistance>
               <pixm:obstacleDatum>DER</pixm:obstacleDatum>
               <pixm:type>UAS Area</pixm:type>
-              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#urn:uuid:uas-obs1-2"/>
+              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#28r_straight_uas_obs.10"/>
           </pixm:obstacleDefinition>
           <pixm:obstacleDefinition>
               <pixm:geomHeight uom="FT">344</pixm:geomHeight>
               <pixm:longitudinalDistance uom="FT">18049</pixm:longitudinalDistance>
               <pixm:obstacleDatum>DER</pixm:obstacleDatum>
               <pixm:type>UAS Area</pixm:type>
-              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#urn:uuid:uas-obs1-3"/>
+              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#28r_straight_uas_obs.11"/>
           </pixm:obstacleDefinition>
           <pixm:obstacleDefinition>
               <pixm:geomHeight uom="FT">744</pixm:geomHeight>
               <pixm:longitudinalDistance uom="FT">20765</pixm:longitudinalDistance>
               <pixm:obstacleDatum>DER</pixm:obstacleDatum>
               <pixm:type>UAS Area</pixm:type>
-              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#urn:uuid:uas-obs1-4"/>
+              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#28r_straight_uas_obs.14"/>
           </pixm:obstacleDefinition>
           <pixm:obstacleDefinition>
               <pixm:geomHeight uom="FT">994</pixm:geomHeight>
               <pixm:longitudinalDistance uom="FT">25653</pixm:longitudinalDistance>
               <pixm:obstacleDatum>DER</pixm:obstacleDatum>
               <pixm:type>UAS Area</pixm:type>
-              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#urn:uuid:uas-obs1-5"/>
+              <pixm:sourceObstacle xlink:href="./28r-straight-uas-obs.gml#28r_straight_uas_obs.17"/>
           </pixm:obstacleDefinition>
           <pixm:obstacleDefinition>
               <pixm:geomHeight uom="FT">1594</pixm:geomHeight>
               <pixm:longitudinalDistance uom="FT">32201</pixm:longitudinalDistance>
               <pixm:obstacleDatum>DER</pixm:obstacleDatum>
               <pixm:type>VFR Flyway</pixm:type>
-              <pixm:sourceObstacle xlink:href="./28r-straight-vfr.gml#urn:uuid:vfr1"/>
+              <pixm:sourceObstacle xlink:href="./28r-straight-vfr.gml#28r_straight_vfr.2"/>
           </pixm:obstacleDefinition>
           <pixm:obstacleDefinition>
               <pixm:geomHeight uom="FT">1994</pixm:geomHeight>
               <pixm:longitudinalDistance uom="FT">39432</pixm:longitudinalDistance>
               <pixm:obstacleDatum>DER</pixm:obstacleDatum>
               <pixm:type>VFR Flyway</pixm:type>
-              <pixm:sourceObstacle xlink:href="./28r-straight-vfr.gml#urn:uuid:vfr2"/>
+              <pixm:sourceObstacle xlink:href="./28r-straight-vfr.gml#28r_straight_vfr.3"/>
           </pixm:obstacleDefinition>
           <pixm:splayDefinition>
             <pixm:expandedSplayForTurns>false</pixm:expandedSplayForTurns>
