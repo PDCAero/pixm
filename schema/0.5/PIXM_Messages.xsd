@@ -91,7 +91,7 @@
 							<xs:documentation>UTC date and time at which the response was generated, as an ISO 8601 dateTime (e.g. 2026-05-01T13:45:00Z). [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="success" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+					<xs:element name="success" type="pixm:CodeYesNoType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Whether the request was processed successfully (YES) or not (NO). [PIXM]</xs:documentation>
 						</xs:annotation>
@@ -161,17 +161,17 @@
 			<xs:documentation>The operational status of a single runway direction (runway end): whether it is open for landing and whether it is open for takeoff. [PIXM]</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
-			<xs:element name="openLanding" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+			<xs:element name="openLanding" type="pixm:CodeYesNoType" nillable="true" minOccurs="0" maxOccurs="1">
 				<xs:annotation>
 					<xs:documentation>Whether the runway direction is open for landing operations (YES) or closed to them (NO). [PIXM]</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="openTakeoff" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+			<xs:element name="openTakeoff" type="pixm:CodeYesNoType" nillable="true" minOccurs="0" maxOccurs="1">
 				<xs:annotation>
 					<xs:documentation>Whether the runway direction is open for takeoff operations (YES) or closed to them (NO). [PIXM]</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="runwayDirectionDesignator" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
+			<xs:element name="runwayDirectionDesignator" type="pixm:TextDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
 				<xs:annotation>
 					<xs:documentation>Designator of the runway direction to which the status applies, as published for the aerodrome (e.g. 28L, 09R). [AIXM 5.1.1]</xs:documentation>
 				</xs:annotation>
@@ -188,12 +188,12 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMRequestTimeSliceType">
 				<xs:sequence>
-					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" minOccurs="0" maxOccurs="1">
+					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Designator of the aerodrome for which runway status is requested (e.g. the ICAO location indicator LSZH). [AIXM 5.1.1]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="provideNextExpectedChange" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+					<xs:element name="provideNextExpectedChange" type="pixm:CodeYesNoType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Whether the response is to include the next expected change to runway status (YES) or not (NO). [PIXM]</xs:documentation>
 						</xs:annotation>
@@ -244,7 +244,7 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMResponseTimeSliceType">
 				<xs:sequence>
-					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" minOccurs="0" maxOccurs="1">
+					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Designator of the aerodrome to which the runway status applies (e.g. the ICAO location indicator LSZH). [AIXM 5.1.1]</xs:documentation>
 						</xs:annotation>
@@ -295,7 +295,7 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMNotificationTimeSliceType">
 				<xs:sequence>
-					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" minOccurs="0" maxOccurs="1">
+					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Designator of the aerodrome to which the runway status applies (e.g. the ICAO location indicator LSZH). [AIXM 5.1.1]</xs:documentation>
 						</xs:annotation>
@@ -349,27 +349,27 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMNotificationTimeSliceType">
 				<xs:sequence>
-					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" minOccurs="0" maxOccurs="1">
+					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Designator of the aerodrome at which the runway access point is located (e.g. the ICAO location indicator LSZH). [AIXM 5.1.1]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="runwayDirectionDesignator" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
+					<xs:element name="runwayDirectionDesignator" type="pixm:TextDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Designator of the runway direction that the runway access point serves (e.g. 10, 28L). [AIXM 5.1.1]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="designator" type="pixm:TextDesignatorType" minOccurs="0" maxOccurs="1">
+					<xs:element name="designator" type="pixm:TextDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>The designator of the runway access point (departure intersection or landing exit) whose status is given (e.g. B9). [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="closed" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+					<xs:element name="closed" type="pixm:CodeYesNoType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Whether the runway access point is physically closed (YES), for example for works, or open (NO). A closed point is never active. [PIXM]</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="active" type="pixm:CodeYesNoType" minOccurs="0" maxOccurs="1">
+					<xs:element name="active" type="pixm:CodeYesNoType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Whether the runway access point is currently in use by air traffic control (YES) or not (NO). An open point may be inactive. [PIXM]</xs:documentation>
 						</xs:annotation>
@@ -482,7 +482,7 @@
 		<xs:complexContent>
 			<xs:extension base="pixm:AbstractPIXMNotificationTimeSliceType">
 				<xs:sequence>
-					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" minOccurs="0" maxOccurs="1">
+					<xs:element name="aerodromeDesignator" type="pixm:CodeAirportHeliportDesignatorType" nillable="true" minOccurs="0" maxOccurs="1">
 						<xs:annotation>
 							<xs:documentation>Designator of the aerodrome at or near which the obstructions are located (e.g. the ICAO location indicator LSZH). [AIXM 5.1.1]</xs:documentation>
 						</xs:annotation>

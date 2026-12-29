@@ -141,7 +141,7 @@ AIXM 5.1.1 pattern (DEC-0003): the feature's `timeSlice` property holds a
   <xs:complexContent>
     <xs:extension base="pixm:AbstractPIXMTimeSliceType">
       <xs:sequence>
-        <xs:element name="zeroFuelWeight" type="pixm:ValWeightType" minOccurs="0" maxOccurs="1">
+        <xs:element name="zeroFuelWeight" type="pixm:ValWeightType" nillable="true" minOccurs="0" maxOccurs="1">
           <xs:annotation><xs:documentation>… [PIXM]</xs:documentation></xs:annotation>
         </xs:element>
         <!-- … -->
@@ -188,6 +188,17 @@ Instance:
 
 The abstract substitution heads are `pixm:AbstractPIXMFeature` (in
 `gml:AbstractFeature`) and `pixm:AbstractPIXMTimeSlice` (in `gml:AbstractTimeSlice`).
+
+**Value properties are nillable** (DEC-0014, AIXM 5.1.1 pattern). Every property typed
+with a `Code…Type`, `Val…Type` or `Text…Type` has `nillable="true"`, so a value that is
+known to be missing can be sent with its reason instead of being left out. Features, time
+slices and other complex blocks are not nillable. A missing value is written with
+`xsi:nil="true"` and `nilReason`; a measure keeps its required `uom` even when nil:
+
+```xml
+<pixm:firstSegLimitWeight xsi:nil="true" nilReason="unknown" uom="LB"/>
+<pixm:contamType xsi:nil="true" nilReason="unknown"/>
+```
 
 ## 6. Feature property: inline or by reference
 
@@ -236,3 +247,4 @@ AIXM feature identifier plus an optional human-readable designator.
 - `minOccurs` and `maxOccurs` explicit; `minOccurs="0"` unless the parent is meaningless without it.
 - No XSD primitives directly on properties.
 - Measures follow the units rule.
+- Properties typed with a `Code…Type`, `Val…Type` or `Text…Type` have `nillable="true"`.

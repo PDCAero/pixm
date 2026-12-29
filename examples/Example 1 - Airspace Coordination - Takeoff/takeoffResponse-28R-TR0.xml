@@ -2,7 +2,7 @@
 <!--
   Purpose:   Takeoff performance response to takeoffRequest-28R-TR0.xml (NOTAM work area, turn,
              landing gear extended). The first- and second-segment limit weights had no value in
-             the old file and are omitted.
+             the old file and are given as nil values (S16, DEC-0014).
   Scenario:  Example 1 - Airspace Coordination - Takeoff.
   PIXM:      0.5
   Exercises: TakeoffResponse, ThrustSettingResult, TakeoffRunwayResult,
@@ -15,8 +15,8 @@
   Changed:
              - 3D profile point positions -> 2D (height kept in heightAboveReference /
                pressureAltitude)
-             - firstSegLimitWeight with nilReason and no value omitted (empty values do not
-               validate)
+             - firstSegLimitWeight with nilReason and no value -> xsi:nil="true",
+               nilReason="unknown", uom kept (DEC-0014)
              - inputId 0abcd1234-5678-90ab-cdef-1234567890ab ->
                abcd1234-5678-90ab-cdef-1234567890ab (9 characters in the first group: not a
                UUID; request and response changed alike)
@@ -25,8 +25,8 @@
              - oeiTOR had no uom: FT taken from the other distances in the same block
              - pressureAltitude rounded to 4 decimal places (schema limit)
              - profile points labeled CRS83 but latitude first -> 4269
-             - secondSegLimitWeight with nilReason and no value omitted (empty values do
-               not validate)
+             - secondSegLimitWeight with nilReason and no value -> xsi:nil="true",
+               nilReason="unknown", uom kept (DEC-0014)
   Dropped (listed in docs/changes/CHANGELOG.md):
              - contextUsage = Demonstration - 28R + TRN + Gear Down
              - V1SpeedType = BALANCED
@@ -490,8 +490,10 @@
                         <pixm:brakeEnergyLimitWeight uom="LB">188978</pixm:brakeEnergyLimitWeight>
                         <pixm:fieldLengthLimitWeight uom="LB">190000</pixm:fieldLengthLimitWeight>
                         <pixm:finalSegLimitWeight uom="LB">183151</pixm:finalSegLimitWeight>
+                        <pixm:firstSegLimitWeight xsi:nil="true" nilReason="unknown" uom="LB"/>
                         <pixm:maxStructuralTOLimitWeight uom="LB">190000</pixm:maxStructuralTOLimitWeight>
                         <pixm:obstacleLimitWeight uom="LB">179172</pixm:obstacleLimitWeight>
+                        <pixm:secondSegLimitWeight xsi:nil="true" nilReason="unknown" uom="LB"/>
                         <pixm:tireSpeedLimitWeight uom="LB">190000</pixm:tireSpeedLimitWeight>
                     </pixm:TakeoffWeightLimitResultTimeSlice>
                 </pixm:timeSlice>

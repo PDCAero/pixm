@@ -4,6 +4,11 @@ One line per change to the schema or examples. Format: `docs/process/ccb-process
 
 ## 0.5 (unreleased)
 
+### 2026-12-29 — 0.9 migration step 2: value properties nillable (known defect S16, DEC-0014)
+- CHANGE  PIXM_Features (448), PIXM_Messages (14), PIXM_DataTypes (2): `nillable="true"` added to all 464 property elements typed with a `Code…Type`, `Val…Type` or `Text…Type` (79 types, all carrying `nilReason`). A missing value is now valid as `<x xsi:nil="true" nilReason="…"/>`; a measure keeps its required `uom`. Types, multiplicities and meanings unchanged; existing instances stay valid (known defect S16). Compat: none. Ref: DEC-0014.
+- CHANGE  examples (28R TR0 response): `firstSegLimitWeight` and `secondSegLimitWeight`, omitted in the 0.5 rewrite because empty values did not validate, restored as `xsi:nil="true" nilReason="unknown" uom="LB"`; header updated. Validates. Compat: none. Ref: DEC-0014.
+- DOC     `xsd-patterns.md` §5: nillable value properties and the nil form; §8 checklist item. `examples-guide.md`: how to write a missing value. DEC-0014: decision 8 (a nil measure keeps its `uom`). Known defect S16 removed (fixed). Compat: none.
+
 ### 2026-12-29 — 0.9 migration step 1: known defects S4, S6, S7, S8, S11 (DEC-0014)
 - FIX     PIXM_Features: `PerformanceProfile` element given `substitutionGroup="pixm:AbstractPIXMFeature"` (was missing; known defect S4). Compat: none. Ref: DEC-0014.
 - CHANGE  PIXM_Measures: `uom` optional → required on the 14 measure types that had one (`ValAngleType`, `ValBearingType`, `ValBrakeEnergyType`, `ValDepthType`, `ValDistanceType`, `ValDistanceSignedType`, `ValDistanceVerticalType`, `ValDurationType`, `ValFLType`, `ValPressureType`, `ValSpeedType`, `ValTemperatureType`, `ValThrustSettingType`, `ValWeightType`) (known defect S6). Compat: breaking (a value without `uom` is now invalid). Ref: DEC-0001, DEC-0014.

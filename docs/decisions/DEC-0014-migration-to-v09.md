@@ -31,7 +31,7 @@
 2. **S16 scope: all value properties.** Every property typed with a `Code…`, `Val…` or
    `Text…` type (not features, time slices or other complex blocks) gets
    `nillable="true"`, as in AIXM 5.1.1. A missing value is written
-   `<pixm:x xsi:nil="true" nilReason="unknown"/>`.
+   `<pixm:x xsi:nil="true" nilReason="unknown"/>`. For a measure see decision 8.
 3. **Slopes (S7).** A new closed unit list `UomSlopeType` with one literal, `PERCENT`.
    `ValSlopeType` requires `uom` of that type.
 4. **Runway entry angle (S7).** `ValRunwayEntryAngleType` requires `uom` of
@@ -43,6 +43,13 @@
    0.4 PERCENT. This closes the open item on its scale in DEC-0010.
 7. **`PerformanceProfile` (S4).** The element substitutes for `pixm:AbstractPIXMFeature`,
    like every other feature.
+
+8. **A nil measure keeps its unit.** `uom` stays required (decision 3, DEC-0001 #16), so
+   a missing measure is written with a unit:
+   `<pixm:firstSegLimitWeight xsi:nil="true" nilReason="unknown" uom="LB"/>`. XSD 1.0
+   checks attributes on a nil element, and an optional `uom` enforced by a Schematron rule
+   was rejected: it would relax the units rule in the core schema, and no Schematron
+   tooling exists yet. (Decided 2026-12-29, step 2.)
 
 ## Rationale
 - A branch of its own keeps each step reviewable and the global edits apart from the

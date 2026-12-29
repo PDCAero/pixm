@@ -23,7 +23,8 @@ Every example starts with a comment like:
 
 ## Content
 - Use `uom` on every measure that has one.
-- Use `nilReason` to show a deliberately absent value; never sentinel values.
+- Show a deliberately absent value with `xsi:nil="true"` and `nilReason` (a measure keeps
+  its `uom`); never sentinel values or an empty element.
 - Keep at least one example that sends a single block on its own (e.g. only an
   aircraft configuration) to show the block is interpretable without a parent.
 - When a value comes from a legacy or operational format (TOLD card, SNOWTAM),
