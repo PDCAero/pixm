@@ -471,7 +471,7 @@
 	</xs:complexType>
 
 	<!-- ========================================================== -->
-	<!-- Temporary obstruction notification (DEC-0006)              -->
+	<!-- Temporary obstruction notification (DEC-0013)              -->
 	<!-- ========================================================== -->
 
 	<xs:element name="TemporaryObstructionNotificationTimeSlice" type="pixm:TemporaryObstructionNotificationTimeSliceType" substitutionGroup="pixm:AbstractPIXMNotificationTimeSlice"/>
